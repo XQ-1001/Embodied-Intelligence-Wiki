@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>安努智能 — 具身智能Wiki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Georgia:ital,wght@0,400;0,700;1,400&display=swap');
+  :root { --bg: #ffffff; --text: #202122; --link: #0645ad; --link-visited: #0b0080; --border: #a2a9b1; --infobox-bg: #f9f9f9; --heading: #000000; --toc-bg: #f8f9fa; --toc-border: #a2a9b1; --table-stripe: #f8f9fa; --table-header: #eaecf0; --accent: #1a3a5c; }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, '微软雅黑', 'Microsoft YaHei', 'Segoe UI', sans-serif; font-size: 0.875rem; line-height: 1.6; color: var(--text); background: #f6f6f6; }
+  .page-container { max-width: 1200px; margin: 0 auto; padding: 0; }
+  .top-nav { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 8px 20px; font-size: 0.8rem; color: #54595d; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 200; }
+  .top-nav a { color: var(--link); text-decoration: none; }
+  .top-nav a:hover { text-decoration: underline; }
+  .top-nav .breadcrumb-sep { color: #a2a9b1; }
+  .wiki-header { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 24px 20px 8px; }
+  .wiki-header h1 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.8rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 6px; margin-bottom: 4px; }
+  .wiki-header .subtitle { font-size: 0.85rem; color: #54595d; font-style: italic; }
+  .wiki-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "toc article"; gap: 0; background: #fff; min-height: 100vh; }
+  .toc-nav { grid-area: toc; padding: 20px 12px 40px 16px; border-right: 1px solid #eaecf0; background: var(--toc-bg); position: sticky; top: 48px; height: calc(100vh - 48px); overflow-y: auto; font-size: 0.8rem; }
+  .toc-nav .toc-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: #1a3a5c; }
+  .toc-nav ul { list-style: none; padding-left: 0; }
+  .toc-nav li { margin: 2px 0; }
+  .toc-nav a { color: var(--link); text-decoration: none; display: block; padding: 1px 0; }
+  .toc-nav a:hover { text-decoration: underline; }
+  .toc-nav a.active { color: #1a3a5c; font-weight: 700; }
+  .toc-nav .toc-lvl2 { font-weight: 600; }
+  .toc-nav .toc-lvl3 { padding-left: 14px; font-size: 0.78rem; }
+  .toc-nav .toc-lvl4 { padding-left: 14px; font-size: 0.74rem; color: #54595d; }
+  .wiki-article { grid-area: article; padding: 20px 28px 40px 24px; min-width: 0; }
+  .infobox { float: right; width: 280px; margin: 0 0 20px 24px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; font-size: 0.78rem; line-height: 1.45; shape-outside: margin-box; }
+  .infobox-title { background: var(--accent); color: #fff; text-align: center; padding: 6px 8px; font-size: 0.95rem; font-weight: 700; border-radius: 4px 4px 0 0; }
+  .ib-row { display: flex; border-top: 1px solid #ddd; }
+  .ib-label { width: 40%; padding: 3px 6px; font-weight: 600; background: #eaf3f8; color: #1a3a5c; font-size: 0.74rem; }
+  .ib-value { width: 60%; padding: 3px 6px; font-size: 0.74rem; }
+  .ib-section { background: var(--accent); color: #fff; text-align: center; padding: 3px 8px; font-weight: 700; font-size: 0.76rem; border-top: 1px solid var(--border); }
+  h2 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 4px; margin: 28px 0 12px; }
+  h3 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.1rem; font-weight: 600; color: #1a3a5c; margin: 20px 0 10px; }
+  h4 { font-size: 0.95rem; font-weight: 600; color: #333; margin: 14px 0 6px; }
+  p { margin: 8px 0; }
+  .article-intro { font-size: 0.92rem; color: #333; line-height: 1.8; margin-bottom: 16px; }
+  .wiki-article ul { padding-left: 1.6em; margin: 8px 0; }
+  .wiki-article li { margin: 3px 0; line-height: 1.7; }
+  .wikitable { border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; width: 100%; border: 1px solid #a2a9b1; }
+  .wikitable.infotable { width: auto; min-width: 320px; }
+  .table-wrapper { overflow: hidden; }
+  .wikitable td:first-child, .wikitable th:first-child { white-space: nowrap; }
+  .wikitable th { background: var(--table-header); border: 1px solid #a2a9b1; padding: 5px 8px; text-align: center; font-weight: 600; }
+  .wikitable td { border: 1px solid #a2a9b1; padding: 4px 8px; vertical-align: top; }
+  .wikitable tr:nth-child(even) { background: var(--table-stripe); }
+  .tag { display: inline-block; background: #eaf3f8; color: #1a3a5c; padding: 1px 6px; border-radius: 3px; font-size: 0.78rem; margin: 1px 2px; border: 1px solid #c8d9e8; }
+  .tag-info { background: #e8f0fe; color: #1a5096; border-color: #b8d4f0; }
+  .tag-warn { background: #fef6e7; color: #7a5d00; border-color: #e8d5a0; }
+  .callout { border-left: 4px solid #1a3a5c; background: #f0f4f8; padding: 10px 14px; margin: 12px 0; font-size: 0.85rem; }
+  .callout-title { font-weight: 700; color: #1a3a5c; margin-bottom: 4px; }
+  .analysis-block { border: 1px solid #ddd; background: #fafafa; padding: 14px 18px; margin: 12px 0; border-radius: 4px; }
+  .analysis-block h4 { color: #1a3a5c; margin-top: 0; font-size: 0.92rem; }
+  .references { font-size: 0.82rem; margin-top: 24px; }
+  .references ol { padding-left: 2.2em; }
+  .references li { margin: 3px 0; }
+  .references a { color: var(--link); word-break: break-all; }
+  .page-footer { border-top: 1px solid #a2a9b1; padding: 10px 0 20px; margin-top: 30px; font-size: 0.78rem; color: #54595d; background: #fff; text-align: center; }
+  @media (max-width: 992px) { .wiki-layout { grid-template-columns: 1fr; grid-template-areas: "article"; } .toc-nav { display: none; } .infobox { float: none; width: 100%; margin: 0 0 20px 0; } }
+</style>
+</head>
+<body>
+<div class="page-container">
+  <div class="top-nav"><a href="../index.html">具身智能Wiki</a> <span class="breadcrumb-sep">›</span> <span>安努智能</span></div>
+  <div class="wiki-header"><h1>安努智能</h1><div class="subtitle">成都安努智能技术有限公司 · Annu Intelligence · 成立于2025年2月 · 智元生态工业场景部署与垂类模型 · 定位“物理AI时代的字节跳动”</div></div>
+  <div class="wiki-layout">
+    <nav class="toc-nav" id="tocNav">
+      <div class="toc-title">目录</div>
+      <ul>
+        <li class="toc-lvl2"><a href="#facts">1 事实层</a></li>
+        <li class="toc-lvl3"><a href="#basic">1.1 基本信息</a></li>
+        <li class="toc-lvl3"><a href="#founder">1.2 创始人及核心团队</a></li>
+        <li class="toc-lvl3"><a href="#funding">1.3 融资与股东</a></li>
+        <li class="toc-lvl3"><a href="#tech">1.4 技术路线</a></li>
+        <li class="toc-lvl3"><a href="#product">1.5 产品形态</a></li>
+        <li class="toc-lvl3"><a href="#scenario">1.6 应用场景</a></li>
+        <li class="toc-lvl3"><a href="#commercial">1.7 商业化进展</a></li>
+        <li class="toc-lvl3"><a href="#financial">1.8 财务数据</a></li>
+        <li class="toc-lvl3"><a href="#others">1.9 其他信息</a></li>
+        <li class="toc-lvl2"><a href="#analysis">2 分析层</a></li>
+        <li class="toc-lvl3"><a href="#a21">2.1 团队背景与场景选择匹配度</a></li>
+        <li class="toc-lvl3"><a href="#a22">2.2 技术路线与场景适配性</a></li>
+        <li class="toc-lvl3"><a href="#a23">2.3 股东/资本结构对战略的影响</a></li>
+        <li class="toc-lvl3"><a href="#a24">2.4 试错过程与路径调整</a></li>
+        <li class="toc-lvl3"><a href="#a25">2.5 竞争定位与取舍</a></li>
+        <li class="toc-lvl3"><a href="#a26">2.6 其他重要观察</a></li>
+        <li class="toc-lvl2"><a href="#refs">3 参考资料</a></li>
+      </ul>
+    </nav>
+    <article class="wiki-article">
+      <aside class="infobox">
+        <div class="infobox-title">安努智能 Annu</div>
+        <div class="ib-row"><div class="ib-label">全称</div><div class="ib-value">成都安努智能技术有限公司</div></div>
+        <div class="ib-row"><div class="ib-label">品牌 / 英文</div><div class="ib-value">安努智能 / Annu Intelligence（部分数据库记为 Anu Intelligent Technology）</div></div>
+        <div class="ib-row"><div class="ib-label">成立时间</div><div class="ib-value">2025年2月27日（2024年10月签署合作框架协议）</div></div>
+        <div class="ib-row"><div class="ib-label">注册地</div><div class="ib-value">四川省成都市高新区</div></div>
+        <div class="ib-row"><div class="ib-label">办公地址</div><div class="ib-value">高新区锦城大道666号附51号10楼1001-1002号</div></div>
+        <div class="ib-row"><div class="ib-label">法定代表人</div><div class="ib-value">缪颖捷</div></div>
+        <div class="ib-row"><div class="ib-label">董事长 / CEO</div><div class="ib-value">文宏杰</div></div>
+        <div class="ib-row"><div class="ib-label">企业类型</div><div class="ib-value">有限责任公司（外商投资、非独资）</div></div>
+        <div class="ib-row"><div class="ib-label">注册资本</div><div class="ib-value">1,678.8371万元（另有1,608.08万元口径，系不同时点）</div></div>
+        <div class="ib-row"><div class="ib-label">参保人数</div><div class="ib-value">81人（工商/招聘平台口径）</div></div>
+        <div class="ib-row"><div class="ib-label">定位</div><div class="ib-value">工业具身智能“部署层与场景智能层”</div></div>
+        <div class="ib-section">融资信息</div>
+        <div class="ib-row"><div class="ib-label">设立出资</div><div class="ib-value">2025-02，注册资本1,000万元，五方各20%</div></div>
+        <div class="ib-row"><div class="ib-label">种子轮</div><div class="ib-value">2025-05，数千万人民币，格力博领投、国鼎资本等</div></div>
+        <div class="ib-row"><div class="ib-label">后续融资</div><div class="ib-value">2025-09 巨星农牧/恒泰华盛/前海旭源；2025-10 东土科技（金额均未披露）</div></div>
+        <div class="ib-row"><div class="ib-label">累计融资</div><div class="ib-value">约3,000万元（投资界口径，披露值）</div></div>
+        <div class="ib-row"><div class="ib-label">估值</div><div class="ib-value">未披露</div></div>
+        <div class="ib-section">核心产品</div>
+        <div class="ib-row"><div class="ib-label">数据/仿真</div><div class="ib-value">Helios 长视频生成模型、ANU SimLab 软体仿真平台</div></div>
+        <div class="ib-row"><div class="ib-label">世界模型</div><div class="ib-value">ActiWorld 动作后果可验证世界模型</div></div>
+        <div class="ib-row"><div class="ib-label">强化学习</div><div class="ib-value">RoHIL、EvoHIL 真机强化学习框架</div></div>
+        <div class="ib-row"><div class="ib-label">执行/部署</div><div class="ib-value">AnuVerse-0.5 工业垂类模型、Nexus 端到端部署系统</div></div>
+        <div class="ib-section">官网</div>
+        <div class="ib-row"><div class="ib-label">官网</div><div class="ib-value">未检索到经核实的公开官网（截至2026-11-23）</div></div>
+      </aside>
+
+      <p class="article-intro">安努智能（成都安努智能技术有限公司，英文 <strong>Annu Intelligence</strong>）成立于2025年2月27日，注册于成都高新区，由<strong>智元机器人、富临精工、巨星新材料、文宏杰及员工持股平台四川安努创想</strong>共同出资设立，注册资本1,000万元，五方各持股20%。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup>公司不做机器人本体、也不做通用基座模型，而是定位在通用本体/基座与真实工业产线之间的<strong>“部署层与场景智能层”</strong>：承接机器人二次开发、场景数据采集、垂类模型与调度系统，把工厂工单转成机器人可执行的任务。董事长兼CEO文宏杰将其概括为“物理AI时代的字节跳动”。<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup></p>
+
+      <p class="article-intro">2025年7月，公司在富临精工绵阳工厂完成料箱搬运场景的批量商业化部署；2025年5月获格力博领投的数千万种子轮，2025年9月起先后引入巨星农牧、恒泰华盛、前海旭源、东土科技等股东。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref6">[6]</a></sup><sup><a href="#ref14">[14]</a></sup>2026年9月，公司在一周内发布 Helios、SimLab、ActiWorld、RoHIL/EvoHIL、AnuVerse-0.5、Nexus 六项模型/系统，试图拼出“数据—模型—学习—执行—部署”的闭环。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref9">[9]</a></sup></p>
+
+      <p class="article-intro">与对外叙事相比，可审计的财务体量仍小：富临精工2025年报显示，公司2025年向安努采购商品172.28万元、按权益法确认投资损失250.29万元；2026年上半年采购额降至14.90万元、投资损失55.94万元。<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup>公司未披露营业收入、净利润与投后估值。</p>
+
+      <h2 id="facts">1 事实层</h2>
+
+      <h3 id="basic">1.1 基本信息</h3>
+      <table class="wikitable">
+        <tr><th>项目</th><th>内容</th><th>来源/说明</th></tr>
+        <tr><td>公司全称</td><td>成都安努智能技术有限公司</td><td>工商登记、富临精工公告<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref18">[18]</a></sup></td></tr>
+        <tr><td>英文名</td><td>Annu Intelligence；盖世汽车英文名记为 Chengdu Anu Intelligent Technology Co., Ltd.</td><td>PitchBook/奇绩创坛与盖世汽车<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref18">[18]</a></sup></td></tr>
+        <tr><td>成立日期</td><td>2025年2月27日（2024年10月10日各方签署《人形机器人应用项目合作框架协议》）</td><td>富临精工公告<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></td></tr>
+        <tr><td>统一社会信用代码</td><td>91510100MAEC0Q5G77</td><td>盖世具身智能<sup><a href="#ref18">[18]</a></sup></td></tr>
+        <tr><td>法定代表人</td><td>缪颖捷</td><td>2026年工商口径<sup><a href="#ref13">[13]</a></sup><sup><a href="#ref18">[18]</a></sup></td></tr>
+        <tr><td>董事长兼CEO</td><td>文宏杰</td><td>甲子光年、上海证券报<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref6">[6]</a></sup></td></tr>
+        <tr><td>注册资本</td><td>1,678.8371万元（天眼查，2026-09）；innoHere 与盖世汽车显示1,608.08万元，系不同时点</td><td>证券之星、innoHere、盖世<sup><a href="#ref13">[13]</a></sup><sup><a href="#ref15">[15]</a></sup><sup><a href="#ref18">[18]</a></sup></td></tr>
+        <tr><td>企业类型</td><td>有限责任公司（外商投资、非独资）</td><td>工商登记<sup><a href="#ref15">[15]</a></sup><sup><a href="#ref18">[18]</a></sup></td></tr>
+        <tr><td>注册/办公地址</td><td>中国（四川）自由贸易试验区成都高新区锦城大道666号附51号10楼1001-1002号（自编号）</td><td>工商登记<sup><a href="#ref15">[15]</a></sup><sup><a href="#ref17">[17]</a></sup></td></tr>
+        <tr><td>参保人数</td><td>81人</td><td>盖世具身智能引工商/招聘数据<sup><a href="#ref18">[18]</a></sup></td></tr>
+        <tr><td>经营范围（摘）</td><td>智能机器人研发与销售；人工智能理论与应用软件开发；人工智能公共数据平台；信息系统集成服务；工业机器人制造、特殊作业机器人制造；货物与技术进出口等</td><td>富临精工公告、innoHere<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref15">[15]</a></sup></td></tr>
+        <tr><td>官网</td><td><span class="tag tag-warn">未检索到经核实的公开官网</span> 对外信息主要通过“安努智能”微信公众号发布；实测 anu-ai.com 为无关站点、annuai.com 为停放域名跳转</td><td>本页核验（2026-11-23）<sup><a href="#ref22">[22]</a></sup></td></tr>
+      </table>
+
+      <h3 id="founder">1.2 创始人及核心团队</h3>
+      <p><strong>文宏杰（董事长兼CEO）</strong>：创业前约十年在“清科10强”投资机构从事一级市场股权投资，投过光伏龙头等Pre-IPO项目；2022年后转向“投早、投小、投科技”，2023年初锁定人工智能/具身智能，立项曾被基金投委会否决；2024年离开投资行业创业，2025年2月正式注册公司。<sup><a href="#ref7">[7]</a></sup>他在专访中把自己的路径概括为“奔向共识的非共识”，并称选择工业场景是因为“如果基于模型的具身机器人在工厂的强约束环境下都干不好活，那又凭什么相信它能在高度柔性的家庭环境里干好活”。<sup><a href="#ref7">[7]</a></sup></p>
+      <p><strong>团队结构</strong>：公司未设CTO，由<strong>六位技术负责人</strong>分别牵头数据、仿真、世界模型、强化学习、端侧模型与部署系统，形成模块化组合；文宏杰每周与六人讨论技术路线并做最终决策，他自述“把这六位科学家当成自己投的六家公司”。<sup><a href="#ref7">[7]</a></sup>上海证券报则称公司由“一群自动驾驶行业量产老兵”共同创建；公开报道未逐一披露这些成员姓名与履历。<sup><a href="#ref6">[6]</a></sup></p>
+      <p><strong>治理安排</strong>：根据2025年2月投资合作协议，合资公司设5名董事，总经理由文宏杰方面推荐并担任法定代表人，财务总监由富临精工推荐，首席技术官由智元机器人推荐，监事由巨星新材料委派。<sup><a href="#ref1">[1]</a></sup>这一安排意味着三家产业股东分别在经营、财务与技术条线拥有提名权，属于典型的“产业方深度共建”治理结构。</p>
+      <p><strong>履历口径提示</strong>：部分数据库与自媒体将文宏杰标注为“自动驾驶行业量产背景”，但甲子光年专访详述的是其投资人经历，未见其本人在自动驾驶企业任职的记录；“自动驾驶量产老兵”更可能指团队部分成员而非创始人本人，本页按后者表述。<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup></p>
+
+      <h3 id="funding">1.3 融资与股东</h3>
+      <p>公司融资节奏可分三段：2025年2月由产业方出资设立；2025年5月完成种子轮；2025年9—10月通过股权融资与战略投资引入新的产业股东。公司未发布统一融资公告，以下轮次名称沿用媒体与数据库口径。</p>
+      <table class="wikitable">
+        <tr><th>时间</th><th>轮次</th><th>金额</th><th>主要投资方</th><th>来源/备注</th></tr>
+        <tr><td>2024-10</td><td>合作框架协议</td><td>—</td><td>智元新创、富临精工、巨星新材料、文宏杰、安努创想</td><td>富临精工公告（2024-059）<sup><a href="#ref2">[2]</a></sup></td></tr>
+        <tr><td>2025-02-27</td><td>出资设立</td><td>注册资本1,000万元</td><td>上述五方各出资200万元、各持股20%</td><td>富临精工公告（2025-004）<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>2025-05-20</td><td>种子轮</td><td>数千万人民币</td><td>格力博领投；国鼎资本等参与（投资界另列恒泰华盛、东土科技、德商资本）</td><td>投中网、36氪、投资界、具身研习社<sup><a href="#ref20">[20]</a></sup><sup><a href="#ref21">[21]</a></sup><sup><a href="#ref17">[17]</a></sup><sup><a href="#ref27">[27]</a></sup></td></tr>
+        <tr><td>2025-09</td><td>股权融资</td><td>未披露</td><td>巨星农牧、恒泰华盛资产、深圳市前海旭源投资</td><td>成都9月投融资盘点<sup><a href="#ref14">[14]</a></sup></td></tr>
+        <tr><td>2025-10</td><td>战略投资</td><td>未披露</td><td>东土科技（参股，工商变更完成）</td><td>上海证券报、东土科技互动易<sup><a href="#ref6">[6]</a></sup></td></tr>
+      </table>
+      <p>投资界数据库显示，公司<strong>累计披露融资金额约3,000万元</strong>（含设立出资与种子轮），共2次融资记录；<strong>所有轮次均未披露投后估值</strong>。<sup><a href="#ref17">[17]</a></sup><sup><a href="#ref16">[16]</a></sup>2026年9月，巨星农牧以1.92%的持股比例出现在股东名单，对应注册资本1,678.8371万元，可作为后续融资稀释的旁证。<sup><a href="#ref13">[13]</a></sup></p>
+      <p><strong>股东结构口径冲突</strong>：设立时五方各20%有正式公告支撑。<sup><a href="#ref1">[1]</a></sup>此后多家媒体称智元与富临精工“各持股15.15%”，但该数字未见上市公司公告或工商原始文件直接确认；也有第三方数据库仍显示20%。<sup><a href="#ref15">[15]</a></sup><sup><a href="#ref19">[19]</a></sup>本页不将15.15%作为确定事实，仅记录该口径存在。</p>
+      <p>股东阵容覆盖<strong>本体（智元）、场景与电关节（富临精工）、磁性材料（巨星新材料/四川巨星集团）、工业操作系统与总线（东土科技）、OPE 渠道与海外市场（格力博）</strong>，以及财务机构国鼎资本、恒泰华盛、前海旭源等。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref6">[6]</a></sup><sup><a href="#ref17">[17]</a></sup></p>
+
+      <h3 id="tech">1.4 技术路线</h3>
+      <p><strong>总体判断：不做“大脑”，做“系统”。</strong>文宏杰的产业分工判断是：本体厂商与通用基座模型终将收敛为少数头部，创业公司的机会在垂直场景的应用生态。因此安努不造本体、不训通用基座，而是站在通用基座“肩膀”上，做连接工厂业务系统与多品牌机器人的中间层，核心资产是真实产线数据、工艺 Know-how、垂类模型、Skill 包与调度系统。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref11">[11]</a></sup>他用一句话概括：“模型可以开源，但部署经验无法开源。”<sup><a href="#ref7">[7]</a></sup></p>
+      <p><strong>“数据—模型—学习—执行—部署”五层闭环。</strong>2026年9月发布的六项能力被公司组织为一条链路：数据基座层用 <strong>Helios</strong> 生成分钟级长视频、用 <strong>ANU SimLab</strong> 生成软体与热视觉仿真数据；世界模型层用 <strong>ActiWorld</strong> 校验动作后果；学习进化层用 <strong>RoHIL/EvoHIL</strong> 做真机强化学习；端侧执行层把能力蒸馏为 <strong>AnuVerse-0.5</strong>；部署调度层用 <strong>Nexus</strong> 统一调度多品牌本体并接入 SAP 等生产管理系统。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref9">[9]</a></sup><sup><a href="#ref10">[10]</a></sup></p>
+      <p><strong>研发分工：自研核心、生态借力。</strong>公司公开承认并非每个模块都从零自研：世界模型基座采用本体厂商开源/授权版本；Helios 联合北京大学、字节跳动、Canva 团队研发；ActiWorld 与香港科技大学（广州）共同研发；强化学习框架联合重庆大学及香港大学。公司把研发资源集中押在 <strong>AnuVerse-0.5 端侧垂类模型</strong>与 <strong>Nexus 部署系统</strong>两处。<sup><a href="#ref10">[10]</a></sup></p>
+      <p><strong>FDE（前沿部署工程）方法论。</strong>公司把驻场工程师的工作类比为 Palantir 式的 FDE：工程师进入客户现场解决具体问题，项目结束后人力撤出，但把踩过的坑沉淀为可复用的 Skill、模型与部署工具。其目标是让第二个、第一百个工位的交付成本递减，而不是随项目数量线性增加。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref11">[11]</a></sup></p>
+
+      <h3 id="product">1.5 产品形态</h3>
+      <table class="wikitable">
+        <tr><th>产品/系统</th><th>类别</th><th>公开参数与能力</th><th>定位 / 状态</th></tr>
+        <tr><td><strong>Helios</strong></td><td>实时长视频生成模型</td><td>单张 H100 上 19.5 FPS；支持分钟级视频生成与实时推理；解决长时序建模、持续生成与高效推理</td><td>数据基座；已被高德 ABot-World、极佳视界等团队采用（媒体报道）<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref9">[9]</a></sup></td></tr>
+        <tr><td><strong>ANU SimLab</strong></td><td>软体/热视觉仿真平台</td><td>自研软体与热学双求解器；基于 Isaac Sim 的合成数据工厂；已验证 sim2real 迁移；可用百元级机械臂、零真实标注跑通流程</td><td>面向物流软包裹分拣、面单识别、热视觉检测<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref10">[10]</a></sup></td></tr>
+        <tr><td><strong>ActiWorld</strong></td><td>动作锚定世界模型</td><td>逆动力学头、双向预测、运动加权三项训练约束；动作成败判断与真实结果偏差&lt;3.25%；分拣任务相对失败率降低约13.6%（成功率56%→62%，AgiBot G2 真机验证）</td><td>不绑定本体的轻量中间件；只负责动作预判与失败预警<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref10">[10]</a></sup></td></tr>
+        <tr><td><strong>RoHIL / EvoHIL</strong></td><td>真机强化学习框架</td><td>30分钟训练达满分水准；USB 插入任务成功率100%；跨光照人工介入率1.32%；跨光照部署成功率100%；同等规模部署成本降低约80%；已申请抗光照与自主进化专利</td><td>RoHIL 解决跨光照/背景/工件偏移；EvoHIL 实现流程自进化<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref10">[10]</a></sup></td></tr>
+        <tr><td><strong>AnuVerse-0.5</strong></td><td>工业垂类端侧模型</td><td>基于14B参数 Helios 开发，采用“视频专家预测画面+动作专家输出动作”的 MoT 架构；百毫秒级推理；单张桌面级显卡可运行</td><td>工业搬运等动作执行核心；<span class="tag tag-warn">甲子光年记为“6B”，与多数报道的14B存在口径冲突</span><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref9">[9]</a></sup><sup><a href="#ref10">[10]</a></sup></td></tr>
+        <tr><td><strong>Nexus</strong></td><td>端到端部署系统</td><td>统一调度多品牌机器人（适配智元全系列）；打通 SAP EWM 与 Joule；内置动作级安全防护；支持 VLA、世界动作模型等快速上线</td><td>部署调度层；2026年8月已打通 SAP 业务任务到机器人执行、结果回传的链路<sup><a href="#ref10">[10]</a></sup><sup><a href="#ref11">[11]</a></sup></td></tr>
+      </table>
+      <p class="callout"><span class="callout-title">参数口径提示</span>上述性能指标（3.25%、13.6%、100%、1.32%、80% 等）均来自公司发布材料或媒体转述，未见第三方独立复现。AnuVerse-0.5 的参数量存在“14B”与“6B”两种表述，本页并列记录，不做单一采信。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref8">[8]</a></sup><sup><a href="#ref10">[10]</a></sup></p>
+
+      <h3 id="scenario">1.6 应用场景</h3>
+      <table class="wikitable">
+        <tr><th>场景</th><th>具体应用</th><th>客户 / 合作方</th><th>状态 / 来源</th></tr>
+        <tr><td>汽车零部件制造</td><td>周转箱上下料、料箱搬运；单班效率约为人工的70%，换电两班倒后综合相当于约1.4名产业工人</td><td>富临精工（绵阳智慧工厂）</td><td>2025年7月起批量商业化作业<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup></td></tr>
+        <tr><td>半导体封测 / 仓储物流</td><td>芯片封测上下料、多品类周转纸箱自主搬运与堆叠拆垛</td><td>英特尔（成都工厂）</td><td>验证阶段；2025年9月工博会联合展示，2026年5月联合方案收录于英特尔全球官网<sup><a href="#ref11">[11]</a></sup><sup><a href="#ref23">[23]</a></sup><sup><a href="#ref24">[24]</a></sup><sup><a href="#ref28">[28]</a></sup></td></tr>
+        <tr><td>生产管理系统集成</td><td>工单解析、任务拆解、Skill 调用、机器人调度、执行状态回传</td><td>SAP（EWM / Joule）</td><td>2026年8月26日 SAP 机器人产业创新日发布联合方案；链路已打通，规模化仍待验证<sup><a href="#ref11">[11]</a></sup></td></tr>
+        <tr><td>户外动力设备（OPE）</td><td>智能割草机器人、泳池机器人等具身化产品</td><td>格力博（301260）</td><td>合作早期；格力博称尚未形成规模化订单和收入<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref12">[12]</a></sup></td></tr>
+        <tr><td>家庭投影体验</td><td>基于启元 Q1/T1 本体搭载投影模组的家庭投影体验</td><td>启元机器人</td><td>2025年9月合作探索<sup><a href="#ref19">[19]</a></sup></td></tr>
+        <tr><td>物流软包裹分拣（潜在）</td><td>软体包裹抓取、面单识别、扫码不准等柔性环节</td><td>SimLab 的目标场景</td><td>技术与仿真侧布局，未见规模化客户披露<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref10">[10]</a></sup></td></tr>
+      </table>
+
+      <h3 id="commercial">1.7 商业化进展</h3>
+      <p><strong>富临精工：从首个工位到可复制工位。</strong>团队在富临精工工厂累计勘察399个点位、识别27个可落地场景，最终把首批目标收敛到3个场景。首个工位部署约4个月，沉淀技能包后同产线部署压缩到约1周，部分成熟标准工位可3天完成；需要人工介入的问题从每天10次以上降到每周2—3次；设备平均故障间隔（MTBF）超过300小时。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref11">[11]</a></sup></p>
+      <p><strong>英特尔：供应商体系与联合方案。</strong>公司称已进入英特尔供应商体系，是“国内唯一进入该体系的具身智能企业”。<sup><a href="#ref11">[11]</a></sup>2025年9月工博会上，英特尔联合富临精工、安努智能展示“具身智能搬运系统”，现场数据为3小时搬运800箱物料零故障、节拍由3分钟/箱压缩至35秒/箱；富临精工副董事长李鹏程称“这不是演示效果，而是我们工厂里正在运行的实际场景”。<sup><a href="#ref24">[24]</a></sup>2026年5月，英特尔全球官网以“AgiBot + ANU: Humanoid Robots Empower Smart Manufacturing”为题收录该联合方案，页面标注日期为2026-05-20，安努提供强化学习中间件。<sup><a href="#ref28">[28]</a></sup>英特尔成都工厂的仓储与芯片上下料场景截至2026年8月仍在验证，尚未披露量产结论。<sup><a href="#ref11">[11]</a></sup></p>
+      <p><strong>SAP：把工单变成机器人任务。</strong>2026年8月26日，SAP 机器人产业创新日在上海举行，SAP、英特尔、智元与安努同台。安努负责解析 SAP EWM 发出的仓储任务、理解任务、调用 Skill 并调度机器人，执行状态与异常再回传系统。文宏杰强调“技术链路跑通并不等于规模商用”，后续仍需经过工厂合规、验收与多站点复制。<sup><a href="#ref11">[11]</a></sup></p>
+      <p><strong>格力博：合作仍处早期。</strong>格力博在2026年11月19日投资者互动平台表示，与智元体系的合作分浙江智鼎与安努智能两个主体推进；安努聚焦强化学习场景数据生成与采集、人形机器人工程化二次开发及商业化量产落地、通用量产模型构建，但“整体处于早期推进阶段”，阶段性进展主要体现在样机测试、渠道对接，<strong>尚未形成规模化订单和收入</strong>。<sup><a href="#ref12">[12]</a></sup></p>
+      <p><strong>区域与政策。</strong>上海市普陀区委书记胡广杰一行到安努智能考察，实地察看物料分拣、料箱搬运、真机在线学习等场景；公司称此次考察“为布局长三角经济圈奠定良好基础”，但公开信息未见普陀子公司注册或落地实体。该文未标注年份，按胡广杰2024年12月到任、公司2025年才完成首条产线部署的时间线，本页推断为2025年7月9日，而非2026年。<sup><a href="#ref22">[22]</a></sup>2026年8月，公司公众号称入围成都市人工智能产业政策首批“企业融资奖励项目”拟支持名单；成都市政府公示名单可按项目名称检索，本页未在公示正文中核实到“安努智能”条目，暂按公司自述记录。<sup><a href="#ref25">[25]</a></sup><sup><a href="#ref26">[26]</a></sup></p>
+
+      <h3 id="financial">1.8 财务数据</h3>
+      <p>公司为非上市公司，未公开披露经审计的财务报表，也未披露营业收入、净利润、毛利率与估值。唯一可用的硬数据来自股东富临精工的定期报告：安努智能被列为<strong>联营企业</strong>，按权益法核算，并披露了关联采购与投资损益。<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></p>
+      <table class="wikitable">
+        <tr><th>指标</th><th>2025年</th><th>2026年上半年</th><th>性质 / 来源</th></tr>
+        <tr><td>富临精工向安努采购商品</td><td>172.28万元</td><td>14.90万元</td><td>关联交易，经审计/审阅<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></td></tr>
+        <tr><td>富临精工按权益法确认的投资损失</td><td>250.29万元</td><td>55.94万元</td><td>合并报表附注<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></td></tr>
+        <tr><td>富临精工对安努长期股权投资账面价值</td><td>372.57万元（年末）</td><td>376.54万元（6月末）</td><td>合并报表附注<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></td></tr>
+        <tr><td>富临精工应付安努其他应付款</td><td>19.47万元（年末）</td><td>21.07万元（6月末）</td><td>关联方应付项目<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></td></tr>
+        <tr><td>营业收入 / 净利润 / 毛利率</td><td colspan="2">未披露</td><td>无公开财报</td></tr>
+        <tr><td>累计融资</td><td colspan="2">约3,000万元（披露口径）</td><td>投资界<sup><a href="#ref17">[17]</a></sup></td></tr>
+        <tr><td>估值</td><td colspan="2">未披露</td><td>所有轮次均无投后估值<sup><a href="#ref17">[17]</a></sup></td></tr>
+      </table>
+      <p class="callout"><span class="callout-title">读数提示</span>第一，富临精工的关联采购额<strong>不等于安努智能的全部营业收入</strong>：安努还服务英特尔、SAP 生态与格力博等客户，且部分机器人本体销售由智元直接与客户签约。第二，权益法投资损失反映的是安努的净亏损中归属于富临的部分，可确认公司仍处亏损，但因持股比例存在20%与15.15%两种口径，<strong>不宜据此反推安努全口径亏损</strong>。第三，2026年上半年关联采购额显著低于2025年全年，可能反映交付节奏、采购主体变化或收入确认方式差异，需以公司披露为准。</p>
+
+      <h3 id="others">1.9 其他信息</h3>
+      <ul>
+        <li><strong>公司名称与品牌。</strong>“安努”对应英文 Annu；智元生态内常以“安努智能”出现，PitchBook 与奇绩创坛使用“Annu Intelligence”，盖世汽车英文名记为“Chengdu Anu Intelligent Technology Co., Ltd.”，拼写尚未统一。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref18">[18]</a></sup></li>
+        <li><strong>与智元的绑定条款。</strong>智元向合资公司提供平台人形机器人及应用开发技术支持，并授予其在中国大陆（不含港澳台）针对所在行业<strong>3年内通用机器人轮式/双足整机产品的独家销售授权及贴牌销售授权</strong>；安努在智元平台上做二次设计，改制成行业专用机器人。<sup><a href="#ref1">[1]</a></sup></li>
+        <li><strong>“一周六模型”的叙事。</strong>六项能力集中在2026年9月上旬约一周内发布，媒体多以“打通工业落地闭环”“集齐六颗商业化宝石”描述；公司同时承认多个模块来自开源、授权或高校合作，并非全部从零自研。读者宜区分“发布节奏”与“技术原创度”。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref10">[10]</a></sup></li>
+        <li><strong>官网缺失。</strong>截至2026年11月23日，公开搜索未发现经公司确认的官网；anu-ai.com 实测为一个与本公司无关的“ANU”页面，annuai.com 为停放域名跳转。公司对外发布主要依赖微信公众号与媒体专访。<sup><a href="#ref22">[22]</a></sup></li>
+        <li><strong>“国内唯一进入英特尔供应商体系”属公司自述。</strong>该表述见于公司公众号与券商研报，英特尔官网可见联合方案，但未见英特尔方面对“唯一”的背书。<sup><a href="#ref11">[11]</a></sup><sup><a href="#ref23">[23]</a></sup></li>
+        <li><strong>订单归属易被混淆。</strong>媒体常提“富临精工将部署近百台智元远征 A2-W、金额数千万元”，该订单是<strong>智元与富临精工</strong>之间的本体采购/合作，安努承担的是场景部署与二次开发，不能直接等同于安努的营收。<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref3">[3]</a></sup></li>
+      </ul>
+
+      <h2 id="analysis">2 分析层</h2>
+      <p class="section-desc" style="color:#54595d;font-size:0.82rem;">以下为基于公开事实的分析判断，不构成投资建议；标注“判断”的内容为作者推论，非公司或第三方结论。</p>
+
+      <div class="analysis-block" id="a21">
+        <h4>2.1 团队背景与场景选择匹配度</h4>
+        <p>文宏杰的履历是“投资人转型创业者”，而非技术科学家。这在具身智能赛道通常被视为短板，但与他选择的“部署层”高度匹配：部署生意的核心不是把某个模型指标做到 SOTA，而是理解客户 ROI、组织驻场工程、协调本体厂/系统商/客户三方、把非标项目拆成可复用产品——这些恰好是十年一级市场投资训练出的能力。<sup><a href="#ref7">[7]</a></sup></p>
+        <p>团队用“六位技术负责人+不设CTO”的模块化结构弥补单点技术深度，并以智元推荐CTO、富临推荐财务总监的治理安排引入产业方能力。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref7">[7]</a></sup>这是一种“资源整合型”而非“技术驱动型”的组织设计，优点是决策快、方向可随时按客户需求调整，缺点是关键技术依赖外部（开源基座、高校合作、本体厂授权），长期护城河需要靠数据与工程经验而非专利积累。</p>
+        <p><strong>判断：</strong>团队与“工业部署”场景的匹配度高，但与“通用具身智能技术公司”的叙事不匹配。若公司坚持部署层定位，投资人背景是加分项；若试图向上游模型层扩张，则团队的技术厚度与算力投入会成为约束。</p>
+      </div>
+
+      <div class="analysis-block" id="a22">
+        <h4>2.2 技术路线与场景适配性</h4>
+        <p>安努的技术路线可以概括为“用工程闭环替代单点突破”：Helios 与 SimLab 解决数据供给，ActiWorld 解决动作后果校验，RoHIL/EvoHIL 解决现场适应性，AnuVerse-0.5 解决端侧实时推理，Nexus 解决多本体调度与系统集成。每一层都不是行业首创，但组合起来指向一个具体问题——<strong>让机器人在真实产线稳定干满一个班次</strong>。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref10">[10]</a></sup></p>
+        <p>与“端到端 VLA 一步到位”的路线相比，这条路线更保守，也更适合工业客户的验收逻辑：客户不关心模型是不是端到端，只关心换料箱、换光照、换工位后还能不能干、坏了多久能恢复、投资几年回本。文宏杰“Demo看能力上限，工业客户看能力下限”的说法，本质上是在用可靠性而非泛化性定义产品。<sup><a href="#ref11">[11]</a></sup></p>
+        <p><strong>判断：</strong>技术路线与工业场景适配良好，但“六模型闭环”目前更像一套<strong>产品架构叙事</strong>，而非经过大规模验证的技术体系：多数指标为公司自测，客户侧只有富临精工的少量工位与英特尔、SAP 的验证项目。真正的考验是：当客户从1个工位扩展到100个工位、从1家工厂扩展到10家工厂时，Nexus 与 Skill 包能否把部署成本压到可复制区间。</p>
+      </div>
+
+      <div class="analysis-block" id="a23">
+        <h4>2.3 股东/资本结构对战略的影响</h4>
+        <p>安努的股东表是一条被压缩的产业链：智元提供本体与3年独家销售/贴牌授权，富临精工提供第一个真实产线与电关节供应，巨星新材料提供磁性材料，东土科技提供工业操作系统与 AUTBUS 总线，格力博提供 OPE 产品定义与欧美渠道。理论上，这套结构同时解决了“本体从哪来、场景从哪来、零部件从哪来、系统怎么接、海外怎么卖”五个问题。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref6">[6]</a></sup></p>
+        <p>但“股东即客户/供应商”是双刃剑。其一，<strong>关联交易占比高</strong>：富临精工既是股东、又是首个客户、还是电关节供应商，2025年关联采购172.28万元、2026年上半年14.90万元，说明真实市场化收入仍在早期。<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup>其二，<strong>独家授权可能限制多品牌叙事</strong>：智元的3年独家授权帮助安努锁定本体供应，但 Nexus 又宣称适配多品牌，两者之间存在张力。其三，<strong>估值锚缺失</strong>：所有轮次未披露估值，股东以产业方为主、财务投资人较少，意味着公司尚未经过充分的市场化定价检验。<sup><a href="#ref17">[17]</a></sup></p>
+        <p><strong>判断：</strong>股东结构是安努最被低估的资产，也是最需要警惕的约束。它让公司在成立18个月内就拿到真实产线、真实工单和真实数据，但也让公司的收入高度依赖少数关联方。未来能否把“股东给的场景”转化为“股东之外的客户”，是判断其商业化是否成立的关键。</p>
+      </div>
+
+      <div class="analysis-block" id="a24">
+        <h4>2.4 试错过程与路径调整</h4>
+        <p>可观察到的路径调整至少有四次。第一，<strong>赛道选择</strong>：2023年初锁定具身智能时，基金投委会以“人形机器人有什么用”否决立项，文宏杰选择自己创业。<sup><a href="#ref7">[7]</a></sup>第二，<strong>产业链位置</strong>：没有选择当时更容易融资的本体或大脑，而是做被贴上“二次开发商/系统集成商”标签的部署落地。<sup><a href="#ref7">[7]</a></sup>第三，<strong>场景收敛</strong>：在富临精工勘察399个点位、识别27个场景后，把首批目标砍到3个，避免资源分散。<sup><a href="#ref7">[7]</a></sup>第四，<strong>拒绝快钱</strong>：有客户愿意付费做机器人租赁、表演，公司选择不做，以免团队形成短期路径依赖。<sup><a href="#ref7">[7]</a></sup></p>
+        <p>这四次调整有一条共同逻辑：<strong>用“可复制性”而非“单项目毛利”做决策</strong>。先驻场把问题摸透，再把解决方案沉淀为 Skill/模型/工具，最后回到相似工位验证复用。这套“现场采集—后台提炼—前端复用”的闭环，是公司区别于传统系统集成商的核心主张。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref11">[11]</a></sup></p>
+        <p><strong>判断：</strong>路径调整的方向一致且克制，但调整速度受制于资金规模。公司累计披露融资仅约3,000万元，却同时推进数据、仿真、世界模型、强化学习、端侧模型、部署系统六条线，研发投入与资金体量之间存在明显缺口；其解法是大量借力开源与高校合作，这也意味着技术壁垒的建立速度可能慢于叙事扩散速度。</p>
+      </div>
+
+      <div class="analysis-block" id="a25">
+        <h4>2.5 竞争定位与取舍</h4>
+        <p>安努所处的“部署层”竞争格局可以从四个方向看。向上，是智元、宇树等本体厂；它们掌握本体与基座模型，理论上可以自己下场做场景，但受限于行业 Know-how 与驻场人力。向下，是传统系统集成商与自动化集成商；它们有客户关系与工程能力，但缺乏具身模型与数据闭环。向左，是具身大脑/通用基座公司；它们技术更强，但不愿做“脏活累活”。向右，是客户自建团队；大型制造集团完全可能把部署能力内部化。<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup></p>
+        <p>安努的差异化可以概括为三点：<strong>真实产线数据</strong>（富临精工、英特尔回流）、<strong>跨本体调度</strong>（Nexus）、<strong>工业系统集成</strong>（SAP EWM/Joule）。它不与本体厂竞争，也不与基座公司竞争，而是试图成为两者之间的“安卓层”或“Office层”。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref10">[10]</a></sup></p>
+        <p><strong>判断：</strong>这个生态位真实存在，但壁垒建立难度被低估。部署层的核心资产是“失败案例库”与“客户信任”，两者都需要时间与项目量积累；而本体厂一旦发现部署环节是规模化瓶颈，最有动力收购或自建这一层。安努的窗口期，取决于它能否在智元生态之外建立起足够的客户与数据，以及能否把部署能力产品化到不依赖创始人个人资源。</p>
+      </div>
+
+      <div class="analysis-block" id="a26">
+        <h4>2.6 其他重要观察</h4>
+        <p><strong>回本周期口径冲突。</strong>公司在2026年9月的问答中称“单班回本周期12—18个月，比传统工业机器人便宜40%以上”；甲子光年与火星财经的报道则称“投资回收期约3年”“机器人的成本两三年就回来”。两组数字差异较大，可能分别对应“单班人力节省口径”与“整机+部署全成本口径”，本页并列记录，不做单一采信。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref10">[10]</a></sup><sup><a href="#ref11">[11]</a></sup></p>
+        <p><strong>“批量订单”与审计收入的落差。</strong>公司及媒体称富临精工场景“已是批量订单在跑，不是POC”；但富临精工年报披露的2025年关联采购仅172.28万元，2026年上半年仅14.90万元。两者并不必然矛盾——关联采购可能只覆盖服务/改造，本体由智元直接销售——但它提醒读者：<strong>“部署工位数量”与“安努确认的收入”不是同一个指标</strong>。<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup><sup><a href="#ref10">[10]</a></sup></p>
+        <p><strong>待验证清单（判断）：</strong>（1）AnuVerse-0.5 的参数量与端侧部署成本的真实口径；（2）ActiWorld、RoHIL/EvoHIL 的第三方复现结果；（3）英特尔成都项目能否从验证转为量产订单；（4）SAP 合作能否带来智元/富临之外的付费客户；（5）格力博 OPE 合作的产品与量产时间表；（6）公司在智元3年独家授权到期后的本体策略；（7）营收、毛利率与客户集中度；（8）投后估值与老股东持股比例的真实变化。</p>
+      </div>
+
+      <h2 id="refs">3 参考资料</h2>
+      <div class="references">
+        <ol>
+          <li id="ref1">富临精工股份有限公司《关于签署〈人形机器人应用项目投资合作协议〉的公告》（公告编号2025-004），2025-02-07. <a href="https://file.finance.qq.com/finance/hs/pdf/2025/02/07/1222485162.PDF" target="_blank" rel="noopener">https://file.finance.qq.com/finance/hs/pdf/2025/02/07/1222485162.PDF</a>（深交所/巨潮披露文件的转载镜像，已下载全文核对）</li>
+          <li id="ref2">富临精工股份有限公司《关于签署〈人形机器人应用项目合作框架协议〉的公告》（公告编号2024-059），2024-10-10. <a href="https://static.cninfo.com.cn/finalpage/2024-10-10/1221360121.PDF" target="_blank" rel="noopener">https://static.cninfo.com.cn/finalpage/2024-10-10/1221360121.PDF</a></li>
+          <li id="ref3">富临精工股份有限公司《2025年年度报告》，2026-04-29. <a href="http://static.cninfo.com.cn/finalpage/2026-04-29/1225247752.PDF" target="_blank" rel="noopener">http://static.cninfo.com.cn/finalpage/2026-04-29/1225247752.PDF</a>（第187、246、263页：联营企业、关联采购172.28万元、权益法投资损失250.29万元、期末账面价值372.57万元）</li>
+          <li id="ref4">富临精工股份有限公司《2026年半年度报告》，2026-08-27. <a href="http://static.cninfo.com.cn/finalpage/2026-08-27/1225510546.PDF" target="_blank" rel="noopener">http://static.cninfo.com.cn/finalpage/2026-08-27/1225510546.PDF</a>（关联采购14.90万元、权益法投资损失55.94万元、期末账面价值376.54万元）</li>
+          <li id="ref5">证券时报·人民财讯《格力博：已增资智元创新旗下浙江智鼎和安努智能 并达成合作》，2025-09-01. <a href="https://stcn.com/article/detail/3316435.html" target="_blank" rel="noopener">https://stcn.com/article/detail/3316435.html</a></li>
+          <li id="ref6">上海证券报《300353，连投三家具身智能核心企业》，2025-10-02. <a href="https://finance.eastmoney.com/a/202510023528140656.html" target="_blank" rel="noopener">https://finance.eastmoney.com/a/202510023528140656.html</a></li>
+          <li id="ref7">甲子光年《专访安努智能文宏杰：什么是具身智能难而正确的事？》，2026-09-14. <a href="https://www.163.com/dy/article/L6QEPSV80512MLBG.html" target="_blank" rel="noopener">https://www.163.com/dy/article/L6QEPSV80512MLBG.html</a></li>
+          <li id="ref8">量子位（奇绩创坛齐思社区转载）《一周推出6款模型，Annu Intelligence推动工业智能闭环创新》，2026-09. <a href="https://news.miracleplus.com/share_link/153562" target="_blank" rel="noopener">https://news.miracleplus.com/share_link/153562</a></li>
+          <li id="ref9">TheRoboRadar《安努智能一周连发6款模型，打通工业具身智能数据到部署全链路》，2026-09-10. <a href="https://theroboradar.com/news/anu-robotics-six-embodied-ai-models-industrial-59545e" target="_blank" rel="noopener">https://theroboradar.com/news/anu-robotics-six-embodied-ai-models-industrial-59545e</a></li>
+          <li id="ref10">塔猴·赛博情报员《工业具身智能批量落地的破局者：安努智能》，2026-09-11. <a href="https://www.tahou.com/article/217032909894226949" target="_blank" rel="noopener">https://www.tahou.com/article/217032909894226949</a></li>
+          <li id="ref11">火星财经（原文为36氪专访）《从接工单到算ROI，安努智能押注具身智能商业化》，2026-08-28. <a href="https://news.marsbit.co/20260828150310382032.html" target="_blank" rel="noopener">https://news.marsbit.co/20260828150310382032.html</a></li>
+          <li id="ref12">中新经纬《V观财报｜格力博：与智元体系的合作处于早期推进阶段》，2026-11-19. <a href="https://www.jwview.com/jingwei/kb/m/11-19/240903.shtml" target="_blank" rel="noopener">https://www.jwview.com/jingwei/kb/m/11-19/240903.shtml</a></li>
+          <li id="ref13">证券之星《巨星农牧（603477.SH）新增一起对外投资，被投资公司为成都安努智能技术有限公司》，2026-09-24. <a href="https://wap.stockstar.com/detail/RB2026092400004543" target="_blank" rel="noopener">https://wap.stockstar.com/detail/RB2026092400004543</a></li>
+          <li id="ref14">腾讯新闻/封面新闻《盘点：成都9月重要投融资事件及产业环境数据汇总》，2026-09-30. <a href="https://news.qq.com/rain/a/20260930A04VCF00" target="_blank" rel="noopener">https://news.qq.com/rain/a/20260930A04VCF00</a></li>
+          <li id="ref15">innoHere《安努智能 公司详情·十大股东》. <a href="https://www.innohere.com/ir/158996/holder.html" target="_blank" rel="noopener">https://www.innohere.com/ir/158996/holder.html</a>（2026-11-23 访问）</li>
+          <li id="ref16">innoHere《安努智能 融资历史》. <a href="https://innohere.com/ir/158996/finance.html" target="_blank" rel="noopener">https://innohere.com/ir/158996/finance.html</a>（2026-11-23 访问）</li>
+          <li id="ref17">投资界（清科）《安努智能 机器人应用方案服务商》. <a href="https://vc.pedaily.cn/company/716802.html" target="_blank" rel="noopener">https://vc.pedaily.cn/company/716802.html</a>（累计披露融资约3,000万元；估值未披露）</li>
+          <li id="ref18">盖世具身智能《成都安努智能技术有限公司》. <a href="https://www.gasgoo.com/robot/data/259-%E6%88%90%E9%83%BD%E5%AE%89%E5%8A%AA%E6%99%BA%E8%83%BD%E6%8A%80%E6%9C%AF%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/" target="_blank" rel="noopener">https://www.gasgoo.com/robot/data/259-成都安努智能技术有限公司/</a>（统一社会信用代码、参保81人、注册资本1,608.08万元）</li>
+          <li id="ref19">36氪 PitchHub《安努智能 项目信息》. <a href="https://pitchhub.36kr.com/project/3306735460922881" target="_blank" rel="noopener">https://pitchhub.36kr.com/project/3306735460922881</a>（启元家庭投影合作、股东口径）</li>
+          <li id="ref20">投中网《安努智能获格力博等投资，共拓具身智能机器人市场》，2025-05-28. <a href="https://m.chinaventure.com.cn/news/114-20250528-386495.html" target="_blank" rel="noopener">https://m.chinaventure.com.cn/news/114-20250528-386495.html</a></li>
+          <li id="ref21">36氪《“安努智能”完成数千万级种子轮融资》，2025-05. <a href="https://eu.36kr.com/zh/newsflashes/3300838980786690" target="_blank" rel="noopener">https://eu.36kr.com/zh/newsflashes/3300838980786690</a></li>
+          <li id="ref22">安努智能微信公众号《上海市普陀区委书记胡广杰一行莅临安努智能考察调研》（文章未标年份，推断为2025-07-09）. <a href="http://mp.weixin.qq.com/s?__biz=Mzk3NTc2NDU5OQ==&mid=2247483977&idx=1&sn=2c84251a9a3b4dd3d471a3f0f809aee7" target="_blank" rel="noopener">http://mp.weixin.qq.com/s?__biz=Mzk3NTc2NDU5OQ==&amp;mid=2247483977&amp;idx=1&amp;sn=2c84251a9a3b4dd3d471a3f0f809aee7</a>（微信正文存在环境校验，本页内容依据搜索索引摘要与第三方转述核对，未能逐字读取原文）</li>
+          <li id="ref23">安努智能微信公众号《安努智能×英特尔具身智能联合解决方案，荣登英特尔全球官网》（公众号发布时间未能直接读取；正文受微信环境校验限制，结论经英特尔官网条目与第三方报道交叉核对）. <a href="http://mp.weixin.qq.com/s?__biz=Mzk3NTc2NDU5OQ==&mid=2247483850&idx=1&sn=c376faabcdf9543101c03843053f24d3" target="_blank" rel="noopener">http://mp.weixin.qq.com/s?__biz=Mzk3NTc2NDU5OQ==&amp;mid=2247483850&amp;idx=1&amp;sn=c376faabcdf9543101c03843053f24d3</a></li>
+          <li id="ref24">中国工业新闻网《工业AI+具身智能 看工博会企业如何解锁制造业新可能》，2025-09-28. <a href="https://www.cinn.cn/yc/2025/09-28/q19pVVyk.html" target="_blank" rel="noopener">https://www.cinn.cn/yc/2025/09-28/q19pVVyk.html</a></li>
+          <li id="ref25">成都市人民政府《成都打造人工智能产业发展新高地第一批项目名单公示》，2026-09-24. <a href="https://www.chengdu.gov.cn/cdsrmzf/c175163/2026-09/24/content_71afd3b502c74d4e8420953420b1de80.shtml" target="_blank" rel="noopener">https://www.chengdu.gov.cn/cdsrmzf/c175163/2026-09/24/content_71afd3b502c74d4e8420953420b1de80.shtml</a></li>
+          <li id="ref26">安努智能微信公众号《安努智能入围2026年成都市人工智能产业政策首批拟支持项目名单》，2026-08（公司自述；正文受微信环境校验限制，未在成都市政府公示正文中检索到“安努智能”条目）. <a href="http://mp.weixin.qq.com/s?__biz=Mzk3NTc2NDU5OQ==&mid=2247484101&idx=1&sn=ca8f01e55dfe68149a27e031fd5b4fc4" target="_blank" rel="noopener">http://mp.weixin.qq.com/s?__biz=Mzk3NTc2NDU5OQ==&amp;mid=2247484101&amp;idx=1&amp;sn=ca8f01e55dfe68149a27e031fd5b4fc4</a></li>
+          <li id="ref27">具身研习社《安努智能完成千万级种子轮融资，具身智能企业奔向海外市场》，2025-05. <a href="http://www.jushenyanxishe.com/archives/496853" target="_blank" rel="noopener">http://www.jushenyanxishe.com/archives/496853</a></li>
+          <li id="ref28">Intel《AgiBot + ANU: Humanoid Robots Empower Smart Manufacturing》（内容编号920112，页面日期2026-05-20）. <a href="https://www.intel.com/content/www/us/en/content-details/920112/agibot-anu-humanoid-robots-empower-smart-manufacturing.html" target="_blank" rel="noopener">https://www.intel.com/content/www/us/en/content-details/920112/agibot-anu-humanoid-robots-empower-smart-manufacturing.html</a>（正文经 WebFetch 读取：AgiBot A2-W + ANU 强化学习中间件，用于拆垛与重复搬运）</li>
+        </ol>
+      </div>
+
+      <div class="page-footer"><p>具身智能Wiki · 安努智能 · 数据截止 2026-11-23 · 事实性内容均标注来源；分析层为作者判断</p></div>
+    </article>
+  </div>
+</div>
+<script>
+  (function(){
+    var links = document.querySelectorAll('.toc-nav a');
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[e.target.id]; if(a) a.classList.add('active');
+        }
+      });
+    }, {rootMargin: '-10% 0px -80% 0px'});
+    document.querySelectorAll('h2[id],h3[id]').forEach(function(h){ obs.observe(h); });
+  })();
+</script>
+</body>
+</html>
