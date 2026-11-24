@@ -25,7 +25,7 @@
   .toc-nav a.active { color: #1a3a5c; font-weight: 700; }
   .toc-nav .toc-lvl2 { font-weight: 600; }
   .toc-nav .toc-lvl3 { padding-left: 14px; font-size: 0.78rem; }
-  .toc-nav .toc-lvl4 { padding-left: 14px; font-size: 0.74rem; color: #54595d; }
+  .toc-nav .toc-lvl4 { padding-left: 24px; font-size: 0.74rem; color: #54595d; }
   .wiki-article { grid-area: article; padding: 20px 28px 40px 24px; min-width: 0; }
   .infobox { float: right; width: 280px; margin: 0 0 20px 24px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; font-size: 0.78rem; line-height: 1.45; shape-outside: margin-box; }
   .infobox-title { background: var(--accent); color: #fff; text-align: center; padding: 6px 8px; font-size: 0.95rem; font-weight: 700; border-radius: 4px 4px 0 0; }
@@ -42,16 +42,19 @@
   .wiki-article li { margin: 3px 0; line-height: 1.7; }
   .wikitable { border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; width: 100%; border: 1px solid #a2a9b1; }
   .wikitable.infotable { width: auto; min-width: 320px; }
-  .table-wrapper { overflow: hidden; }
+  .table-wrapper { overflow-x: auto; }
   .wikitable td:first-child, .wikitable th:first-child { white-space: nowrap; }
   .wikitable th { background: var(--table-header); border: 1px solid #a2a9b1; padding: 5px 8px; text-align: center; font-weight: 600; }
   .wikitable td { border: 1px solid #a2a9b1; padding: 4px 8px; vertical-align: top; }
   .wikitable tr:nth-child(even) { background: var(--table-stripe); }
+  .wikitable td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .wikitable td.ctr { text-align: center; }
   .tag { display: inline-block; background: #eaf3f8; color: #1a3a5c; padding: 1px 6px; border-radius: 3px; font-size: 0.78rem; margin: 1px 2px; border: 1px solid #c8d9e8; }
   .tag-info { background: #e8f0fe; color: #1a5096; border-color: #b8d4f0; }
   .tag-warn { background: #fef6e7; color: #7a5d00; border-color: #e8d5a0; }
   .callout { border-left: 4px solid #1a3a5c; background: #f0f4f8; padding: 10px 14px; margin: 12px 0; font-size: 0.85rem; }
   .callout-title { font-weight: 700; color: #1a3a5c; margin-bottom: 4px; }
+  .callout.warn { border-left-color: #b8860b; background: #fdf8ec; }
   .analysis-block { border: 1px solid #ddd; background: #fafafa; padding: 14px 18px; margin: 12px 0; border-radius: 4px; }
   .analysis-block h4 { color: #1a3a5c; margin-top: 0; font-size: 0.92rem; }
   .references { font-size: 0.82rem; margin-top: 24px; }
@@ -64,7 +67,7 @@
 <body>
 <div class="page-container">
   <div class="top-nav"><a href="../index.html">具身智能Wiki</a> <span class="breadcrumb-sep">›</span> <span>优艾智合</span></div>
-  <div class="wiki-header"><h1>优艾智合</h1><div class="subtitle">YOUIBOT · HKEX递表中 · 2017年成立 · 全球工业移动操作机器人第一 · 投后估值超20亿元</div></div>
+  <div class="wiki-header"><h1>优艾智合</h1><div class="subtitle">YOUIBOT · 港交所18C递表 · 2017年成立 · 全球工业移动操作机器人第一 · Pre-IPO投后估值26.5亿元</div></div>
   <div class="wiki-layout">
     <nav class="toc-nav" id="tocNav">
       <div class="toc-title">目录</div>
@@ -72,228 +75,320 @@
         <li class="toc-lvl2"><a href="#facts">1 事实层</a></li>
         <li class="toc-lvl3"><a href="#basic">1.1 基本信息</a></li>
         <li class="toc-lvl3"><a href="#team">1.2 创始人及核心团队</a></li>
-        <li class="toc-lvl3"><a href="#funding">1.3 融资与股东</a></li>
+        <li class="toc-lvl3"><a href="#funding">1.3 融资、股东与IPO</a></li>
         <li class="toc-lvl3"><a href="#tech">1.4 技术路线</a></li>
-        <li class="toc-lvl3"><a href="#products">1.5 产品形态</a></li>
-        <li class="toc-lvl3"><a href="#scenarios">1.6 应用场景</a></li>
+        <li class="toc-lvl3"><a href="#products">1.5 产品矩阵</a></li>
+        <li class="toc-lvl3"><a href="#scenarios">1.6 应用场景（重点）</a></li>
+        <li class="toc-lvl4"><a href="#s-overview">1.6.1 场景总览：五个垂直、两套逻辑</a></li>
+        <li class="toc-lvl4"><a href="#s-semi">1.6.2 半导体：最深的水位</a></li>
+        <li class="toc-lvl4"><a href="#s-energy">1.6.3 能源化工：利润引擎</a></li>
+        <li class="toc-lvl4"><a href="#s-battery">1.6.4 锂电：最大增量与最大风险</a></li>
+        <li class="toc-lvl4"><a href="#s-utility">1.6.5 公用事业：小单复制</a></li>
+        <li class="toc-lvl4"><a href="#s-3c">1.6.6 3C及其他：主动收缩</a></li>
+        <li class="toc-lvl4"><a href="#s-overseas">1.6.7 海外：6.3%的第二曲线</a></li>
+        <li class="toc-lvl4"><a href="#s-economics">1.6.8 场景交付经济学</a></li>
         <li class="toc-lvl3"><a href="#commercial">1.7 商业化进展</a></li>
         <li class="toc-lvl3"><a href="#finance">1.8 财务数据</a></li>
         <li class="toc-lvl3"><a href="#other">1.9 其他信息</a></li>
         <li class="toc-lvl2"><a href="#analysis">2 分析层</a></li>
-        <li class="toc-lvl4"><a href="#a1">2.1 团队背景与场景选择匹配度</a></li>
-        <li class="toc-lvl4"><a href="#a2">2.2 技术路线与场景适配性</a></li>
-        <li class="toc-lvl4"><a href="#a3">2.3 股东/资本结构影响</a></li>
-        <li class="toc-lvl4"><a href="#a4">2.4 试错与路径调整</a></li>
-        <li class="toc-lvl4"><a href="#a5">2.5 竞争定位与取舍</a></li>
-        <li class="toc-lvl4"><a href="#a6">2.6 其他重要观察</a></li>
+        <li class="toc-lvl4"><a href="#a1">2.1 场景组合的真相</a></li>
+        <li class="toc-lvl4"><a href="#a2">2.2 半导体的护城河在“第6次订单”</a></li>
+        <li class="toc-lvl4"><a href="#a3">2.3 锂电：用毛利率换规模</a></li>
+        <li class="toc-lvl4"><a href="#a4">2.4 3C撤退与公用事业小单化</a></li>
+        <li class="toc-lvl4"><a href="#a5">2.5 “复购”的含金量：纵向与横向</a></li>
+        <li class="toc-lvl4"><a href="#a6">2.6 三个先行指标与估值口径</a></li>
         <li class="toc-lvl2"><a href="#refs">3 参考资料</a></li>
       </ul>
     </nav>
     <article class="wiki-article">
       <aside class="infobox">
         <div class="infobox-title">优艾智合</div>
-        <div class="ib-row"><div class="ib-label">全称</div><div class="ib-value">优艾智合机器人有限公司</div></div>
-        <div class="ib-row"><div class="ib-label">英文</div><div class="ib-value">YOUIBOT (Youibot Robotics)</div></div>
-        <div class="ib-row"><div class="ib-label">成立</div><div class="ib-value">2017年5月</div></div>
-        <div class="ib-row"><div class="ib-label">总部</div><div class="ib-value">深圳（早期）/ 合肥（2025落户）</div></div>
-        <div class="ib-row"><div class="ib-label">上市状态</div><div class="ib-value">港交所递表中（2025.09）</div></div>
-        <div class="ib-section">财务数据（2024年）</div>
-        <div class="ib-row"><div class="ib-label">营收</div><div class="ib-value">2.55亿元（+136% YoY）</div></div>
-        <div class="ib-row"><div class="ib-label">毛利率</div><div class="ib-value">35.2%（2025H1: 38.1%）</div></div>
-        <div class="ib-row"><div class="ib-label">净亏损</div><div class="ib-value">三年半累计约8.35亿元</div></div>
+        <div class="ib-row"><div class="ib-label">全称</div><div class="ib-value">合肥优艾智合机器人股份有限公司</div></div>
+        <div class="ib-row"><div class="ib-label">英文</div><div class="ib-value">YOUIBOT</div></div>
+        <div class="ib-row"><div class="ib-label">成立</div><div class="ib-value">2017年5月16日</div></div>
+        <div class="ib-row"><div class="ib-label">总部</div><div class="ib-value">合肥（深圳、湖州、苏州设基地/子公司）</div></div>
+        <div class="ib-row"><div class="ib-label">上市状态</div><div class="ib-value">港交所18C递表；2026-10-16 证监会备案</div></div>
+        <div class="ib-section">财务数据（2025年）</div>
+        <div class="ib-row"><div class="ib-label">营收</div><div class="ib-value">3.397亿元（+33.3%）</div></div>
+        <div class="ib-row"><div class="ib-label">毛利率</div><div class="ib-value">36.5%（2024: 35.2%）</div></div>
+        <div class="ib-row"><div class="ib-label">经调整净亏损</div><div class="ib-value">1.060亿元（亏损率31.2%）</div></div>
+        <div class="ib-row"><div class="ib-label">IFRS净亏损</div><div class="ib-value">3.843亿元（含赎回负债变动2.494亿元）</div></div>
         <div class="ib-section">估值/融资</div>
-        <div class="ib-row"><div class="ib-label">投后估值</div><div class="ib-value">超20亿元（C+轮后）</div></div>
-        <div class="ib-row"><div class="ib-label">累计融资</div><div class="ib-value">9轮约6.58亿元</div></div>
-        <div class="ib-row"><div class="ib-label">投资方</div><div class="ib-value">SIG、蓝驰、松禾、软银亚洲、IDG、真格等</div></div>
+        <div class="ib-row"><div class="ib-label">Pre-IPO估值</div><div class="ib-value">投前25.0亿元 / 投后26.5亿元（2025-12）</div></div>
+        <div class="ib-row"><div class="ib-label">融资轮次</div><div class="ib-value">10轮；SBVA、IDG、蓝驰、真格、松禾、SIG等</div></div>
         <div class="ib-section">核心数据</div>
-        <div class="ib-row"><div class="ib-label">员工数</div><div class="ib-value">约416人（研发144人）</div></div>
-        <div class="ib-row"><div class="ib-label">专利</div><div class="ib-value">217项授权（30项发明）</div></div>
-        <div class="ib-row"><div class="ib-label">市场地位</div><div class="ib-value">全球工业移动操作机器人第一</div></div>
-        <div class="ib-row"><div class="ib-label">客户</div><div class="ib-value">300+家，覆盖30+国家</div></div>
+        <div class="ib-row"><div class="ib-label">员工</div><div class="ib-value">419人（研发141人，33.7%）</div></div>
+        <div class="ib-row"><div class="ib-label">专利</div><div class="ib-value">241项注册专利（发明43项）</div></div>
+        <div class="ib-row"><div class="ib-label">客户</div><div class="ib-value">2025年205家；累计400+家、800+项目</div></div>
+        <div class="ib-row"><div class="ib-label">市场地位</div><div class="ib-value">全球工业移动操作机器人第一（6.1%）、中国第一（12.0%）</div></div>
         <div class="ib-section">分类标签</div>
-        <div class="ib-row"><div class="ib-label"><span class="tag">工业</span><span class="tag">半导体</span><span class="tag">一脑多态</span></div><div class="ib-value"><span class="tag tag-info">HKEX递表</span><span class="tag tag-info">移动操作</span></div></div>
-        <div class="ib-row"><div class="ib-label">官网</div><div class="ib-value"><a href="https://www.youibot.com" target="_blank">youibot.com</a></div></div>
+        <div class="ib-row"><div class="ib-label"><span class="tag">工业</span><span class="tag">半导体</span><span class="tag">能源电力</span></div><div class="ib-value"><span class="tag tag-info">18C递表</span><span class="tag tag-info">一脑多态</span></div></div>
+        <div class="ib-row"><div class="ib-label">官网</div><div class="ib-value"><a href="https://zh.youibot.com/" target="_blank">youibot.com</a></div></div>
       </aside>
-      <p class="article-intro"><strong>优艾智合（YOUIBOT）</strong>是一家全球领先的移动操作机器人及解决方案提供商，成立于2017年，由西安交通大学机器人学博士张朝辉与同门师兄弟联合创立，总部位于深圳并已落户合肥。公司以「一脑多态」技术架构为核心，覆盖半导体、能源电力、3C制造等行业的工业物流与巡检运维两大业务线。按2024年收入计，优艾智合是全球最大的工业移动操作机器人供应商，中国市场占有率7.1%。2024年营收2.55亿元（同比+136%），毛利率从2022年的11.2%跃升至2025年H1的38.1%。公司已完成9轮融资，累计约6.58亿元，投后估值超20亿元，并于2025年9月向港交所递交招股书，冲刺「移动操作机器人第一股」。</p>
+      <p class="article-intro"><strong>优艾智合（YOUIBOT）</strong>是一家以“一脑多态”为架构的工业具身智能公司，2017年5月由西安交通大学机器人学博士张朝辉与同门师兄弟创立，现总部位于合肥。公司提供工业物流与巡检运维两类移动操作机器人解决方案，2025年收入3.397亿元，按2024年收入计在全球工业移动操作机器人公司中排名第一（份额6.1%），在中国市场排名第一（12.0%），并在中国半导体行业排名第一、能源化工行业排名第二<sup><a href="#ref1">[1]</a></sup>。公司于2025年9月26日首次递表港交所、2026年3月31日二次递表，按18C章以特专科技公司身份申报，2026年10月16日获中国证监会境外上市备案<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup>。</p>
+
       <h2 id="facts">1 事实层</h2>
-      <p style="font-size:0.82rem;color:#54595d;margin-bottom:10px;">来源可靠性标注：<span class="tag tag-info">招股书</span> = IPO/上市公司申报材料 · <span class="tag tag-info">媒体报道</span> = 第三方独立报道 · <span class="tag tag-info">官网/公司自述</span> = 公司官方披露 · <span class="tag tag-info">工商登记</span> = 企业信用信息系统 · <span class="tag tag-info">行业机构</span> = 第三方行业报告</p>
-      <h3 id="basic">1.1 公司基本信息</h3>
+      <p style="font-size:0.82rem;color:#54595d;margin-bottom:10px;">来源可靠性标注：<span class="tag tag-info">招股书</span> = 港交所申报材料（一手） · <span class="tag tag-info">媒体报道</span> = 第三方独立报道 · <span class="tag tag-info">官网/公司自述</span> = 公司官方披露 · <span class="tag tag-info">本页测算</span> = 依据招股书数据计算，公式随文注明</p>
+
+      <h3 id="basic">1.1 基本信息</h3>
       <div class="table-wrapper"><table class="wikitable infotable">
         <tr><th>项目</th><th>内容</th></tr>
-        <tr><td>公司全称</td><td>优艾智合机器人有限公司</td></tr>
-        <tr><td>英文名称</td><td>Youibot Robotics Co., Ltd. / YOUIBOT</td></tr>
-        <tr><td>成立时间</td><td>2017年5月</td></tr>
-        <tr><td>注册地</td><td>深圳（早期）；2025年落户合肥</td></tr>
-        <tr><td>上市情况</td><td>港交所递表中（2025年9月29日递表）</td></tr>
-        <tr><td>创始人/CEO</td><td>张朝辉（1992年生，西安交大机器人学博士）</td></tr>
-        <tr><td>员工规模</td><td>约416人，研发144人（34.6%）</td></tr>
-        <tr><td>核心定位</td><td>工业移动操作机器人全栈解决方案商</td></tr>
-        <tr><td>知识产权</td><td>217项授权专利（30项发明+134项实用新型），67项软件著作权，约130项在审</td></tr>
-        <tr><td>官网</td><td>youibot.com</td></tr>
-      </table></div>
-
-      <h4>发展沿革</h4>
-      <div class="table-wrapper"><table class="wikitable">
-        <tr><th>时间</th><th>事件</th></tr>
-        <tr><td>2017年5月</td><td>张朝辉与同实验室4位同学在西安交大创立优艾智合</td></tr>
-        <tr><td>2017年9月</td><td>获种子轮约100万元融资（西交一八九六资本、HAX、PNP）</td></tr>
-        <tr><td>2018-2021年</td><td>完成A轮至B++轮，累计超4亿元（SIG海纳亚洲、蓝驰创投、软银亚洲、IDG资本、真格基金等）</td></tr>
-        <tr><td>2021年</td><td>业务重心从早期巡检扩展至工业物流，构建「技术-场景-产品」飞轮</td></tr>
-        <tr><td>2024年</td><td>完成C轮约14亿元融资（合肥东城产投、吴兴人才产业集团）；按收入计成为全球工业移动操作机器人第一</td></tr>
-        <tr><td>2025年7月</td><td>完成C+轮2.2亿元融资（松禾资本领投）</td></tr>
-        <tr><td>2025年8月</td><td>发布行业首创「一脑多态」双足人形机器人「凌枢」</td></tr>
-        <tr><td>2025年9月</td><td>向港交所递交招股书，冲刺「移动操作机器人第一股」</td></tr>
-        <tr><td>2025年11月</td><td>全球首台双臂协作巡操机器人「钧仪」在南方电网220kV变电站正式投运</td></tr>
-        <tr><td>2025年（全年）</td><td>入围IEEE/IFR IERA Award；发布《具身智能复合移动机器人产业发展蓝皮书》</td></tr>
+        <tr><td>公司全称</td><td>合肥优艾智合机器人股份有限公司<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>英文名称</td><td>YOUIBOT</td></tr>
+        <tr><td>成立时间</td><td>2017年5月16日，由张朝辉、梅雪松、边旭、许瑨、赵万秋五人根据中国法律成立<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>总部与基地</td><td>总部合肥；深圳（龙岗）、湖州、苏州设有办公/生产场地<sup><a href="#ref11">[11]</a></sup></td></tr>
+        <tr><td>创始人/CEO</td><td>张朝辉（1992年生，西安交大机器人学博士）<sup><a href="#ref9">[9]</a></sup></td></tr>
+        <tr><td>员工规模</td><td>419名全职雇员，其中研发141人（33.7%），销售与营销72人<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>专利</td><td>241项在中国国家知识产权局注册的专利，含43项发明专利、140项实用新型<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>核心定位</td><td>工业移动操作机器人（含人形机器人）全栈解决方案商，聚焦工业物流与巡检运维两大场景<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>上市板块</td><td>港交所主板《上市规则》第18C章“已商业化公司”，中金公司独家保荐<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></td></tr>
+        <tr><td>官网</td><td><a href="https://zh.youibot.com/" target="_blank">zh.youibot.com</a>（www.youibot.com 跳转英文站）</td></tr>
       </table></div>
 
       <h3 id="team">1.2 创始人及核心团队</h3>
-      <p>优艾智合由张朝辉与同实验室4位同学于2017年共同创立，最早的4位创始成员至今全部仍在公司。团队呈现典型的「学院派创业」特征——核心成员均为西安交大机器人学背景出身，导师梅雪松教授出任公司首席科学家。</p>
+      <p>公司核心团队来自西安交通大学同一实验室，导师梅雪松出任首席科学家，形成“导师+同门”的创业结构。张朝辉担任董事长、执行董事兼CEO；边旭任执行董事兼CTO，负责算法与系统；许瑨任联合创始人兼首席产品官；赵万秋任联合创始人兼首席具身智能工程师<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref13">[13]</a></sup>。张朝辉1992年出生，在西安交大攻读机器人学博士期间带团队南下深圳，2017年在华强北一间不足20平方米的隔间里调试机器人原型<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref23">[23]</a></sup>。</p>
       <div class="table-wrapper"><table class="wikitable">
-        <tr><th>角色</th><th>姓名</th><th>背景/履历</th></tr>
-        <tr><td>创始人/CEO/董事会主席</td><td>张朝辉</td><td>1992年生，安徽宿州人，西安交通大学机器人学博士研究生。在校期间主攻移动机器人自主定位与导航。2017年在读博期间创立优艾智合，带领团队从西安交大实验室走向深圳华强北。福布斯中国/亚洲U30精英，胡润U30中国创业领袖。</td></tr>
-        <tr><td>联合创始人/CTO</td><td>边旭</td><td>32岁，负责整体技术管理，福布斯中国U30精英。</td></tr>
-        <tr><td>联合创始人</td><td>许瑨</td><td>负责产品方向，福布斯中国U30精英。</td></tr>
-        <tr><td>联合创始人/研究院首席科学家</td><td>赵万秋</td><td>专注新产品研发，36Under36科学家型创业者。</td></tr>
-        <tr><td>执行董事/副总经理</td><td>郑昊</td><td>45岁，2018年加入，曾任米其林（中国）总部孵化器CTO。</td></tr>
-        <tr><td>执行董事/首席战略官</td><td>梅婉箐</td><td>36岁，2020年加入，曾任大疆企业发展经理。</td></tr>
-        <tr><td>首席科学家（导师）</td><td>梅雪松</td><td>西安交通大学教授，为公司提供学术技术支持。</td></tr>
+        <tr><th>姓名</th><th>职务</th><th>背景与分工</th></tr>
+        <tr><td>张朝辉</td><td>董事长、执行董事、CEO</td><td>1992年生，西安交大机器人学博士；负责整体战略与经营<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref9">[9]</a></sup></td></tr>
+        <tr><td>梅雪松</td><td>首席科学家</td><td>西安交大教授，创始团队成员之一<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>边旭</td><td>执行董事、CTO</td><td>负责算法与系统开发；FabriX发布时代表公司阐述“效率—泛化—可靠”三角<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref13">[13]</a></sup></td></tr>
+        <tr><td>许瑨</td><td>联合创始人、首席产品官</td><td>2026年SEMICON发布三款半导体新品<sup><a href="#ref12">[12]</a></sup></td></tr>
+        <tr><td>赵万秋</td><td>联合创始人、首席具身智能工程师</td><td>负责跨具身集群协作技术<sup><a href="#ref13">[13]</a></sup></td></tr>
       </table></div>
 
-      <h3 id="funding">1.3 融资与股东</h3>
+      <h3 id="funding">1.3 融资、股东与IPO</h3>
+      <p>公司自成立至2025年12月共完成10轮融资，投资方包括SBVA（软银亚洲）、IDG、蓝驰创投、真格基金、松禾资本、SIG、SOSV等<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref10">[10]</a></sup>。招股书披露的最后一轮为2025年12月的Pre-IPO轮：投前估值25.0亿元，融资1.495亿元，投后估值26.495亿元<sup><a href="#ref1">[1]</a></sup>。此前媒体广泛引用的“IPO前估值20.8亿元”来自另一口径（九轮融资后的估值表述），与本页采用的招股书最后一轮投后口径相差约5.7亿元，阅读时需注意区分<sup><a href="#ref6">[6]</a></sup>。</p>
       <div class="table-wrapper"><table class="wikitable">
-        <tr><th>轮次</th><th>时间</th><th>金额</th><th>投资方</th></tr>
-        <tr><td>种子轮</td><td>2017.09</td><td>约100万元</td><td>西交一八九六资本、HAX、PNP</td></tr>
-        <tr><td>A轮至B++轮</td><td>2020-2021</td><td>累计超4亿元</td><td>SIG海纳亚洲、蓝驰创投、软银亚洲、IDG资本、真格基金、英诺天使基金</td></tr>
-        <tr><td>C轮</td><td>2024年</td><td>约14亿元</td><td>合肥东城产投、吴兴人才产业集团</td></tr>
-        <tr><td>C+轮</td><td>2025.07</td><td>2.2亿元</td><td>松禾资本（领投）</td></tr>
+        <tr><th>时间</th><th>事项</th><th>关键数据</th></tr>
+        <tr><td>2017-08</td><td>种子轮（SOSV III等）</td><td>公司最早的外部融资<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>2018-2022</td><td>天使轮至B++轮</td><td>完成从实验室到工业交付的资本积累；B++轮后估值约18.6亿元<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>2025-12</td><td>Pre-IPO轮</td><td>投前25.0亿元、融资1.495亿元、投后26.495亿元<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>2025-09-26</td><td>首次递表港交所</td><td>18C章，中金独家保荐；后失效<sup><a href="#ref2">[2]</a></sup></td></tr>
+        <tr><td>2026-03-31</td><td>二次递表</td><td>本页主要一手数据源（申请版本）<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>2026-10-16</td><td>证监会境外上市备案</td><td>拟发行不超过4,947.78万股；37名股东合计2.438亿股“全流通”<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup></td></tr>
       </table></div>
-      <p>累计完成9轮融资约6.58亿元，上市前投后估值超20亿元。IPO前主要股东：张朝辉个人持股8.80%，通过西安优艾众合科技控制15.61%，一致行动人合计约30.24%；SIG海纳亚洲11.51%（最大外部股东）；蓝驰创投7.26%；松禾资本6.18%；软银亚洲（韩国SBVA）5.22%；真格基金4.33%。</p>
+      <p>截至最后实际可行日期，张朝辉持股8.30%，蓝驰上海新仲5.88%，SBVA实体4.93%，北京新动力4.89%，真格景源4.09%，合肥东城3.63%，兴产（湖州）3.18%，安庆松禾3.18%，梅雪松2.87%，边旭2.63%<sup><a href="#ref1">[1]</a></sup>。</p>
 
       <h3 id="tech">1.4 技术路线</h3>
-      <div class="table-wrapper"><table class="wikitable">
-        <tr><th>维度</th><th>详情</th></tr>
-        <tr><td>总体AI架构</td><td>「一脑多态」——MAIC（Mobile AI Comprehension）高泛化工业具身智能模型为「一脑」，CBB模块化硬件架构为「多态」。支持大规模异构机器人集群调度与跨场景迁移。</td></tr>
-        <tr><td>行业垂直模型</td><td>YOUI TMS（工业物流管理模型）+ YOUI INS（智能巡检运维模型）</td></tr>
-        <tr><td>导航定位</td><td>Fusion SLAM融合激光导航算法，毫米级精准定位。多模态融合感知，自适应多臂协同操作。</td></tr>
-        <tr><td>模块化硬件</td><td>CBB架构：标准化高精度关节+多地形移动平台+多模态传感+多样化末端执行器</td></tr>
-        <tr><td>人形机器人</td><td>「天演」系列：凌枢（双足人形，1.66m/40kg/33DOF）、巡霄（轮式人形），继承MAIC模型能力</td></tr>
-        <tr><td>软件架构</td><td>微服务架构，全栈自研YOUIFleet集群调度系统、YOUITMS物流管理系统</td></tr>
-      </table></div>
+      <p>“一脑多态”由两层构成：“一脑”是自研的高泛化工业具身智能模型MAIC，负责感知、决策与交互；“多态”是CBB（通用构建单元）模块化硬件架构，把机器人本体拆成标准模块，组合出不同形态<sup><a href="#ref1">[1]</a></sup>。在软件层，公司针对两大场景分别开发了YOUI TMS（工业物流管理模型）与YOUI INS（智能巡检运维模型），把工艺标准、安全规则、操作规范沉淀为行业知识库<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref22">[22]</a></sup>。</p>
+      <p>关键工程指标：定位精度±2mm；搬运震动低至0.1g；最高可在ISO Class 3洁净车间使用；集群调度平台可同时协调500台异构机器人；系统支持感知—决策—交互的毫秒级闭环<sup><a href="#ref1">[1]</a></sup>。2026年6月发布的FabriX（智合）模型采用边端双重架构：多模态MOE基座模型基于工业真机数据训练，机理控制的确定性结果作为先验引导，并将强化学习与VLA结合，形成在线训练闭环<sup><a href="#ref13">[13]</a></sup>。公司称FabriX可在50条数据采集训练后达到约90%的任务成功率，并以24小时为周期循环训练<sup><a href="#ref13">[13]</a></sup>。</p>
+      <p>CBB的降本效果已体现在报表上：存货及合同成本从2023年末的1.31亿元降至2025年末的4,990万元，存货周转天数从532.0天降至125.1天<sup><a href="#ref1">[1]</a></sup>。招股书解释，CBB整合并优化各产品线部件、减少所需不同部件数量，并通过批量采购标准零件简化供应链<sup><a href="#ref1">[1]</a></sup>。</p>
 
-      <h3 id="products">1.5 产品形态</h3>
+      <h3 id="products">1.5 产品矩阵</h3>
       <div class="table-wrapper"><table class="wikitable">
-        <tr><th>产品系列</th><th>型号</th><th>形态/参数</th><th>定位</th></tr>
-        <tr><td rowspan="2">工业物流</td><td>OW8</td><td>晶圆搬运机器人，毫米级运动精度、亚毫米级操作精度</td><td>半导体FAB晶圆搬运</td></tr>
-        <tr><td>ATS</td><td>晶圆巴士，晶圆盒自动运输与装卸</td><td>半导体产线物流</td></tr>
-        <tr><td rowspan="2">巡检运维</td><td>钧仪</td><td>全球首台双臂协作巡操机器人，双臂负载5kg，重复定位±0.1mm</td><td>变电站无人化巡检与操作</td></tr>
-        <tr><td>智运</td><td>全球首台全向移动双臂协作机器人</td><td>10kV开关柜无人化作业</td></tr>
-        <tr><td rowspan="2">人形（天演系列）</td><td>凌枢</td><td>双足人形，1.66m/40kg/33DOF，全向移动，适应复杂地形</td><td>半导体巡检、电力运维</td></tr>
-        <tr><td>巡霄</td><td>轮式人形，适配大型复杂室内环境</td><td>半导体Sub Fab、配电间</td></tr>
+        <tr><th>产品线</th><th>型号</th><th>场景与关键参数</th></tr>
+        <tr><td>半导体工业物流</td><td>OW12、OW8、OWC、OWM</td><td>OW12面向12英寸晶圆制造，ISO Class 3，震动≤0.3g，兼容FOUP/FOSB/Metal CST；OW8面向8英寸；OWC用于前道、ISO Class 4、650mm窄道、取放≤25秒；OWM面向封装测试<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>晶圆/物料转运</td><td>ATS6、ATS12</td><td>ATS6密封舱+FFU，非洁净环境下舱内保持ISO Class 5，可跨洁净室、乘电梯、过风淋室；ATS12一次搭载12个12英寸FOUP，ISO Class 4，震动≤0.1g<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>锂电/3C物流</td><td>L300、L1000、C1500、CF1000</td><td>与OW系列共用技术架构、软件算法与核心零部件，针对锂电/3C场景做适配与简化<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>巡检运维</td><td>ARIS系列：电力操作、室内轮式、轨道式、室外轮式</td><td>集成摄像头、声纹、气体、局部放电等传感器；支持告警、巡检报表与遥操作<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>人形机器人</td><td>天演系列：巡霄、凌枢、钧仪、隙锋</td><td>面向非结构化环境、人机协同、复用人类工具；覆盖数据机房、半导体Sub Fab、极地科考、戈壁风电光伏巡检等<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>2026年新品</td><td>OW12-300、OW8-350、ATS6F</td><td>SEMICON China 2026首发；取放≤25秒、7×24连续作业；OW8-350可在650mm窄道通行；ATS6F为行业首创跨洁净度运行<sup><a href="#ref12">[12]</a></sup></td></tr>
+        <tr><td>人形新品</td><td>隙锋</td><td>轮式人形，28个自由度，作业高度0–2400mm，连续作业8–10小时；标准型29.9万元、进取型49.9万元（厂商公布）<sup><a href="#ref14">[14]</a></sup></td></tr>
       </table></div>
+      <p>需要区分“发布”与“收入”：隙锋发布时签约4,000台意向订单，公司明确这是意向订单，尚未转化为确认收入<sup><a href="#ref13">[13]</a></sup><sup><a href="#ref15">[15]</a></sup>；截至2025年末，招股书收入仍全部来自移动操作机器人解决方案，人形机器人未单独形成收入分部<sup><a href="#ref1">[1]</a></sup>。</p>
 
-      <h3 id="scenarios">1.6 应用场景</h3>
+      <h3 id="scenarios">1.6 应用场景（重点）</h3>
+
+      <div class="callout warn">
+        <div class="callout-title">口径说明：三个容易读错的地方</div>
+        <p><strong>其一，订单数不等于客户数。</strong>多家媒体把“半导体客户从35家增至93家”“锂电客户从13家增至27家”当作客户数，但招股书客户表显示：半导体客户2023/2024/2025年为32/38/38家，锂电为6/7/10家，能源化工为35/46/73家，3C为71/70/49家；35、93、13、27等数字实际是<em>订单数</em><sup><a href="#ref1">[1]</a></sup><sup><a href="#ref5">[5]</a></sup>。本页所有客户数均取自招股书客户表，订单数单列。</p>
+        <p><strong>其二，2026年上半年数据来自媒体引述的“2026年10月版招股书”。</strong>本页一手财务数据以2026年3月31日港交所申请版本为准（覆盖2023–2025三个完整年度）；2026年上半年（1H26）数字仅在媒体引述中出现，港交所公开渠道在本页检索时未获取到该版本全文，故单独标注为“媒体引述”，不与一手数据混用<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup>。</p>
+        <p><strong>其三，单均收入为本页测算。</strong>公式为“该场景年度收入 ÷ 该场景年度订单数”，用于观察项目颗粒度变化，不代表公司披露的客单价<sup><a href="#ref1">[1]</a></sup>。</p>
+      </div>
+
+      <h4 id="s-overview">1.6.1 场景总览：五个垂直、两套逻辑</h4>
+      <p>优艾智合的收入按“两大应用场景 × 五个垂直行业”切分：工业物流（半导体、3C及其他制造、锂电）与巡检运维（能源化工、公用事业）。2025年工业物流收入2.017亿元（占59.4%），巡检运维收入1.380亿元（占40.6%）<sup><a href="#ref1">[1]</a></sup>。但真正决定盈利质量的是五个垂直行业：巡检运维整体毛利率48.1%，工业物流只有28.6%<sup><a href="#ref1">[1]</a></sup>。</p>
       <div class="table-wrapper"><table class="wikitable">
-        <tr><th>行业</th><th>应用内容</th><th>标杆客户</th></tr>
-        <tr><td>半导体</td><td>晶圆搬运、晶圆盒运输装卸、Sub Fab巡检</td><td>全球前三大晶圆代工厂中的2家、中芯国际、华天科技</td></tr>
-        <tr><td>能源电力</td><td>变电站无人化巡检、开关柜高精度作业</td><td>南方电网广州供电局</td></tr>
-        <tr><td>3C电子</td><td>产线物料搬运、智能调度</td><td>多家头部3C制造商</td></tr>
-        <tr><td>锂电新能源</td><td>电池产线物流、工序衔接</td><td>头部锂电企业</td></tr>
+        <tr><th>垂直场景</th><th>2025收入<br>（百万元）</th><th>收入占比</th><th>同比</th><th>订单数</th><th>客户数</th><th>单均收入<br>（百万元）</th><th>毛利率</th><th>复购率</th><th>毛利贡献</th></tr>
+        <tr><td>半导体</td><td class="num">92.2</td><td class="ctr">27.1%</td><td class="ctr">+36.6%</td><td class="ctr">93</td><td class="ctr">38</td><td class="num">0.99</td><td class="ctr">42.3%</td><td class="ctr">75%</td><td class="ctr">31.5%</td></tr>
+        <tr><td>能源化工</td><td class="num">112.8</td><td class="ctr">33.3%</td><td class="ctr">+17.7%</td><td class="ctr">91</td><td class="ctr">73</td><td class="num">1.24</td><td class="ctr">49.8%</td><td class="ctr">未披露</td><td class="ctr">45.2%</td></tr>
+        <tr><td>锂电</td><td class="num">88.7</td><td class="ctr">26.1%</td><td class="ctr">+459.1%</td><td class="ctr">27</td><td class="ctr">10</td><td class="num">3.29</td><td class="ctr">13.3%</td><td class="ctr">100%</td><td class="ctr">9.5%</td></tr>
+        <tr><td>公用事业</td><td class="num">25.3</td><td class="ctr">7.4%</td><td class="ctr">+20.7%</td><td class="ctr">75</td><td class="ctr">35</td><td class="num">0.34</td><td class="ctr">40.7%</td><td class="ctr">未披露</td><td class="ctr">8.3%</td></tr>
+        <tr><td>3C及其他</td><td class="num">20.7</td><td class="ctr">6.1%</td><td class="ctr">−62.2%</td><td class="ctr">116</td><td class="ctr">49</td><td class="num">0.18</td><td class="ctr">33.1%</td><td class="ctr">78%</td><td class="ctr">5.5%</td></tr>
+        <tr><td><strong>合计</strong></td><td class="num"><strong>339.7</strong></td><td class="ctr">100%</td><td class="ctr">+33.3%</td><td class="ctr">402</td><td class="ctr">205</td><td class="num">0.85</td><td class="ctr">36.5%</td><td class="ctr">&gt;70%</td><td class="ctr">100%</td></tr>
       </table></div>
-      <p>累计完成超600个工业场景落地项目，服务超300家客户，覆盖中国、日本、韩国、德国等30多个国家和地区。半导体复购率83%，锂电池复购率92%，整体复购率超70%。</p>
+      <p style="font-size:0.78rem;color:#54595d;">收入、订单、客户、毛利率、复购率来自招股书<sup><a href="#ref1">[1]</a></sup>；单均收入、毛利贡献为本页测算（毛利贡献 = 该场景毛利 ÷ 总毛利）。复购率为公司披露的2025年度口径，能源化工与公用事业未单独披露。3C的78%为“3C及其他制造”整体复购率。</p>
+      <p>把三年拉平看，场景结构发生了剧烈换挡。2024年增长的主引擎是能源化工（+6,584万元）和3C（+3,057万元）；2025年则几乎完全由锂电驱动——锂电一年增加7,285万元，而全年收入净增8,479万元，意味着<strong>锂电贡献了2025年净收入增长的约86%</strong>（本页测算）。同期3C收入减少3,405万元，把另外两个场景的增长吃掉了一大半<sup><a href="#ref1">[1]</a></sup>。</p>
+      <div class="table-wrapper"><table class="wikitable">
+        <tr><th>垂直场景</th><th>2023收入</th><th>2024收入</th><th>2025收入</th><th>2023订单</th><th>2024订单</th><th>2025订单</th></tr>
+        <tr><td>半导体</td><td class="num">36.1</td><td class="num">67.5</td><td class="num">92.2</td><td class="ctr">35</td><td class="ctr">65</td><td class="ctr">93</td></tr>
+        <tr><td>3C及其他</td><td class="num">24.2</td><td class="num">54.8</td><td class="num">20.7</td><td class="ctr">111</td><td class="ctr">124</td><td class="ctr">116</td></tr>
+        <tr><td>锂电</td><td class="num">2.2</td><td class="num">15.9</td><td class="num">88.7</td><td class="ctr">16</td><td class="ctr">13</td><td class="ctr">27</td></tr>
+        <tr><td>能源化工</td><td class="num">30.0</td><td class="num">95.8</td><td class="num">112.8</td><td class="ctr">47</td><td class="ctr">74</td><td class="ctr">91</td></tr>
+        <tr><td>公用事业</td><td class="num">15.2</td><td class="num">20.9</td><td class="num">25.3</td><td class="ctr">24</td><td class="ctr">33</td><td class="ctr">75</td></tr>
+        <tr><td><strong>合计</strong></td><td class="num"><strong>107.7</strong></td><td class="num"><strong>254.9</strong></td><td class="num"><strong>339.7</strong></td><td class="ctr">233</td><td class="ctr">309</td><td class="ctr">402</td></tr>
+      </table></div>
+      <p style="font-size:0.78rem;color:#54595d;">单位：人民币百万元。数据来自招股书“按垂直行业划分的收入”与“按订单数量计量的销量”两表<sup><a href="#ref1">[1]</a></sup>。</p>
+
+      <h4 id="s-semi">1.6.2 半导体：最深的水位</h4>
+      <p>半导体是优艾智合单价最稳定、毛利改善最明显的场景。2025年收入9,221.6万元，同比增长36.6%，占总收入27.1%；订单93个（2023年35个、2024年65个），客户38家——与2024年持平；单均收入99万元，2023年和2024年分别为103万元和104万元，三年基本稳定<sup><a href="#ref1">[1]</a></sup>。毛利率从2023年的13.3%升至2024年的33.4%，再升至2025年的42.3%，是所有场景中提升幅度最大的<sup><a href="#ref1">[1]</a></sup>。</p>
+      <p>最能说明“场景深度”的是一个持续五年的项目：自2021年起，公司为一家中国领先的晶圆制造企业部署了80台移动操作机器人，覆盖31个Bay，包含Bay内上下料、180米跨Bay运输、跨连廊自动化搬运三种机型，贯通光刻、刻蚀、清洗等核心工艺。系统日均完成超过1.6万次Bay内物料搬运任务；在Bay间与跨连廊环节，机器人每日累计行驶超过100公里、完成超过290次运输任务<sup><a href="#ref1">[1]</a></sup>。该客户迄今已下六次订单<sup><a href="#ref1">[1]</a></sup>。这类项目的切换成本极高：机器人已嵌入客户的MES与生产节拍，扩产时最自然的选择是继续加购同一套系统。</p>
+      <p>招股书另披露两个基准项目：为一家全球领先的CMOS图像传感器芯片制造商的光刻工序提供工业物流自动化，项目价值870万元（已完成）；为一家全球领先的OSAT制造商提供先进封装物流，项目价值990万元（进行中）<sup><a href="#ref1">[1]</a></sup>。公司已服务十余家国内外晶圆厂，并将方案从大尺寸硅片、光掩膜版、第三代半导体衬底延伸到封装测试<sup><a href="#ref12">[12]</a></sup>。按2025年收入计，其在中国半导体移动操作机器人市场的份额为15.4%，排名第一<sup><a href="#ref5">[5]</a></sup>。</p>
+      <p>但需要看清一个结构性事实：<strong>客户数38家连续两年不变，订单却从65个增至93个（+43%），收入增长36.6%</strong>。这说明2025年半导体增长几乎全部来自既有晶圆厂的产线扩容与复购，而不是新客户开拓<sup><a href="#ref1">[1]</a></sup>。75%的复购率验证了交付质量，但也意味着下一阶段的增长必须回答“能否把同一套方案卖给第39、第40家晶圆厂”，而全球晶圆厂客户池本身是有限的。</p>
+
+      <h4 id="s-energy">1.6.3 能源化工：利润引擎</h4>
+      <p>能源化工是收入占比最高（33.3%）、毛利率最高（49.8%）的场景。2025年收入1.1277亿元，同比增长17.7%；订单91个（2023年47个、2024年74个）；客户73家，一年净增27家，是五个场景中客户扩张最快的<sup><a href="#ref1">[1]</a></sup>。更关键的是利润贡献：该场景以33.3%的收入贡献了45.2%的毛利，是公司真正的利润引擎（本页测算）<sup><a href="#ref1">[1]</a></sup>。</p>
+      <p>标杆案例位于内蒙古鄂尔多斯：2024年，公司为一家电力企业在2×1,000MW智慧火电厂部署11台巡检机器人集群，覆盖升压站、汽机房、锅炉房和输煤廊道。输煤廊道绵延数百米，粉尘、高温、噪音与高压设备并存；机器人在升压站实现7×24小时不间断巡检，在锅炉房对约1,400个巡检点位做异常检测并报警<sup><a href="#ref1">[1]</a></sup>。招股书另列一个2,480万元的在建项目，内容是为“国内领先发电公司新建2×1,000MW燃煤智能发电厂”提供数字智能硬件及集成系统，覆盖输煤走廊、主厂房与电气室——机组规模与鄂尔多斯案例一致，但招股书未明确二者为同一项目<sup><a href="#ref1">[1]</a></sup>。</p>
+      <p>能源化工的场景逻辑与半导体不同：它卖的是“替人进入高危环境”，价值锚点是安全与合规，而非良率与节拍。这带来更高的软件与知识库占比，也带来更强的行业 Know-how 壁垒——不同炉型、不同电压等级、不同工艺流程的巡检点位与判断规则都不同。客户已覆盖煤炭、油气、火电、水电、核电、风电、光伏、电网、化工、冶金等领域<sup><a href="#ref4">[4]</a></sup>。但另一面是项目高度非标：每个电厂都要重新做点位建模与系统对接，单均收入124万元，交付周期长，规模效应主要来自软件复用而非硬件复制。</p>
+
+      <h4 id="s-battery">1.6.4 锂电：最大增量与最大风险</h4>
+      <p>锂电是2025年最戏剧性的变量：收入从1,587万元跳升至8,872万元，增长459.1%，占比从6.2%升至26.1%；订单从13个增至27个，客户从7家增至10家；单均收入从122万元升至329万元<sup><a href="#ref1">[1]</a></sup>。单均收入是半导体场景的3.3倍，说明锂电卖的不是单机，而是多基地、整线级的搬运方案。</p>
+      <p><strong>做的不是电芯工艺，而是工艺之间的物流。</strong>用一句话概括：电池厂里每台设备加工完一卷料，都要有人把料卷卸下来、搬到下一台设备上、再装进去；优艾智合就是用机器人替掉这个人。所以它的活本质上只有两件——<strong>上下料</strong>（从设备上取放料卷/料盘）和<strong>转运</strong>（在设备、线边库、缓存区之间搬运），再加上一层多机调度软件。优艾智合不生产涂布机、辊压机、分切机、叠片机等前段主工艺设备，它提供的是这些设备之间、以及设备与线边缓存之间的自动上下料与转运。公司对锂电场景的官方定义是“覆盖电芯前后道、PACK段等工艺段的全生产环节，助力新能源企业车间物流自动化升级”<sup><a href="#ref25">[25]</a></sup>。具体工序与对应机型如下（机型参数为官网当前版本，招股书同期列示为L300、L1000、C1500、CF1000系列）<sup><a href="#ref25">[25]</a></sup><sup><a href="#ref1">[1]</a></sup>：</p>
+      <div class="table-wrapper"><table class="wikitable">
+        <tr><th>工序/环节</th><th>机器人承担的动作</th><th>载具与机型</th></tr>
+        <tr><td>涂布（正/负极）</td><td>大极卷上料、下料，以及FTT（涂布后转运）上下料</td><td>大极卷，最大负载1,500kg；CL1500F，对接高度1650±75mm、对接精度±3mm<sup><a href="#ref25">[25]</a></sup></td></tr>
+        <tr><td>辊压 / 分切 / 模切 / 切叠</td><td>小极卷上下料；分切机与缓存物料室之间往返搬运</td><td>小极卷，最大负载800kg；CL800F，定位精度±5mm<sup><a href="#ref25">[25]</a></sup></td></tr>
+        <tr><td>烘烤</td><td>烘箱上下料（顶升对接）</td><td>顶升式机器人，顶升行程60mm、负载1,000kg<sup><a href="#ref25">[25]</a></sup></td></tr>
+        <tr><td>线边 / 仓库</td><td>料车、栈板在各工序与线边库之间的转运</td><td>L1000（料车）、FT2000（栈板，2,000kg）<sup><a href="#ref25">[25]</a></sup></td></tr>
+        <tr><td>模组 / PACK</td><td>Tray盘转运、双工位辊筒对接</td><td>Tray盘，60kg；C2H-60T<sup><a href="#ref25">[25]</a></sup></td></tr>
+      </table></div>
+      <p>官网披露的两个案例可以看清项目形态。其一是“国内锂电头部G企业”的正负极车间，面积约20,000平方米，改造目标是涂布—辊压—分切—模切—烘烤—切叠全流程物流自动化；优艾智合投入24台多机型机器人，其中8台大极卷机器人负责涂布及FTT上下料、9台小极卷机器人负责辊压/模切/切叠上下料、7台顶升机器人负责烘烤上下料，投产后日均执行2,267趟任务、日行驶172,526米、搬运物料1,774次，公司称投资回收期小于2年<sup><a href="#ref25">[25]</a></sup>。其二是“全球电池领先企业L公司”的电极车间分切段，10台顶升机器人在分切设备与缓存物料室之间往返，由YOUIFleet做路径规划与任务调度、YOUI TMS对接车间MES，实现载具、库位与物流看板管理<sup><a href="#ref25">[25]</a></sup>。</p>
+      <p>因此，它卖的是“硬件+调度软件+系统对接+交付”的一体化项目，而不是按搬运次数计费的服务：机器人本体（洁净等级Class 100）、YOUIFleet多机调度、YOUI TMS与客户MES/WMS的接口、现场安装调试与培训，加上验收后12个月保修<sup><a href="#ref25">[25]</a></sup><sup><a href="#ref1">[1]</a></sup>。这也解释了329万元的单均项目额与13.3%的毛利率——一个项目往往要交付十几到二十几台机器人并改造整段物流，硬件占比高、非标集成重。</p>
+      <p>代价是毛利率。锂电2025年毛利率仅13.3%（2024年7.7%），毛利1,180万元，只占总毛利的9.5%——用26.1%的收入换来不足十分之一的毛利（本页测算）<sup><a href="#ref1">[1]</a></sup>。公司解释，低毛利源于早期场景适配工作量大、规模效应尚未释放；随着CBB标准化模块与FabriX平台落地，2026年上半年锂电毛利率提升至25.5%（媒体引述）<sup><a href="#ref5">[5]</a></sup>。复购率100%，但样本只有10家客户，且高度依赖单一大客户：2025年最大客户收入占比20.4%，据媒体引述系某锂电头部企业的多基地集中验收交付；2026年上半年该客户占比回落至13.1%（媒体引述）<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref6">[6]</a></sup>。</p>
+      <p>把三个数字放在一起看，锂电的本质就清楚了：<strong>它用13.3%的毛利率、3.29倍于半导体的单均项目额、以及20.4%的单客户集中度，换来了2025年86%的收入增量</strong>。这是一种典型的“以项目换规模”策略——在IPO前把收入曲线做陡，但把盈利质量和客户集中风险留给了上市后。</p>
+
+      <h4 id="s-utility">1.6.5 公用事业：小单复制</h4>
+      <p>公用事业是“高频小单”模式的代表：2025年收入2,525万元（+20.7%），占比7.4%；订单75个，较2024年的33个增长127%；客户35家；但单均收入从63万元降至34万元，几乎腰斩<sup><a href="#ref1">[1]</a></sup>。订单翻倍而收入只增两成，说明新增订单多为金额较小的配电间/变电站巡检项目，而非整厂级大单。</p>
+      <p>这一场景的技术载体是“钧仪”——全球首台双臂协作巡操机器人。2025年11月，钧仪在南方电网广东广州供电局一座220千伏变电站高压室上岗，搭载全向移动底盘与融合激光导航，双臂负载5公斤、重复定位精度±0.1毫米，可完成旋钮调节、手柄切换、开关柜巡检，并实现“一键式”全流程巡检与倒闸操作<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref20">[20]</a></sup>。公司称其把运维效率提升80%以上，并因“简单调试即可适配不同型号开关柜”而降低了部署成本；2025年12月，钧仪获EPTC“2025年度电力机器人优秀创新成果”<sup><a href="#ref18">[18]</a></sup>。</p>
+      <p>2026年9月18日，优艾智合与华为云在华为全联接大会期间联合发布CloudRobo具身智能巡检解决方案，该方案已在南方电网广东广州供电局常态化运营；公司同时入驻华为云行业AI梦工厂具身智能专区<sup><a href="#ref16">[16]</a></sup><sup><a href="#ref17">[17]</a></sup><sup><a href="#ref24">[24]</a></sup>。对公用事业场景而言，这意味着交付形态从“卖机器人”向“卖云边协同的巡检服务”延伸，但是否能改善单均收入，目前尚无公开数据。</p>
+
+      <h4 id="s-3c">1.6.6 3C及其他：主动收缩</h4>
+      <p>3C及其他制造是唯一负增长的场景：2025年收入2,072万元，同比下降62.2%，占比从21.5%降至6.1%；客户从70家降至49家，一年净减21家；订单从124个降至116个；单均收入从44万元降至18万元，下降近六成<sup><a href="#ref1">[1]</a></sup>。毛利率反而从27.3%升至33.1%<sup><a href="#ref1">[1]</a></sup>。</p>
+      <p>这组数字符合“主动收缩”的特征：砍掉小客户与低价值项目（客户-21、收入-62%），保留核心客户（复购率78%），毛利率因此改善。2024年3C还贡献了3,057万元的收入增量、占当年净增的20.8%；一年后它变成最大的减项，减少3,405万元<sup><a href="#ref1">[1]</a></sup>。公司没有在招股书中解释收缩原因，但从资源分配看，半导体、锂电、能源化工三条线在2025年同时放量，3C的产线与交付资源被重新配置是合理推断——这是推断，不是公司披露。</p>
+      <p>需要警惕的是叙事偏差：对外传播中“半导体、能源化工、锂电三条赛道同步放量”容易被读成“多场景全面开花”，但真实画面是“三条线增长、一条线大幅收缩”。场景组合不是在分散，而是在集中。</p>
+
+      <h4 id="s-overseas">1.6.7 海外：6.3%的第二曲线</h4>
+      <p>2025年来自中国内地以外的收入为2,140万元，占总收入6.3%；其中中国保税区1,171万元（3.4%）、日本334万元（1.0%）、泰国125万元（0.4%）、韩国37万元（0.1%）、其他（主要为中国台湾、香港及沙特）473万元（1.4%）<sup><a href="#ref1">[1]</a></sup>。2023年海外收入仅593万元（5.5%），2024年因德国一个843万元的项目升至5.8%，2025年德国归零<sup><a href="#ref1">[1]</a></sup>。</p>
+      <p>海外收入的特点是高毛利、低连续性：日本市场2025年毛利率72.8%，韩国67.0%，其他68.4%，远高于中国内地的34.6%<sup><a href="#ref1">[1]</a></sup>。公司已在东京设立子公司开展本土化经营，产品销往30多个国家和地区<sup><a href="#ref4">[4]</a></sup><sup><a href="#ref11">[11]</a></sup>。但德国项目的“一年有、一年无”说明当前海外收入仍以单项目为主，尚未形成稳定的区域基本盘。对一家以半导体和能源为锚的公司而言，海外的真正机会在于把国内晶圆厂/电厂的方案复制给同一客户的海外基地——这条路径已被验证，但规模还很小。</p>
+
+      <h4 id="s-economics">1.6.8 场景交付经济学</h4>
+      <p>理解优艾智合的场景，必须理解它的“时间结构”。招股书披露：售前服务（方案设计、报价、客户确认）通常需3至18个月；从合同签署到客户验收通常8至9个月；售后支持期通常12个月<sup><a href="#ref1">[1]</a></sup>。也就是说，一个项目从第一次接触到确认收入，常见跨度是1.5至2.5年。</p>
+      <div class="table-wrapper"><table class="wikitable">
+        <tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th><th>说明</th></tr>
+        <tr><td>已完成项目平均价值</td><td class="num">0.7百万元</td><td class="num">1.0百万元</td><td class="num">1.2百万元</td><td>项目颗粒度持续变大<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>新增/完成/期末在建项目</td><td class="ctr">175 / 164 / 95</td><td class="ctr">246 / 248 / 93</td><td class="ctr">281 / 277 / 97</td><td>在建项目97个<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>未完成合同价值（年末）</td><td class="num">267.9</td><td class="num">299.4</td><td class="num">353.7</td><td>截至最后实际可行日期407.3<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>当年新签合同总值</td><td class="num">246.3</td><td class="num">327.8</td><td class="num">437.5</td><td>2025年同比+33.5%<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>合同负债（年末）</td><td class="num">83.3</td><td class="num">67.4</td><td class="num">12.6</td><td>客户预付款，2025年下降81.3%<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>经营活动现金净流出</td><td class="num">94.4</td><td class="num">79.5</td><td class="num">185.0</td><td>连续三年为负<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>贸易应收款项及应收票据</td><td class="num">51.0</td><td class="num">146.9</td><td class="num">247.4</td><td>周转天数165.9→139.7→208.9天<sup><a href="#ref1">[1]</a></sup></td></tr>
+      </table></div>
+      <p style="font-size:0.78rem;color:#54595d;">单位：人民币百万元（除标注外）。</p>
+      <p>这组数字揭示了场景扩张的资金代价。2025年新签合同总值4.375亿元、同比增长33.5%，期末未完成合同3.537亿元；但合同负债从6,742万元骤降至1,257万元，意味着新项目更多是“先干活、后收钱”，客户预付款大幅减少<sup><a href="#ref1">[1]</a></sup>。与此同时，应收账款及票据升至2.474亿元，周转天数拉长至208.9天，经营活动现金净流出扩大至1.85亿元<sup><a href="#ref1">[1]</a></sup>。公司披露的标准合同信贷期为30至120天，但对部分重复购买或资信良好的客户，按余额加权的平均延长信贷期（含原合同期）约为150至270天<sup><a href="#ref1">[1]</a></sup>。</p>
+      <p>积极的一面是存货效率：CBB把存货及合同成本从1.31亿元压到4,990万元，存货周转天数从532天降到125.1天；媒体引述2026年上半年现金转换周期已从2023年的421.2天优化至40天<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref7">[7]</a></sup>。这说明“项目越多、垫资越重”并非不可逆——标准化部件确实在释放营运资金。但在收入确认端，现金回收仍取决于客户验收与内部审批，场景越是大客户、大项目，账期越长。</p>
 
       <h3 id="commercial">1.7 商业化进展</h3>
+      <p>截至2025年末，公司累计服务超过400家企业，覆盖半导体、能源化工、锂电、3C及其他制造、公用事业五个垂直行业；客户数从2023年的169家增至2024年的184家、2025年的205家，三年分别新增121家、110家、130家客户<sup><a href="#ref1">[1]</a></sup>。累计落地项目超过800个，其中超过50家为《财富》世界500强企业<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref21">[21]</a></sup>。</p>
       <div class="table-wrapper"><table class="wikitable">
-        <tr><th>指标</th><th>数据</th></tr>
-        <tr><td>累计落地项目</td><td>超600个工业场景</td></tr>
-        <tr><td>服务客户</td><td>300+家，含50余家《财富》500强</td></tr>
-        <tr><td>全球覆盖</td><td>30+国家和地区（含日本东京子公司）</td></tr>
-        <tr><td>中国市场占有率</td><td>7.1%（2024年）</td></tr>
-        <tr><td>全球排名</td><td>全球第一（2024年收入计）</td></tr>
-        <tr><td>半导体复购率</td><td>83%</td></tr>
-        <tr><td>锂电复购率</td><td>92%</td></tr>
-        <tr><td>整体复购率</td><td>超70%</td></tr>
+        <tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th></tr>
+        <tr><td>客户数（年末）</td><td class="ctr">169</td><td class="ctr">184</td><td class="ctr">205</td></tr>
+        <tr><td>订单数</td><td class="ctr">233</td><td class="ctr">309</td><td class="ctr">402</td></tr>
+        <tr><td>直销收入占比</td><td class="ctr">46.3%</td><td class="ctr">59.7%</td><td class="ctr">63.7%</td></tr>
+        <tr><td>渠道收入占比</td><td class="ctr">53.7%</td><td class="ctr">40.3%</td><td class="ctr">36.3%</td></tr>
+        <tr><td>直销毛利率 / 渠道毛利率</td><td class="ctr">15.2% / 35.6%</td><td class="ctr">32.3% / 39.5%</td><td class="ctr">38.7% / 32.7%</td></tr>
       </table></div>
+      <p style="font-size:0.78rem;color:#54595d;">数据来自招股书<sup><a href="#ref1">[1]</a></sup>。</p>
+      <p>销售模式的重心已从渠道转向直销：直销收入占比从46.3%升至63.7%，渠道从53.7%降至36.3%<sup><a href="#ref1">[1]</a></sup>。这不是渠道萎缩，而是公司把半导体、能源、锂电的头部客户收回自营，以提升需求理解与交付能力；代价是直销毛利率虽升至38.7%，渠道毛利率却从39.5%降至32.7%，渠道伙伴的积极性需要靠其他方式维持<sup><a href="#ref1">[1]</a></sup>。</p>
 
       <h3 id="finance">1.8 财务数据</h3>
-      <div class="callout"><div class="callout-title">数据来源</div>以下数据来源于公司2025年9月港交所招股书。</div>
       <div class="table-wrapper"><table class="wikitable">
-        <tr><th>指标</th><th>2022年</th><th>2023年</th><th>2024年</th><th>2025年H1</th></tr>
-        <tr><td>营业收入</td><td>0.78亿元</td><td>1.08亿元</td><td>2.55亿元</td><td>1.27亿元</td></tr>
-        <tr><td>营收增速</td><td>—</td><td>+38%</td><td>+136%</td><td>+27%（同比）</td></tr>
-        <tr><td>毛利率</td><td>11.2%</td><td>26.1%</td><td>35.2%</td><td>38.1%</td></tr>
-        <tr><td>净亏损（累计）</td><td colspan="4">三年半累计约8.35亿元（截至2025H1累计总亏损11.82亿元）</td></tr>
-        <tr><td>经调整净亏损</td><td>—</td><td>—</td><td>—</td><td>6,457万元（同比扩大96%）</td></tr>
-        <tr><td>经调整EBITDA</td><td>-1.50亿</td><td>—</td><td>-0.66亿</td><td>—</td></tr>
-        <tr><td>经营现金流</td><td colspan="4">三年半累计净流出4.53亿元</td></tr>
-        <tr><td>现金及等价物</td><td>—</td><td>—</td><td>—</td><td>1.77亿元</td></tr>
-        <tr><td>赎回负债</td><td>—</td><td>—</td><td>—</td><td>16.31亿元</td></tr>
-        <tr><td>资产负债率</td><td>—</td><td>—</td><td>—</td><td>372.72%</td></tr>
+        <tr><th>项目（人民币百万元）</th><th>2023</th><th>2024</th><th>2025</th></tr>
+        <tr><td>收入</td><td class="num">107.7</td><td class="num">254.9</td><td class="num">339.7</td></tr>
+        <tr><td>销售成本</td><td class="num">(79.5)</td><td class="num">(165.3)</td><td class="num">(215.5)</td></tr>
+        <tr><td>毛利</td><td class="num">28.1</td><td class="num">89.6</td><td class="num">124.1</td></tr>
+        <tr><td>毛利率</td><td class="ctr">26.1%</td><td class="ctr">35.2%</td><td class="ctr">36.5%</td></tr>
+        <tr><td>研发开支</td><td class="num">(67.4)</td><td class="num">(62.4)</td><td class="num">(83.0)</td></tr>
+        <tr><td>研发开支/收入</td><td class="ctr">62.6%</td><td class="ctr">24.5%</td><td class="ctr">24.4%</td></tr>
+        <tr><td>销售及营销开支</td><td class="num">(53.9)</td><td class="num">(62.5)</td><td class="num">(77.2)</td></tr>
+        <tr><td>一般及行政开支</td><td class="num">(52.7)</td><td class="num">(56.1)</td><td class="num">(87.3)</td></tr>
+        <tr><td>赎回负债账面值变动</td><td class="num">(118.5)</td><td class="num">(108.8)</td><td class="num">(249.4)</td></tr>
+        <tr><td>IFRS净亏损</td><td class="num">(260.0)</td><td class="num">(200.2)</td><td class="num">(384.3)</td></tr>
+        <tr><td>经调整净亏损（非IFRS）</td><td class="num">(131.4)</td><td class="num">(81.2)</td><td class="num">(106.0)</td></tr>
+        <tr><td>经调整净亏损率</td><td class="ctr">122.0%</td><td class="ctr">31.9%</td><td class="ctr">31.2%</td></tr>
       </table></div>
+      <p style="font-size:0.78rem;color:#54595d;">数据来自招股书合并损益表及非IFRS计量<sup><a href="#ref1">[1]</a></sup>。IFRS净亏损包含赎回负债公允价值变动，属非现金会计处理；经调整净亏损剔除该等项目。</p>
+      <p>2023–2025年收入复合增长77.6%，毛利复合增长110.2%，毛利率累计提升10.4个百分点<sup><a href="#ref4">[4]</a></sup>。2025年IFRS净亏损3.843亿元中，赎回负债账面值变动2.494亿元，占64.9%，不产生现金流出；剔除后经调整净亏损1.060亿元，与2024年的8,120万元相比增加约2,480万元，主因研发开支从6,240万元回升至8,300万元、以及日本等海外市场销售投入增加<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref4">[4]</a></sup>。三年累计IFRS净亏损8.445亿元，经调整累计净亏损3.186亿元（本页测算）<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref8">[8]</a></sup>。2026年上半年收入同比增长32.3%、半导体毛利率42.0%、锂电毛利率25.5%（媒体引述）<sup><a href="#ref5">[5]</a></sup>。</p>
+      <p>资产负债表的两面性同样明显。2025年末现金及现金等价物2.434亿元，较2023年末的7,583万元显著增厚；但银行贷款从3,204万元增至1.901亿元，贸易应付款项及应付票据1.892亿元；流动负债净额为-19.50亿元，其中赎回负债21.21亿元是主因——剔除赎回负债后，流动资产6.559亿元对流动负债4.848亿元，仍为正的1.711亿元（本页测算）<sup><a href="#ref1">[1]</a></sup>。截至2026年6月末，现金等价物加已承诺未动用银行融资合计5.98亿元（媒体引述）<sup><a href="#ref7">[7]</a></sup>。</p>
 
       <h3 id="other">1.9 其他信息</h3>
       <ul>
-        <li>公司名「优艾智合」取自英文名YOUIBOT的谐音，寓意"You, I, Bot"——你、我、机器人协同共生。</li>
-        <li>张朝辉在西安交大读博期间带领同门师兄弟创业，首笔融资来自母校基金西交一八九六资本。团队从深圳华强北4张办公桌起步，4位创始人至今全都在职。</li>
-        <li>2025年正式落户合肥，规划建设研发中心、营销中心等五大中心，全部达产后预计可实现16亿元年产值规模。</li>
-        <li>2025年入围IEEE/IFR联合颁发的IERA Award，是机器人行业国际顶级奖项。</li>
-        <li>在半导体场景中，全球前三大晶圆代工厂中的2家是其客户。</li>
-        <li>已在日本东京设立子公司推进本土化运营。</li>
-        <li>财务风险突出：现金（1.77亿）无法覆盖短期银行贷款（1.95亿），赎回负债16.31亿元，IPO若失败面临破产风险。</li>
+        <li><strong>募资用途</strong>：持续推进具身智能技术与研发、建设及升级多功能中心、提升国际品牌与市场参与度、选择性寻求产业链战略投资与并购<sup><a href="#ref6">[6]</a></sup>。</li>
+        <li><strong>2026年产品节奏</strong>：3月SEMICON China发布OW12-300、OW8-350、ATS6F；6月29日发布FabriX模型与隙锋人形机器人，并启动“三年赋能10,000个工业现场”的生态伙伴计划<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref13">[13]</a></sup>。</li>
+        <li><strong>生态合作</strong>：2026年9月与华为云联合发布CloudRobo巡检方案；隙锋搭载速腾聚创数字化激光雷达<sup><a href="#ref16">[16]</a></sup><sup><a href="#ref15">[15]</a></sup>。</li>
+        <li><strong>项目口径差异</strong>：2026年3月官网称“累计超过600个项目”，6月与10月口径为“超过800个项目”，差异来自统计时点与“项目/订单”定义，引用时需注明日期<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref13">[13]</a></sup><sup><a href="#ref2">[2]</a></sup>。</li>
+        <li><strong>风险提示</strong>：经营现金流连续三年为负、客户集中度上升、锂电毛利率偏低、赎回负债在IPO受阻时可能恢复，均为招股书明示风险<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref8">[8]</a></sup>。</li>
       </ul>
 
       <h2 id="analysis">2 分析层</h2>
-      <p style="font-size:0.82rem;color:#54595d;margin-bottom:10px;">分析层数据综合来自招股书、媒体报道、行业报告。分析层观点仅供参考。</p>
+      <p style="font-size:0.82rem;color:#54595d;margin-bottom:10px;">分析层基于第1节事实，观点与推断已与公司披露区分；测算公式随文注明。</p>
 
-      <div class="analysis-block" id="a1">
-        <h4>2.1 团队背景与场景选择的匹配度</h4>
-        <p>优艾智合的创始团队是具身智能赛道中少有的「同门实验室全员创业」模式——4位创始人全部出自西安交大同实验室，导师梅雪松出任首席科学家。这种结构具有极强的人才同源性和信任基础，8年无一位创始人离开。张朝辉的博士研究方向（移动机器人自主定位与导航）与公司核心能力（Fusion SLAM、移动操作）高度一致，「学什么就做什么」的匹配度极高。选择半导体作为核心场景，也源于团队技术基因——晶圆搬运对移动精度的要求恰好是实验室研究的自然延伸。补充的产业高管（郑昊来自米其林、梅婉箐来自大疆）为团队注入了全球化管理和产品定义经验。但创始人整体偏向学术派，无大规模商业操盘经验，在公司从2.5亿营收向10亿+跨越时可能成为瓶颈。</p>
+      <div class="analysis-block">
+        <h4 id="a1">2.1 场景组合的真相：锂电撑增长、能源撑利润、半导体撑估值</h4>
+        <p>把五个场景按“收入占比—毛利贡献—增速”三维摆放，会发现优艾智合并不是一个均衡的多场景平台，而是一个由三种不同逻辑拼起来的组合。锂电以26.1%的收入只贡献9.5%的毛利，却贡献了86%的收入增量，它的功能是“把增长曲线做陡”；能源化工以33.3%的收入贡献45.2%的毛利，功能是“养活公司”；半导体以27.1%的收入贡献31.5%的毛利、42.3%的毛利率和75%的复购率，功能是“证明技术壁垒与估值合理性”。三者缺一不可，但三者对估值的作用完全不同：IPO定价看的是增长与壁垒，而现金流看的是能源化工。</p>
+        <p>这种组合的脆弱性在于，三个引擎的驱动因素并不独立。锂电依赖单一大客户的资本开支周期，能源化工依赖电力与化工央企的年度预算，半导体依赖晶圆厂扩产节奏。2025年三者恰好同时向上，才出现了33.3%的增长；如果2026年锂电资本开支放缓，而半导体客户数仍停留在38家，增长将迅速回落到能源化工的个位数到十几个百分点。屆时“平台型公司”的叙事会第一次接受真实检验。</p>
       </div>
-      <div class="analysis-block" id="a2">
-        <h4>2.2 技术路线与场景的适配性</h4>
-        <p>「一脑多态」架构的本质是通过MAIC模型实现跨场景泛化，用CBB模块化硬件降低多品类开发成本。这一架构高度适配「半导体+电力」双核心场景——两个行业的底层移动操作能力（导航、抓取、放置）高度相似，差异在末端执行器和环境参数上。MAIC模型将场景知识抽象为可迁移的AI能力，CBB架构将硬件需求模块化，理论上可实现「一次研发、多场景部署」。毛利率从11.2%飙升至38.1%反映了产品化的规模效应，但尚无法分离出AI模型贡献的效率提升幅度。人形机器人「凌枢」标志着从轮式向双足形态的技术延伸，但其在半导体场景中的实际替代能力是最大的未验证假设。</p>
+
+      <div class="analysis-block">
+        <h4 id="a2">2.2 半导体的护城河在“同一座厂的第6次订单”，不在客户数量</h4>
+        <p>半导体场景最值得注意的不是42.3%的毛利率，而是“客户38家不变、订单93个”这一组数字。它说明优艾智合的增长来自既有客户的产线扩容：一座12英寸厂从首批几十台机器人，到后续每次扩产加购，单客户价值可以持续放大五年、下六次订单。这种“纵向复购”是工业项目制公司最真实的护城河——机器人已经嵌入MES、洁净室动线与生产节拍，替换成本远高于采购价格。</p>
+        <p>但护城河的另一面是天花板。全球12英寸晶圆厂数量有限，中国已建及在建的头部晶圆厂更有限；当38家客户都被“吃透”后，增长只能来自两个方向：一是跟着客户去海外建厂（如日本、东南亚），二是把方案从晶圆制造延伸到衬底、光掩膜、封测等更分散的环节。前者受地缘政治与客户资本开支约束，后者单项目金额更小、竞争更分散。招股书披露的“十余家晶圆厂”与“衬底/光掩膜/封测标杆”，说明第二条路已经开始，但尚未形成第二个“80台/31 Bay”级别的标杆。半导体故事的下一章，不是“再赢一家客户”，而是“能否在封测与材料环节复制晶圆厂的单位经济”。</p>
       </div>
-      <div class="analysis-block" id="a3">
-        <h4>2.3 股东/资本结构对战略的影响</h4>
-        <p>优艾智合的股东结构呈现「顶级VC+地方政府产投」的双重特征。合肥东城产投C轮进入后，公司随即落户合肥并规划五大中心，战略重心向合肥转移。财务投资者对IPO退出有强烈诉求——累计融资6.58亿元、估值超20亿、赎回负债16.31亿元的三重压力下，港股IPO几乎是唯一出路。松禾资本在C+轮（2025年7月）的领投发生在递表前2个月，具有Pre-IPO定价特征。若IPO受阻，各轮投资者的赎回权触发将引发连锁风险。</p>
+
+      <div class="analysis-block">
+        <h4 id="a3">2.3 锂电：用毛利率换规模，是战略还是被动</h4>
+        <p>锂电13.3%的毛利率，低于多数系统集成商，更远低于半导体（42.3%）与能源化工（49.8%）。公司给出的解释是“早期场景适配工作量大、规模效应未释放”，并称2026年上半年已提升至25.5%。这个解释成立，但只解释了一半：如果只是学习曲线，为什么单均收入高达329万元、是半导体的3.3倍？更合理的解释是，锂电项目是“多基地整线交付”，包含大量非标集成、现场改造与低毛利的硬件搬运，优艾智合在其中扮演的更接近总包商而非标准产品供应商。</p>
+        <p>这就带来一个战略问题：锂电到底是为了“进入头部客户、后续卖标准化产品”，还是为了“在IPO前把收入做大”？两者的区别会在2026–2027年显现。如果是前者，锂电毛利率应持续向30%以上爬升、单均收入下降、复购客户从1家扩散到多家；如果是后者，一旦大客户验收结束，锂电收入会像3C一样快速回落。当前可观察的证据偏向谨慎乐观：复购率100%、2026年上半年毛利率25.5%、单客户占比从20.4%降至13.1%，三项都指向“学习曲线在起作用”，但样本只有10家客户，还不足以证明可复制性。</p>
       </div>
-      <div class="analysis-block" id="a4">
-        <h4>2.4 试错过程与路径调整</h4>
-        <p>优艾智合经历了三次关键转型。第一次（2017-2020）：从实验室项目到商业化摸索，早期产品方向较散。第二次（2021-2024）：战略收缩聚焦工业物流与巡检运维，选择半导体作为纵深场景——83%的复购率验证了场景选择的正确性。第三次（2025年至今）：从专用移动操作机器人向通用具身智能拓展，发布「天演」系列人形机器人。转型驱动力既有技术积累的外溢（MAIC模型跨形态迁移），也有IPO叙事需求。整体路径：广撒网→深聚焦→再扩展，体现了战略纪律。</p>
+
+      <div class="analysis-block">
+        <h4 id="a4">2.4 3C撤退与公用事业小单化：场景取舍的两面</h4>
+        <p>3C收入-62.2%、客户-21家，同时毛利率从27.3%升至33.1%、复购率78%，这是一次典型的“砍掉低价值项目、保留核心客户”的收缩。它短期内拉低了总收入增速（3C减少3,405万元，相当于2025年总收入的三分之一），但改善了资源效率。问题在于，公司对外仍以“多场景平台”叙事，未在招股书中解释3C收缩的原因；投资者需要自己判断这是主动战略还是客户资本开支下滑导致的被动退出。</p>
+        <p>公用事业则相反：订单+127%、单均收入-47%，是“用标准化小单换覆盖面”。这条路的单位经济更接近产品化——配电间巡检、变电站巡检的项目边界清晰、复制成本低，钧仪“简单调试即可适配不同型号开关柜”正是产品化的信号。但34万元的单均收入意味着每个项目都要独立销售、独立交付，销售费用难以摊薄；除非渠道或云服务（如CloudRobo）能承担获客与交付，否则“小单复制”很容易变成“小而散”。3C的收缩与公用事业的扩张，恰好代表了两种相反的场景策略：一个是“少而大”，一个是“多而小”。优艾智合目前同时在做，说明它还没有找到统一的产品化路径。</p>
       </div>
-      <div class="analysis-block" id="a5">
-        <h4>2.5 竞争定位与取舍</h4>
-        <p>优艾智合在具身智能赛道中的定位具有鲜明的差异性：不追求通用人形，以「移动操作」为能力核心；不追求消费级市场，深度绑定半导体、电力等B端工业场景——这些场景付费意愿强、技术门槛高、替换成本大。与海柔创新（仓储物流）相比，优艾智合的场景更分散（半导体+电力+3C+锂电），但半导体场景的高壁垒和83%复购率使其在该场景的竞争力极强。公司选择了「IPO驱动增长」而非「现金流驱动增长」，累计融资远超累计营收，高度依赖外部资本。</p>
+
+      <div class="analysis-block">
+        <h4 id="a5">2.5 “复购”的含金量：纵向复购与横向复制</h4>
+        <p>公司披露2025年整体复购率超过70%，半导体75%、锂电100%、3C 78%。这组数字常被用来证明“产品化能力”，但需要拆开看。工业项目制公司的复购，多数是同一客户在既有产线、既有工艺上的纵向增购——它证明客户信任与单客价值，不证明跨客户、跨场景的横向复制能力。优艾智合的半导体验证了极强的纵向复购（同一晶圆厂六次下单、80台集群），但客户数两年停在38家，说明横向复制尚未跑通；锂电100%复购只有10家客户，更像“大客户深度绑定”而非“产品标准化”。</p>
+        <p>真正能证明平台化的指标，不是复购率，而是“新客户首单的交付成本是否下降”。招股书提供的间接证据是：CBB使存货周转天数从532天降至125.1天、存货及合同成本从1.31亿元降至4,990万元；FabriX宣称可用50条数据在24小时内完成新场景适配。如果这两个能力真实有效，应该看到“新客户单均交付周期缩短、首单毛利率上升”；目前公开数据还不足以验证。复购率高是好事，但它衡量的是深度，不是广度。</p>
       </div>
-      <div class="analysis-block" id="a6">
-        <h4>2.6 其他重要观察</h4>
-        <p>优艾智合当前面临的核心张力是「行业第一市场地位」与「持续巨额亏损」之间的反差。全球工业移动操作机器人排名第一、半导体场景市占率第一，但三年半累计亏损超8亿、现金无法覆盖短债、资产负债率372%。营收高增长但亏损同步扩大的模式在IPO前是合理的，但若IPO受阻，公司几乎没有自我造血能力。合肥产投的角色——C轮14亿元后公司落户合肥，形成了「产投→落户→产能规划」的闭环，但产能利用率长期仅63-69%暗示地方政府产业规划节奏与公司商业化节奏之间存在张力。人形机器人「凌枢」的战略意义更偏向IPO叙事和技术储备，其当前在半导体场景中的实际商业化贡献极为有限。</p>
+
+      <div class="analysis-block">
+        <h4 id="a6">2.6 三个先行指标与估值口径</h4>
+        <p>对优艾智合这类“项目制+IPO期”的公司，利润表是滞后的，真正需要跟踪的是三个先行指标。第一是<strong>未完成合同价值</strong>：2025年末3.537亿元、截至最后实际可行日期4.073亿元，约等于2025年收入的1.2倍，它决定未来12–18个月收入的可见度。第二是<strong>合同负债</strong>：从6,742万元降至1,257万元，说明新签项目的预付款比例大幅下降，公司垫资压力上升；如果2026年合同负债继续低位而收入增长，现金流风险会放大。第三是<strong>单客户集中度</strong>：最大客户20.4%（2025）→13.1%（1H26，媒体口径），方向是好的，但需确认这是新客户放量还是大客户验收结束。</p>
+        <p>估值口径也需要说清楚。招股书最后一轮Pre-IPO投前25.0亿元、投后26.495亿元；部分媒体沿用“九轮融资后20.8亿元”的旧口径，两者相差约5.7亿元。按2025年收入3.397亿元计算，26.495亿元对应市销率约7.8倍；按2025年毛利1.241亿元计算，对应市销率（毛利口径）约21.3倍（本页测算）。这个倍数放在18C特专科技公司中不算离谱，但它隐含的假设是“锂电毛利率继续修复、半导体客户数重新增长、现金流在上市后转正”。三个假设中任何一个不成立，估值都需要重估。</p>
       </div>
 
       <h2 id="refs">3 参考资料</h2>
       <div class="references"><ol>
-        <li><a href="https://www.cls.cn/detail/2158513">「移动操作机器人第一股」或将诞生！优艾智合冲刺港股IPO — 财联社</a></li>
-        <li><a href="https://wap.eastmoney.com/a/202509293526643424.html">优艾智合递表港交所 营收高增长与减亏并行 — 东方财富</a></li>
-        <li><a href="https://www.chinaventure.com.cn/news/114-20251010-388309.html">估值超20亿，4名90后西交大校友冲刺港股IPO — 投中网</a></li>
-        <li><a href="https://finance.china.com.cn/stock/xgdt/20250930/6270270.shtml">三年亏3.75亿元 优艾智合闯关港股 — 中国经济网</a></li>
-        <li><a href="https://finance.sina.cn/tech/2025-10-13/detail-infttaaq8504307.d.html">优艾智合累计净亏损4.4亿元 营运高度依赖股权融资 — 新浪财经</a></li>
-        <li><a href="https://finance.sina.cn/cj/2025-10-27/detail-infvhvut5395188.d.html">优艾智合：7年烧光11.82亿，资金链或已亮起红灯 — 新浪财经</a></li>
-        <li><a href="http://www.xinhuanet.com/tech/20250806/ad2e616979e54b31831e057cb61daad4/c.html">全球首创「一脑多态」架构跨场景集群作业人形机器人发布 — 新华网</a></li>
-        <li><a href="https://ishare.ifeng.com/c/s/v002VclMO--FdG1Ja9UCG95D90xFjOKX4XnkKaL9s-_nkl-_mM__">90后安徽小伙机器人创业8年，闯关港交所 — 凤凰网</a></li>
-        <li><a href="https://stcn.com/article/detail/3519142.html">全球首台双臂协作巡操机器人「钧仪」上岗配电间 — 证券时报</a></li>
-        <li><a href="https://www.mrjjxw.com/articles/2025-09-29/4079360.html">西交大校友，「闯关」港股IPO — 每日经济新闻</a></li>
-        <li><a href="https://www.zidonghua.com.cn/news/exhibition/77178.html">优艾智合「一脑多态」赋能智能化变革 — 自动化网</a></li>
-        <li><a href="https://zh.youibot.com/news/190.html">《具身智能复合移动机器人产业发展蓝皮书(2025版)》发布 — 官网</a></li>
-        <li><a href="http://api.app.anhuinews.com/pc/content/8817021.html">安徽90后造机器人，冲刺港股IPO — 安徽新闻网</a></li>
-        <li><a href="https://e.chinacqsb.com/html/202510/24/content_506895.html">在激烈竞争中，努力留在牌桌上 — 重庆商报</a></li>
-        <li><a href="https://m.21jingji.com/article/20250930/4e902388d07fa0747737b06b4c976f78.html">移动操作机器人第一股来了？优艾智合冲刺港股 — 21世纪经济报道</a></li>
-        <li><a href="https://zh.youibot.com/about-us.html">团队成员 YOUIBOT TEAM — 官网</a></li>
-        <li><a href="http://hkcd.com/content_app/2025-11/28/content_8727586.html">全球首台全向移动双臂协作机器人投运 — 香港商报</a></li>
-        <li><a href="https://m.gmw.cn/2025-08/16/content_1304112168.htm">「一脑多态」架构人形机器人发布 — 光明网</a></li>
+        <li id="ref1"><a href="https://www1.hkexnews.hk/app/sehk/2026/108376/documents/sehk26033101713_c.pdf">合肥优艾智合机器人股份有限公司 · 招股说明书（申请版本，2026年3月31日）— 香港交易所披露易</a>（本页主要一手来源；PDF，424页）</li>
+        <li id="ref2"><a href="https://www.hf365.com/hfzx/system/2026/10/16/030125807.shtml">合肥又一家机器人企业冲刺港股，优艾智合IPO获备案 — 合肥在线，2026-10-16</a></li>
+        <li id="ref3"><a href="https://wap.stockstar.com/detail/IG2026101600035189">优艾智合港股IPO获证监会备案 — 证券之星，2026-10-16</a></li>
+        <li id="ref4"><a href="https://m.jiemian.com/article/15237895.html">冲刺“移动操作机器人第一股”：优艾智合经营AB面 — 界面新闻，2026-10</a></li>
+        <li id="ref5"><a href="https://wap.stockstar.com/detail/IG2026102800029353">优艾智合商业化观察：订单复购背后的落地成色 — 证券之星，2026-10-28</a></li>
+        <li id="ref6"><a href="https://www.163.com/dy/article/L9S5L2V20531SC48.html">“移动操作机器人第一股”优艾智合IPO临门一脚，“少数标杆客户”贡献七成复购率 — 凤凰WEEKLY财经（网易号），2026-10-22</a></li>
+        <li id="ref7"><a href="https://news.pedaily.cn/20261028/141798.shtml">透视优艾智合：如何读懂18C硬科技机器人企业的财务信号 — 投资界，2026-10-28</a></li>
+        <li id="ref8"><a href="https://finance.eastmoney.com/a/202610213902941974.html">三年累亏8.44亿、经营现金流持续为负，优艾智合要赴港“补血” — 东方财富网，2026-10-21</a></li>
+        <li id="ref9"><a href="https://stock.10jqka.com.cn/hks//20261123/c682087309.shtml">90后西交大博士，冲刺港交所“移动操作机器人第一股” — 同花顺，2026-11-23</a></li>
+        <li id="ref10"><a href="https://news.sohu.com/a/1098552423_532789">10轮融资后，西交大博士要IPO — 搜狐，2026</a></li>
+        <li id="ref11"><a href="https://zh.youibot.com/about-us.html">关于我们 — 优艾智合官网</a></li>
+        <li id="ref12"><a href="https://zh.youibot.com/news/199.html">三款新品首发！优艾智合领跑半导体具身智能应用 — 优艾智合官网，2026-03-27</a></li>
+        <li id="ref13"><a href="http://field.10jqka.com.cn/20260630/c677829592.shtml">优艾智合发布工业原生人形机器人“隙锋” 首批4000台意向订单落地 — 上海证券报·中国证券网（同花顺转载），2026-06-30</a></li>
+        <li id="ref14"><a href="https://www.sohu.com/a/1045098077_122295434">全新人形29.9万起！西安交大博士团队创立企业拿下4000台意向订单 — 搜狐，2026</a></li>
+        <li id="ref15"><a href="http://www.eeo.com.cn/2026/0702/939219.shtml">速腾聚创激光雷达搭载优艾智合新人形机器人 获批量意向订单 — 经济观察网，2026-07-02</a></li>
+        <li id="ref16"><a href="http://ah.news.cn/20260920/9bfa8622c00a483e94b01073bdd2217b/c.html">优艾智合联合华为云打造具身智能落地新范式 — 新华网安徽，2026-09-20</a></li>
+        <li id="ref17"><a href="https://leaderobot.com/news/9763">优艾智合与华为云联合发布CloudRobo具身智能巡检方案，已在南方电网常态化运营 — 机器人大讲堂，2026-09-21</a></li>
+        <li id="ref18"><a href="https://zh.youibot.com/news/194.html">钧仪入驻配电间，斩获电力机器人优秀创新成果奖 — 优艾智合官网，2025-12-16</a></li>
+        <li id="ref19"><a href="http://hkcd.com/content_app/2025-11/28/content_8727586.html">全球首台全向移动双臂协作机器人投运 — 香港商报，2025-11-28</a></li>
+        <li id="ref20"><a href="http://api.app.anhuinews.com/content/8950467.html">合肥机器人广州供电局“上岗” — 中安在线，2025</a></li>
+        <li id="ref21"><a href="https://4g.stockstar.com/detail/IG2026072700022237">优艾智合冲刺港股：工业具身智能开始交付一张更硬的答卷 — 证券之星，2026-07-27</a></li>
+        <li id="ref22"><a href="https://zh.youibot.com/products-category/3.html">软件系统（YOUIFleet / YOUI TMS / YOUI INS）— 优艾智合官网</a></li>
+        <li id="ref23"><a href="https://ishare.ifeng.com/c/s/v002VclMO--FdG1Ja9UCG95D90xFjOKX4XnkKaL9s-_nkl-_mM__">90后安徽小伙机器人创业8年，闯关港交所 — 凤凰网，2025</a></li>
+        <li id="ref24"><a href="https://4g.stockstar.com/detail/IG2026092800013002">优艾智合联合华为云发布CloudRobo生态方案，开辟具身智能落地新范式 — 证券之星，2026-09-28</a></li>
+        <li id="ref25"><a href="https://zh.youibot.com/solutions/5.html">新能源行业解决方案（锂电：工序覆盖、机型参数、G企业/L公司案例）— 优艾智合官网</a>（公司自述）</li>
       </ol></div>
     </article>
   </div>
-  <div class="page-footer">本页面由具身智能Wiki自动分发器生成 · 数据截至2026年5月 · 内容仅供参考，不构成投资建议</div>
+  <div class="page-footer">本页面由具身智能Wiki自动分发器生成 · 数据截至2026年11月24日 · 内容仅供参考，不构成投资建议</div>
 </div>
 <script>
 (function() {
