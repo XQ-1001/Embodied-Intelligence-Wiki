@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>蓝思科技CVC — 具身智能Wiki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Georgia:ital,wght@0,400;0,700;1,400&display=swap');
+  :root { --bg: #ffffff; --text: #202122; --link: #0645ad; --link-visited: #0b0080; --border: #a2a9b1; --infobox-bg: #f9f9f9; --heading: #000000; --toc-bg: #f8f9fa; --toc-border: #a2a9b1; --table-stripe: #f8f9fa; --table-header: #eaecf0; --accent: #1a3a5c; }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, '微软雅黑', 'Microsoft YaHei', 'Segoe UI', sans-serif; font-size: 0.875rem; line-height: 1.6; color: var(--text); background: #f6f6f6; }
+  .page-container { max-width: 1200px; margin: 0 auto; padding: 0; }
+  .top-nav { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 8px 20px; font-size: 0.8rem; color: #54595d; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 200; }
+  .top-nav a { color: var(--link); text-decoration: none; }
+  .top-nav a:hover { text-decoration: underline; }
+  .top-nav .breadcrumb-sep { color: #a2a9b1; }
+  .wiki-header { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 24px 20px 8px; }
+  .wiki-header h1 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.8rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 6px; margin-bottom: 4px; }
+  .wiki-header .subtitle { font-size: 0.85rem; color: #54595d; font-style: italic; }
+  .wiki-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "toc article"; gap: 0; background: #fff; min-height: 100vh; }
+  .toc-nav { grid-area: toc; padding: 20px 12px 40px 16px; border-right: 1px solid #eaecf0; background: var(--toc-bg); position: sticky; top: 48px; height: calc(100vh - 48px); overflow-y: auto; font-size: 0.8rem; }
+  .toc-nav .toc-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: #1a3a5c; }
+  .toc-nav ul { list-style: none; padding-left: 0; }
+  .toc-nav li { margin: 2px 0; }
+  .toc-nav a { color: var(--link); text-decoration: none; display: block; padding: 1px 0; }
+  .toc-nav a:hover { text-decoration: underline; }
+  .toc-nav .toc-lvl2 { font-weight: 600; }
+  .toc-nav .toc-lvl3 { padding-left: 14px; font-size: 0.78rem; }
+  .wiki-article { grid-area: article; padding: 20px 28px 40px 24px; min-width: 0; }
+  .infobox { float: right; width: 288px; margin: 0 0 20px 24px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; font-size: 0.78rem; line-height: 1.45; shape-outside: margin-box; }
+  .infobox-title { background: var(--accent); color: #fff; text-align: center; padding: 6px 8px; font-size: 0.95rem; font-weight: 700; border-radius: 4px 4px 0 0; }
+  .ib-row { display: flex; border-top: 1px solid #ddd; }
+  .ib-label { width: 40%; padding: 3px 6px; font-weight: 600; background: #eaf3f8; color: #1a3a5c; font-size: 0.74rem; }
+  .ib-value { width: 60%; padding: 3px 6px; font-size: 0.74rem; }
+  .ib-section { background: var(--accent); color: #fff; text-align: center; padding: 3px 8px; font-weight: 700; font-size: 0.76rem; border-top: 1px solid var(--border); }
+  h2 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 4px; margin: 28px 0 12px; }
+  h3 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.1rem; font-weight: 600; color: #1a3a5c; margin: 20px 0 10px; }
+  h4 { font-size: 0.95rem; font-weight: 600; color: #333; margin: 14px 0 6px; }
+  p { margin: 8px 0; }
+  .article-intro { font-size: 0.92rem; color: #333; line-height: 1.8; margin-bottom: 16px; }
+  .wiki-article ul { padding-left: 1.6em; margin: 8px 0; }
+  .wiki-article ol { padding-left: 1.8em; margin: 8px 0; }
+  .wiki-article li { margin: 3px 0; line-height: 1.7; }
+  .wikitable { border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; width: 100%; border: 1px solid #a2a9b1; }
+  .wikitable.infotable { width: auto; min-width: 320px; }
+  .table-wrapper { overflow-x: auto; }
+  .wikitable td:first-child, .wikitable th:first-child { white-space: nowrap; }
+  .wikitable th { background: var(--table-header); border: 1px solid #a2a9b1; padding: 5px 8px; text-align: center; font-weight: 600; }
+  .wikitable td { border: 1px solid #a2a9b1; padding: 4px 8px; vertical-align: top; }
+  .wikitable tr:nth-child(even) { background: var(--table-stripe); }
+  .tag { display: inline-block; background: #eaf3f8; color: #1a3a5c; padding: 1px 6px; border-radius: 3px; font-size: 0.78rem; margin: 1px 2px; border: 1px solid #c8d9e8; }
+  .tag-info { background: #e8f0fe; color: #1a5096; border-color: #b8d4f0; }
+  .tag-warn { background: #fef6e7; color: #7a5d00; border-color: #e8d5a0; }
+  .t-vc { background: #e8f0fe; color: #1a5096; border-color: #b8d4f0; }
+  .t-cvc { background: #fce4ec; color: #c62828; border-color: #f8bbd0; }
+  .t-gov-fund { background: #fff3e0; color: #e65100; border-color: #ffe0b2; }
+  .t-national-fund { background: #f3e5f5; color: #7b1fa2; border-color: #e1bee7; }
+  .t-overseas-fund { background: #e0f2f1; color: #00695c; border-color: #b2dfdb; }
+  .t-academic-fund { background: #e8f5e9; color: #2e7d32; border-color: #c5e1a5; }
+  .t-embodied-active { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
+  .t-lead-investor { background: #fff8e1; color: #f57f17; border-color: #ffecb3; }
+  .t-follow-investor { background: #f5f5f5; color: #616161; border-color: #e0e0e0; }
+  .t-fa { background: #ede7f6; color: #5e35b1; border-color: #d1c4e9; }
+  .callout { border-left: 4px solid #1a3a5c; background: #f0f4f8; padding: 10px 14px; margin: 12px 0; font-size: 0.85rem; }
+  .callout-title { font-weight: 700; color: #1a3a5c; margin-bottom: 4px; }
+  .references { font-size: 0.82rem; margin-top: 24px; }
+  .references ol { padding-left: 2.2em; }
+  .references li { margin: 3px 0; }
+  .references a { color: var(--link); word-break: break-all; }
+  .page-footer { border-top: 1px solid #a2a9b1; padding: 10px 0 20px; margin-top: 30px; font-size: 0.78rem; color: #54595d; background: #fff; text-align: center; }
+  @media (max-width: 992px) { .wiki-layout { grid-template-columns: 1fr; grid-template-areas: "article"; } .toc-nav { display: none; } .infobox { float: none; width: 100%; margin: 0 0 20px 0; } }
+</style>
+</head>
+<body>
+<div class="page-container">
+  <div class="top-nav"><a href="../../index.html">具身智能Wiki</a> <span class="breadcrumb-sep">›</span> <a href="../../index.html#investors">投资机构</a> <span class="breadcrumb-sep">›</span> <span>蓝思科技CVC</span></div>
+  <div class="wiki-header"><h1>蓝思科技CVC</h1><div class="subtitle">Lens Technology 产业投资 · 蓝思科技股份有限公司（300433.SZ / 06613.HK）的战略投资职能，非独立 CVC 品牌或基金管理人 · 公司口径已投 50+ 家机器人产业链企业<sup><a href="#ref8">[8]</a></sup>，本文逐项核验 10 家</div></div>
+  <div class="wiki-layout">
+    <nav class="toc-nav" id="tocNav">
+      <div class="toc-title">目录</div>
+      <ul>
+        <li class="toc-lvl2"><a href="#facts">1 事实与分析</a></li>
+        <li class="toc-lvl3"><a href="#basic">1.1 基本信息</a></li>
+        <li class="toc-lvl3"><a href="#team">1.2 核心团队</a></li>
+        <li class="toc-lvl3"><a href="#funds">1.3 基金结构与LP</a></li>
+        <li class="toc-lvl3"><a href="#philosophy">1.4 投资哲学与偏好</a></li>
+        <li class="toc-lvl3"><a href="#tracks">1.5 主要投资赛道</a></li>
+        <li class="toc-lvl3"><a href="#embodied">1.6 具身智能领域布局</a></li>
+        <li class="toc-lvl3"><a href="#cases">1.7 典型投资案例</a></li>
+        <li class="toc-lvl3"><a href="#performance">1.8 基金业绩</a></li>
+        <li class="toc-lvl3"><a href="#other">1.9 其他信息</a></li>
+        <li class="toc-lvl2"><a href="#references">2 参考资料</a></li>
+      </ul>
+    </nav>
+    <article class="wiki-article">
+      <aside class="infobox">
+        <div class="infobox-title">蓝思科技CVC</div>
+        <div class="ib-row"><div class="ib-label">全称</div><div class="ib-value">蓝思科技股份有限公司（公司层面产业投资，无独立 CVC 法人实体）<sup><a href="#ref3">[3]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">英文名</div><div class="ib-value">Lens Technology Co., Ltd.<sup><a href="#ref3">[3]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">成立时间</div><div class="ib-value">2006年12月21日（公司）；机器人产业链投资集中于2023—2026年<sup><a href="#ref2">[2]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">注册地</div><div class="ib-value">湖南浏阳生物医药园<sup><a href="#ref3">[3]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">机构类型</div><div class="ib-value"><span class="tag t-cvc">产业资本 / CVC</span></div></div>
+        <div class="ib-section">CVC 架构</div>
+        <div class="ib-row"><div class="ib-label">母公司</div><div class="ib-value">蓝思科技股份有限公司（A+H 上市：300433.SZ / 06613.HK）<sup><a href="#ref4">[4]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">资金来源</div><div class="ib-value">自有资金为主；另以 LP 身份认缴 2 亿元参与厦门时代深远基金<sup><a href="#ref22">[22]</a></sup><sup><a href="#ref23">[23]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">战略定位</div><div class="ib-value">战略协同为主（制造、场景、供应链），财务回报为辅；公司表述为「资本+实业」<sup><a href="#ref26">[26]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">投资主体</div><div class="ib-value">上市公司总部战略投资；未公开披露独立 CVC 品牌、投资负责人或专职团队</div></div>
+        <div class="ib-section">投资概况</div>
+        <div class="ib-row"><div class="ib-label">累计出手</div><div class="ib-value">50+ 家机器人产业链企业（公司口径，2026-11）；本文可逐项核验 10 家<sup><a href="#ref8">[8]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">投资阶段</div><div class="ib-value">早期至 Pre-IPO，以产业协同为导向；单笔金额均未披露</div></div>
+        <div class="ib-row"><div class="ib-label">具身智能暴露</div><div class="ib-value">本体、具身大脑、灵巧手/零部件、机器人租赁、脑机接口</div></div>
+        <div class="ib-section">官网</div>
+        <div class="ib-row"><div class="ib-label">网址</div><div class="ib-value">www.hnlens.com（2026-11-26 实测 HTTP 200；/en/ 返回 404）<sup><a href="#ref1">[1]</a></sup></div></div>
+      </aside>
+
+      <p class="article-intro"><strong>蓝思科技CVC</strong>并非一个独立的基金品牌或法人主体，而是<strong>蓝思科技股份有限公司</strong>（Lens Technology，300433.SZ / 06613.HK）在上市公司层面开展的产业投资职能<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref21">[21]</a></sup>。蓝思科技是全球消费电子精密制造龙头，2015年3月18日在深交所创业板上市，2025年7月9日在港交所主板上市，形成 A+H 双平台<sup><a href="#ref4">[4]</a></sup>。2025年公司营业收入744.10亿元、归母净利润40.18亿元<sup><a href="#ref2">[2]</a></sup>；2026年前三季度营业收入479.02亿元、归母净利润14.20亿元，同比分别下降10.74%和50.06%<sup><a href="#ref5">[5]</a></sup>。</p>
+
+      <p class="article-intro">与典型市场化 VC 不同，蓝思科技没有对外募集的 CVC 基金，也没有公开的 AUM、IRR 或投资团队。其投资以<strong>自有资金直投</strong>为主，配合控股子公司、合资制造平台与少量 LP 出资；公司把这一打法概括为「以资本+实业方式进行多方位合作」<sup><a href="#ref26">[26]</a></sup>。2026年11月，公司披露已在一级市场战略投资<strong>超过50家机器人产业链企业</strong>、覆盖<strong>超过100家国内机器人客户</strong>，投资触角从具身大模型、本体延伸至灵巧手、脑机接口与机器人租赁<sup><a href="#ref8">[8]</a></sup>。但公司未公布完整名单，本文通过融资报道、工商变更与半年报逐项核验出10家具身智能相关被投/联营主体，另有4个控股或合资制造平台。</p>
+
+      <p class="article-intro">蓝思科技CVC 的核心特征，是把股权投资嵌入自身「研发—制造—集成」的硬件平台：被投企业往往同时是它的客户、供应商或产线使用者，投资后又通过关键零部件、整机组装、产能与场景开放形成闭环<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref10">[10]</a></sup><sup><a href="#ref12">[12]</a></sup>。这一模式使其在2025—2026年迅速覆盖具身智能全链条，但也带来关联交易、估值与披露透明度方面的特殊风险。另需注意，蓝思科技董事长周群飞通过<strong>长沙群欣投资咨询有限公司</strong>进行的个人投资（如跨维智能）与上市公司 CVC 是两个主体，媒体常将二者混同<sup><a href="#ref21">[21]</a></sup>。</p>
+
+      <h2 id="facts">1 事实与分析</h2>
+
+      <p style="font-size:0.82rem;color:#54595d;margin-bottom:10px;">来源可靠性标注：<span class="tag tag-info">公司公告</span> = 定期报告/上市公告 · <span class="tag tag-info">机构自述</span> = 官网/投资者互动平台 · <span class="tag tag-info">媒体报道</span> = 第三方独立报道 · <span class="tag tag-info">工商登记</span> = 企业信用信息/企查查等 · <span class="tag tag-info">政府公示</span> = 政府部门官网</p>
+
+      <h3 id="basic">1.1 基本信息</h3>
+      <p>蓝思科技是一家以消费电子防护面板、精密结构件与整机组装为主业的精密制造企业，实际控制人、法定代表人为周群飞<sup><a href="#ref3">[3]</a></sup>。2025年主营业务收入构成为：智能手机与电脑类82.23%、智能汽车及座舱类8.68%、智能头显与智能穿戴类5.35%、其他业务2.33%、其他智能终端1.41%<sup><a href="#ref2">[2]</a></sup>。机器人业务被归入「其他智能终端」，2026年上半年该板块收入5.34亿元，同比增长46.92%，占总营收1.85%<sup><a href="#ref3">[3]</a></sup>。换言之，具身智能是公司增长最快、但收入占比仍很小的新业务，也是其产业投资最集中的方向。</p>
+
+      <div class="table-wrapper">
+        <table class="wikitable infotable">
+          <tr><th>项目</th><th>内容</th></tr>
+          <tr><td>公司全称</td><td>蓝思科技股份有限公司<sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>英文名</td><td>Lens Technology Co., Ltd.<sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>成立日期</td><td>2006年12月21日<sup><a href="#ref2">[2]</a></sup></td></tr>
+          <tr><td>注册地址</td><td>湖南浏阳生物医药园<sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>法定代表人 / 董事长</td><td>周群飞<sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>上市平台</td><td>A股：2015年3月18日登陆深交所创业板（300433.SZ）；H股：2025年7月9日登陆港交所（06613.HK），发行价18.18港元，首日收涨9.13%<sup><a href="#ref4">[4]</a></sup></td></tr>
+          <tr><td>主营业务</td><td>消费电子防护面板、精密结构件、整机组装；智能汽车与座舱；智能头显与穿戴；机器人核心部件与整机<sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>CVC 实体形式</td><td>无独立 CVC 基金/品牌；以上市公司自有资金直投，辅以控股子公司、合资公司与 LP 出资<sup><a href="#ref22">[22]</a></sup><sup><a href="#ref26">[26]</a></sup></td></tr>
+          <tr><td>AMAC 管理人登记</td><td>公开渠道未见蓝思科技以私募基金管理人身份登记；其基金出资为 LP 角色<sup><a href="#ref22">[22]</a></sup><sup><a href="#ref23">[23]</a></sup></td></tr>
+          <tr><td>官网</td><td>www.hnlens.com（2026-11-26 实测 HTTP 200）<sup><a href="#ref1">[1]</a></sup></td></tr>
+        </table>
+      </div>
+
+      <h4>近年主要财务数据</h4>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <tr><th>报告期</th><th>营业收入</th><th>同比</th><th>归母净利润</th><th>同比</th><th>毛利率</th></tr>
+          <tr><td>2025年</td><td>744.10亿元</td><td>+6.46%</td><td>40.18亿元</td><td>+10.87%</td><td>15.99%</td></tr>
+          <tr><td>2026年上半年</td><td>288.66亿元</td><td>-12.42%</td><td>5.77亿元</td><td>-49.52%</td><td>16.43%</td></tr>
+          <tr><td>2026年前三季度</td><td>479.02亿元</td><td>-10.74%</td><td>14.20亿元</td><td>-50.06%</td><td>未披露</td></tr>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:#54595d;">数据来源：2025年年报<sup><a href="#ref2">[2]</a></sup>、2026年半年度报告<sup><a href="#ref3">[3]</a></sup>、2026年三季报<sup><a href="#ref5">[5]</a></sup>。2026年上半年业绩下滑主要受汇率单边波动（汇兑损益-4.92亿元）与存储芯片周期扰动终端需求影响<sup><a href="#ref3">[3]</a></sup>。</p>
+
+      <h3 id="team">1.2 核心团队</h3>
+      <p>蓝思科技未公开披露 CVC/战略投资的负责人、团队规模或决策流程。可确认的是，公司投资决策高度集中于董事长周群飞：多个融资报道将投资行为直接描述为「周群飞拍板」，而上市公司公告与投资者关系记录则以「公司」名义表述<sup><a href="#ref21">[21]</a></sup><sup><a href="#ref26">[26]</a></sup>。财务与信息披露由财务负责人刘曙光、董事会秘书江南等高管承担，但二人不被公开定位为投资负责人<sup><a href="#ref3">[3]</a></sup>。</p>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <tr><th>角色</th><th>姓名</th><th>与 CVC 相关的职责 / 背景</th></tr>
+          <tr><td>董事长、公司负责人</td><td>周群飞</td><td>公司创始人、实际控制人；对外代表公司发布具身智能战略，多个项目的投资决策被媒体描述为由其拍板<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref21">[21]</a></sup>。同时是长沙群欣投资咨询有限公司近98%股东，个人投资平台与上市公司投资需区分<sup><a href="#ref21">[21]</a></sup>。</td></tr>
+          <tr><td>董事会秘书</td><td>江南</td><td>负责信息披露与投资者关系；公司对 CVC 口径的公开表述主要经投资者互动平台与调研纪要发布<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref26">[26]</a></sup>。</td></tr>
+          <tr><td>财务负责人</td><td>刘曙光</td><td>主管会计工作；产业投资的公允价值计量、联营企业权益法核算体现在定期报告<sup><a href="#ref3">[3]</a></sup>。</td></tr>
+          <tr><td>会计机构负责人</td><td>谭海峰</td><td>定期报告财务数据签署人之一<sup><a href="#ref3">[3]</a></sup>。</td></tr>
+          <tr><td>CVC / 战略投资负责人</td><td>未公开披露</td><td>公司未设公开的 CVC 品牌、投资委员会名单或专职团队；无法确认具体项目负责人</td></tr>
+        </table>
+      </div>
+      <div class="callout"><span class="tag tag-info">简评</span> 这是一个「创始人直接驱动型」的 CVC：优势是决策链极短，董事长可在参观工厂后当场拍板，且能立刻调动产线、打样与客户资源；代价是投资能力高度依附于个人判断，缺乏公开的投研流程与团队梯队。对创业公司而言，拿到蓝思的钱通常意味着同时拿到一个制造伙伴和一个潜在客户，但也意味着要接受以「能否上产线」为核心的评价标准<sup><a href="#ref21">[21]</a></sup><sup><a href="#ref19">[19]</a></sup>。</div>
+
+      <h3 id="funds">1.3 基金结构与LP</h3>
+      <p>蓝思科技CVC 不是以基金形式组织的。截至2026年11月，公开可查的基金出资只有一笔：2026年9月15日公司公告，拟作为有限合伙人以自有资金认缴<strong>2亿元</strong>参与<strong>厦门时代深远创业投资基金合伙企业（有限合伙）</strong>，占基金认缴总额<strong>49.0001亿元</strong>的<strong>4.0816%</strong>；基金主要投向人工智能、具身智能、科技应用与前沿科技，并于2026年10月9日完成中国证券投资基金业协会备案（编码<strong>SGG884</strong>）<sup><a href="#ref22">[22]</a></sup><sup><a href="#ref23">[23]</a></sup>。</p>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <tr><th>基金名称</th><th>设立 / 备案</th><th>认缴总额</th><th>蓝思出资 / 占比</th><th>投向</th><th>角色</th></tr>
+          <tr><td>厦门时代深远创业投资基金合伙企业（有限合伙）</td><td>2026-09-15 公告拟出资；2026-10-09 完成 AMAC 备案（SGG884）</td><td>49.0001亿元</td><td>2亿元 / 4.0816%</td><td>人工智能、具身智能、科技应用、前沿科技<sup><a href="#ref22">[22]</a></sup></td><td>有限合伙人（LP）<sup><a href="#ref23">[23]</a></sup></td></tr>
+        </table>
+      </div>
+      <p>除上述基金外，公开信息未见蓝思科技发起设立或管理私募基金，也未见其以 GP/管理人身份对外募资。公司层面的投资主要直接体现在资产负债表：2026年6月末，其他权益工具投资合计6.63亿元，其中强脑科技7101.9万元；长期股权投资中，长沙智能机器人研究院账面价值296.09万元<sup><a href="#ref3">[3]</a></sup>。这两类科目是观察其 CVC 存量的主要财务窗口。</p>
+      <div class="callout"><span class="tag tag-info">简评</span> 2亿元 LP 出资相对蓝思2025年744亿元营收仅约0.27%，本质是「买一张外部项目源的入场券」，而非把 CVC 基金化。真正的主力是上市公司直投与控股平台：前者不设存续期、不用对外募资，可以用制造业现金流承受长周期；后者直接把被投技术变成产能。这种结构灵活，但缺乏基金化的组合纪律与退出压力，投资回报难以单独评估<sup><a href="#ref22">[22]</a></sup><sup><a href="#ref23">[23]</a></sup>。</div>
+
+      <h3 id="philosophy">1.4 投资哲学与偏好</h3>
+      <p>公司对自身投资逻辑的公开表述非常简短。2026年5月13日，蓝思科技在调研中表示「积极开展对优质标的股权投资，以<strong>资本+实业</strong>方式进行多方位合作」，并列举已参与<strong>灵伴科技、强脑科技、中伟股份、汉朔科技、希迪智驾</strong>等企业的股权融资及 IPO，同时对其他产业链标的开展并购重组<sup><a href="#ref26">[26]</a></sup>。这是公司层面对 CVC 方法论最直接的一次概括：投资不是独立财务业务，而是与制造主业协同的资源整合工具。</p>
+      <p>从公开案例可以归纳出四条可观察的偏好。第一，<strong>优先投「已在链上」的公司</strong>：佳安智能既是蓝思的产线设备供应商，也是蓝思参股的企业之一（具体轮次未披露），2026年又把亚太业务中心落在蓝思所在的浏阳经开区，直接为蓝思等本地企业提供产线配套<sup><a href="#ref18">[18]</a></sup><sup><a href="#ref19">[19]</a></sup>。第二，<strong>投后形成订单或产能</strong>：对强脑科技，蓝思以战略投资者身份「独家承接核心硬件模组的量产」<sup><a href="#ref12">[12]</a></sup>；对灵宝，蓝思公开给出的投资理由是其在工业场景技术路线、精密操作与精密制造上的竞争力，但未披露具体投后订单<sup><a href="#ref10">[10]</a></sup>。第三，<strong>参投为主、少领投</strong>：本文核验的10个项目中，仅灵宝天使+轮明确由蓝思领投<sup><a href="#ref10">[10]</a></sup>，其余多为跟投或战略投资。第四，<strong>不设固定退出期限</strong>：公司没有基金存续期，投资可以长期持有，例如长沙智能机器人研究院自2016年发起设立至今仍以联营企业列账<sup><a href="#ref27">[27]</a></sup><sup><a href="#ref3">[3]</a></sup>。</p>
+      <p>需要区分的是，媒体广泛引用的「先用你的产品，再投你的公司」并非蓝思科技的公司口径，而是投资界对周群飞个人投资跨维智能的描述：跨维的仿真模型与视觉传感器自2022年起进入蓝思产线，2026年4月周群飞参观后以个人自有资金出资约数亿元<sup><a href="#ref21">[21]</a></sup>。这句话可以作为理解其投资风格的注脚，但不能当作上市公司 CVC 的正式策略。</p>
+      <div class="callout"><span class="tag tag-info">简评</span> 蓝思的投资哲学更接近「供应链锁定」而非「风险投资」：它用股权换取被投企业的产能优先级、技术窗口与数据反馈，同时把自身的制造能力变成被投企业难以替代的基础设施。好处是投后协同真实、估值容忍度高；风险是容易把投资变成关联交易，且在技术路线判断上过度依赖「能否量产」这一把尺子，可能错过短期无法上产线但长期关键的平台型公司<sup><a href="#ref26">[26]</a></sup><sup><a href="#ref21">[21]</a></sup>。</div>
+      <h3 id="tracks">1.5 主要投资赛道</h3>
+      <p>蓝思科技的投资赛道与其制造主业高度重叠：消费电子与智能汽车是现金流底座，机器人/具身智能是当前投资强度最高的方向，AI 端侧硬件、脑机接口与医疗则属于围绕「精密制造 + 核心模组」的能力外溢。公司并未把投资限定在具身智能，但 2025 年以后新增的多数项目都直接服务于机器人业务<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref26">[26]</a></sup>。</p>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <tr><th>赛道</th><th>代表项目 / 业务</th><th>投资或布局逻辑</th><th>布局时间</th></tr>
+          <tr><td>消费电子精密制造</td><td>公司主业（玻璃盖板、结构件、整机组装）</td><td>提供现金流、客户关系与大规模制造能力，是 CVC 的资金与产能来源<sup><a href="#ref2">[2]</a></sup></td><td>2006—</td></tr>
+          <tr><td>智能汽车与座舱</td><td>公司主业</td><td>第二增长曲线，与机器人共享精密结构件、光学与模组能力<sup><a href="#ref2">[2]</a></sup></td><td>2017—</td></tr>
+          <tr><td>机器人 / 具身智能</td><td>灵宝 CASBOT、星海图、逐际动力、普渡机器人、擎天租、灵初智能、智鼎机器人、佳安智能、强脑科技</td><td>覆盖本体、具身大脑、灵巧手/关节、工业磨抛、租赁与脑机接口；投资与精密结构件、关节模组、整机制造等母体业务高度咬合<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref10">[10]</a></sup></td><td>2023—</td></tr>
+          <tr><td>AI 端侧硬件</td><td>灵伴科技（Rokid）等</td><td>AI 眼镜、AR 光学与整机组装，与机器人头部/视觉模组共线<sup><a href="#ref26">[26]</a></sup><sup><a href="#ref3">[3]</a></sup></td><td>2025年前</td></tr>
+          <tr><td>脑机接口</td><td>强脑科技（BrainCo）</td><td>非侵入式脑机接口与仿生手；蓝思独家承接核心硬件模组量产<sup><a href="#ref12">[12]</a></sup></td><td>2025—</td></tr>
+          <tr><td>医疗健康</td><td>可孚医疗</td><td>以港股 IPO 基石身份参与，产业协同弱于机器人项目，更多是财务与战略组合配置<sup><a href="#ref20">[20]</a></sup></td><td>2026</td></tr>
+          <tr><td>投资工具</td><td>直投、IPO 基石、LP、控股/合资</td><td>不设独立基金，按项目灵活选择持股方式<sup><a href="#ref22">[22]</a></sup><sup><a href="#ref3">[3]</a></sup></td><td>—</td></tr>
+        </table>
+      </div>
+
+      <h3 id="embodied">1.6 具身智能领域布局</h3>
+
+      <h4>A. 布局概览</h4>
+      <p>蓝思科技的机器人布局始于制造端而非投资端。2016年6月，公司作为发起股东之一参与设立<strong>长沙智能机器人研究院</strong>，与长沙市政府、东莞松山湖机器人产业基地、固高科技、湖南大学科技园等共同出资<sup><a href="#ref27">[27]</a></sup>。此后公司以「设备加工部」为基础发展蓝思智能机器人，逐步具备关节模组、灵巧手、液态金属结构件与整机组装能力<sup><a href="#ref6">[6]</a></sup>。真正意义上的股权投资加速始于2023年前后（佳安智能，界面新闻仅列其为累计4轮融资的投资方之一，未指明具体轮次）和2025年（灵宝天使+轮领投），并在2025年下半年至2026年进入密集期：强脑科技、星海图、普渡机器人、擎天租、逐际动力、灵初智能相继出现在其投资名单中<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref13">[13]</a></sup><sup><a href="#ref14">[14]</a></sup><sup><a href="#ref15">[15]</a></sup><sup><a href="#ref16">[16]</a></sup><sup><a href="#ref17">[17]</a></sup>。</p>
+      <p>公司口径的规模远大于公开可核验的项目数：2026年11月披露「已在一级市场战略投资超过50家机器人产业链企业，覆盖超过100家国内机器人客户」<sup><a href="#ref8">[8]</a></sup>；2026年10月又在投资者互动平台称「已与全球上百家机器人企业达成深度合作」，合作内容涉及精密结构件、关节模组、头部模组与整机制造<sup><a href="#ref9">[9]</a></sup>。前者是股权口径，后者是客户/合作口径，二者不可混用。</p>
+      <div class="callout">
+        <div class="callout-title">具身智能投资概况（可核验口径）</div>
+        <p>可逐项核验的具身智能相关被投/联营主体：<strong>10 家</strong>（9 家股权投资 + 1 家联营研究院）｜明确领投：<strong>1 次</strong>（灵宝天使+轮）｜单笔投资金额：<strong>均未披露</strong>｜已上市退出：<strong>0 家</strong>（可孚医疗为医疗赛道基石，不计入本表）｜公司口径：<strong>50+ 家</strong>产业链企业。</p>
+      </div>
+
+      <h4>B. 具身智能投资组合（可核验）</h4>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <tr><th>被投公司</th><th>时间</th><th>轮次</th><th>本轮融资总额</th><th>蓝思角色</th><th>核心方向</th><th>与蓝思的协同点</th><th>确认度 / 来源</th></tr>
+          <tr><td>中科慧灵（灵宝 CASBOT）</td><td>2025.06</td><td>天使+</td><td>近亿元</td><td><span class="tag t-lead-investor">领投</span></td><td>人形机器人本体、VLA、灵巧手</td><td>工业场景与精密制造能力互补；蓝思称其在面向工业场景的技术路线上具优势<sup><a href="#ref10">[10]</a></sup></td><td>高（科技日报）</td></tr>
+          <tr><td>智鼎机器人</td><td>2025.04 成立后（入股时点未披露）</td><td>早期股权</td><td>未披露</td><td>股东</td><td>商用清洁机器人（智元系）</td><td>制造与供应链；2026年1月工商变更时仍列股东<sup><a href="#ref11">[11]</a></sup></td><td>高（工商变更报道）</td></tr>
+          <tr><td>强脑科技（BrainCo）</td><td>2026.01 前</td><td>战略融资</td><td>约20亿元</td><td><span class="tag t-follow-investor">战略投资者</span></td><td>非侵入式脑机接口、仿生灵巧手</td><td>独家承接核心硬件模组量产；联合捐赠智能仿生四肢<sup><a href="#ref12">[12]</a></sup></td><td>高（上海证券报 + 半年报）</td></tr>
+          <tr><td>星海图</td><td>2026.04</td><td>B+</td><td>近20亿元</td><td>参投</td><td>具身基础模型、机器人本体</td><td>硬件供应链、万台级量产能力<sup><a href="#ref13">[13]</a></sup></td><td>高（经济观察网/财联社）</td></tr>
+          <tr><td>普渡机器人</td><td>2026.04</td><td>新一轮</td><td>近10亿元</td><td>参投</td><td>商用服务机器人</td><td>智能硬件、精密制造与全球产能<sup><a href="#ref14">[14]</a></sup></td><td>高（证券时报）</td></tr>
+          <tr><td>擎天租</td><td>2026.04</td><td>Pre-A</td><td>数亿元</td><td>参投</td><td>机器人租赁与调度平台</td><td>设备供给、履约网络、资产调度<sup><a href="#ref15">[15]</a></sup></td><td>高（证券时报）</td></tr>
+          <tr><td>逐际动力（LimX Dynamics）</td><td>2026.07</td><td>Pre-IPO</td><td>近2亿美元</td><td>参投</td><td>通用人形机器人</td><td>量产能力背书；投后估值150亿元<sup><a href="#ref16">[16]</a></sup></td><td>高（21世纪经济报道）</td></tr>
+          <tr><td>灵初智能</td><td>2026.08</td><td>新一轮</td><td>过亿美元</td><td>参投</td><td>具身大脑、VLA、灵巧操作</td><td>制造场景与数据；与拓普、奇瑞等同轮<sup><a href="#ref17">[17]</a></sup></td><td>高（证券时报）</td></tr>
+          <tr><td>佳安智能（南科佳安）</td><td>2023年8月前（累计融资期内）</td><td>未指明（该公司当时累计完成4轮）</td><td>未单独披露</td><td>投资方之一</td><td>工业磨抛机器人、具身智能工作站</td><td>战略客户；2026年9月将亚太业务中心落户浏阳经开区，直接配套蓝思产线<sup><a href="#ref18">[18]</a></sup><sup><a href="#ref19">[19]</a></sup></td><td>高（界面 + 长沙晚报）</td></tr>
+          <tr><td>长沙智能机器人研究院</td><td>2016.06</td><td>发起设立</td><td>未披露</td><td>发起股东（联营）</td><td>机器人研发、孵化与产学研</td><td>与政府、固高、湖南大学科技园共建；2026年6月末账面价值296.09万元<sup><a href="#ref27">[27]</a></sup><sup><a href="#ref3">[3]</a></sup></td><td>高（省政府 + 半年报）</td></tr>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:#54595d;">注：「本轮融资总额」为该轮全部投资方合计金额，不等于蓝思科技出资额；蓝思对上述项目的单笔投资金额均未公开披露。</p>
+
+      <h4>C. 投资逻辑与观点</h4>
+      <p>蓝思科技对具身智能的公开判断集中在其硬件制造优势上。董事长周群飞在2025年11月表示，「回望科技浪潮，每一次技术革命，最终都要靠硬件落地生根」，并把 AI 手机、智能座舱、人形机器人与 AI 服务器并列视为精密制造的下一批载体<sup><a href="#ref6">[6]</a></sup>。公司在2026年半年报中进一步把自己定位为具身智能「链主」，称将「携手顶尖核心零部件企业，加速构建具身智能产业生态链」，并已与智元、上纬新材、中国移动等企业落地合作<sup><a href="#ref3">[3]</a></sup>。</p>
+      <p>从投资行为反推，其标的筛选标准大致有三条：一是<strong>技术能否转化为可制造的硬件</strong>——灵宝的灵巧手与 VLA、强脑的仿生手与核心模组、佳安的磨抛工作站，都直接对应蓝思的精密加工与量产能力<sup><a href="#ref10">[10]</a></sup><sup><a href="#ref12">[12]</a></sup><sup><a href="#ref18">[18]</a></sup>；二是<strong>是否已有或潜在形成订单</strong>——佳安在投资前已是蓝思产线供应商，投资后进一步在浏阳建厂<sup><a href="#ref19">[19]</a></sup>；三是<strong>能否补齐生态位</strong>——星海图补基础模型、灵初补 VLA 与灵巧操作、擎天租补租赁与调度、逐际补通用人形本体<sup><a href="#ref13">[13]</a></sup><sup><a href="#ref15">[15]</a></sup><sup><a href="#ref16">[16]</a></sup><sup><a href="#ref17">[17]</a></sup>。</p>
+      <p>公司没有公开阐述对具身智能时间线、估值或回报倍数的判断，也没有披露投资 IRR 目标。可查的量化指引只有产能与出货：2026年预计人形机器人核心部件和整机组装规模翻番，2027年人形机器人与四足机器狗出货量目标位居全球前列<sup><a href="#ref7">[7]</a></sup>。这意味着其投资节奏更可能跟随自身产能爬坡，而非独立的一级市场周期判断。</p>
+
+      <h4>D. 布局特征分析</h4>
+      <p><strong>其一，覆盖全链条，但重心在「硬件接口」。</strong> 从本体（灵宝、逐际、星海图、普渡）、大脑（星海图、灵初）、灵巧手/关节（灵宝、强脑、中科慧思）、工业工作站（佳安）到租赁（擎天租），蓝思几乎在每个具身智能硬件环节都有一家可对话的公司；但它没有投资基础大模型公司，也没有控股任何本体品牌<sup><a href="#ref8">[8]</a></sup>。</p>
+      <p><strong>其二，以参投为主，唯一明确领投是灵宝。</strong> 这与其「不谋求控制、只锁定产能与协同」的定位一致；领投灵宝的目的，是在人形本体早期锁定一个可共同定义零部件标准的伙伴<sup><a href="#ref10">[10]</a></sup>。</p>
+      <p><strong>其三，投资与控股/合资并行。</strong> 对需要深度控制的生产环节，蓝思选择控股或合资，而非少数股权投资：蓝思智能机器人（控股子公司，纳入合并报表）、湖南智启未来科技（70%）、湖南省智启未来人工智能与机器人研究院（75%）、中科慧思（33.33%）<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref24">[24]</a></sup><sup><a href="#ref25">[25]</a></sup>。这形成「少数股权看技术 + 控股平台做产能」的双层结构。</p>
+      <p><strong>其四，投资半径高度集中于湖南。</strong> 永安园区、蓝思智能、智启未来、中科慧思、佳安浏阳中心、长沙智能机器人研究院均在长沙/浏阳；被投企业落地湖南，既靠近蓝思产线，也符合地方产业政策<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref19">[19]</a></sup><sup><a href="#ref24">[24]</a></sup>。</p>
+      <p><strong>其五，财务暴露仍小。</strong> 2026年上半年「其他智能终端」收入5.34亿元，仅占总营收1.85%；强脑科技账面价值7101.9万元，长沙智能机器人研究院账面价值296.09万元<sup><a href="#ref3">[3]</a></sup>。投资对利润表的直接影响有限，更多是战略期权。</p>
+      <p><strong>其六，披露透明度低。</strong> 50+ 家与可核验10家之间存在巨大缺口；公司未公布完整名单、单笔金额、持股比例或投资主体。缺口可能来自未披露的直投、通过厦门基金间接持有、周群飞个人平台项目被媒体归入，以及「客户」与「股东」口径混用——这四类原因目前均无法证实或证伪<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref21">[21]</a></sup>。</p>
+      <div class="callout"><span class="tag tag-info">简评</span> 蓝思科技CVC 的本质是「用股权换产能订单与技术窗口」，而非追求组合财务回报。它把一级市场投资变成了制造平台的销售与研发前置环节：被投企业获得的不只是钱，还有产线、打样、客户与上市背书；蓝思获得的是核心部件的优先供给与整机订单。这个模式在行业放量期效率极高，但也意味着一旦机器人出货不及预期，投资与产能会同时承压；且 50+ 家的对外口径与 10 家的可核验名单之间，存在需要持续跟踪的披露风险<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref7">[7]</a></sup>。</div>
+
+      <h4>口径边界一：控股 / 合资制造平台（不计入投资组合）</h4>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <tr><th>主体</th><th>持股 / 关系</th><th>业务</th><th>关键数据</th></tr>
+          <tr><td>蓝思智能机器人（长沙）有限公司</td><td>纳入合并范围的子公司</td><td>智能设备与机器人研发、生产、销售</td><td>2026年上半年营收7.62亿元、净利润0.698亿元；总资产15.47亿元、净资产3.93亿元<sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>湖南智启未来科技有限公司</td><td>70%</td><td>制造业</td><td>注册资本1000万元，2026年上半年新设<sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>湖南省智启未来人工智能与机器人研究院有限公司</td><td>75%</td><td>服务业</td><td>注册资本1000万元，2026年上半年新设<sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>中科慧思具身智能（湖南）有限公司</td><td>33.33%</td><td>灵巧手研发与制造</td><td>注册资本4500万元；2026年8月发布L1、D1、M1三款灵巧手<sup><a href="#ref24">[24]</a></sup><sup><a href="#ref25">[25]</a></sup></td></tr>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:#54595d;">中科慧思股东口径存在冲突：新华网称由中科慧灵、蓝思科技与湖南华夏投资集团共同发起<sup><a href="#ref24">[24]</a></sup>；证券之星援引天眼查则显示股东为蓝思科技、钟飞、北京中科慧灵，蓝思持股33.33%<sup><a href="#ref25">[25]</a></sup>。本页采用工商穿透口径，并保留媒体差异提示。</p>
+
+      <h4>口径边界二：周群飞个人 / 群欣投资平台（不计入上市公司 CVC）</h4>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <tr><th>项目 / 主体</th><th>关系</th><th>内容</th><th>备注</th></tr>
+          <tr><td>跨维智能</td><td>周群飞个人出资</td><td>2026年B轮10亿元，周群飞以个人自有资金出资约数亿元，投后估值超100亿元</td><td>投资界标题与导语称「蓝思科技参投」，正文明确为周群飞个人资金，属媒体混同<sup><a href="#ref21">[21]</a></sup></td></tr>
+          <tr><td>佳安智能</td><td>群欣投资为股东</td><td>与上市公司投资并存</td><td>上市公司与个人平台同时持股，具体比例未披露<sup><a href="#ref21">[21]</a></sup><sup><a href="#ref18">[18]</a></sup></td></tr>
+          <tr><td>芯爱科技、驰芯半导体、迦美信芯、众山精密、麦睛科技、徕泽丰、达迈科技</td><td>群欣投资直投</td><td>芯片半导体与硬科技</td><td>属周群飞个人版图，不纳入蓝思科技CVC<sup><a href="#ref21">[21]</a></sup></td></tr>
+          <tr><td>上海君和同行私募基金</td><td>群欣投资认缴5亿元 LP</td><td>关联君和资本，被投包括长鑫科技、京东方等</td><td>个人平台出资，非上市公司<sup><a href="#ref21">[21]</a></sup></td></tr>
+        </table>
+      </div>
+      <p>此外，公司披露与智元机器人、上纬新材、中国移动等企业的合作「相继落地」，但未说明是否伴随股权投资，故不计入投资组合<sup><a href="#ref3">[3]</a></sup>。蓝思智能机器人永安园区为自建产能，亦不属于投资<sup><a href="#ref6">[6]</a></sup>。</p>
+
+      <h3 id="cases">1.7 典型投资案例</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <tr><th>被投公司</th><th>赛道</th><th>投资时间 / 轮次</th><th>蓝思角色</th><th>退出 / 现状</th><th>战略意义</th></tr>
+          <tr><td>中科慧灵（灵宝 CASBOT）</td><td>人形本体 / VLA</td><td>2025.06 天使+，近亿元</td><td>领投</td><td>未退出；后续融资未披露蓝思是否加注</td><td>唯一明确领投的具身智能项目；蓝思公开表述看好其在工业场景技术路线、精密操作与精密制造上的能力，具体投后订单未披露<sup><a href="#ref10">[10]</a></sup></td></tr>
+          <tr><td>强脑科技</td><td>脑机接口 / 仿生手</td><td>2026.01 前战略融资，约20亿元</td><td>战略投资者</td><td>未退出；2026年1月媒体报道其以保密形式提交港股IPO申请</td><td>独家承接核心硬件模组量产；2026年6月末账面价值7101.9万元<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref3">[3]</a></sup></td></tr>
+          <tr><td>可孚医疗</td><td>家用医疗器械</td><td>2026.04 港股IPO基石</td><td>12名基石投资者之一</td><td>2026.05.06 港交所上市；12名基石合计认购约4849万美元</td><td>本文核验范围内唯一已上市项目；属财务/战略配置，非具身智能<sup><a href="#ref20">[20]</a></sup></td></tr>
+          <tr><td>逐际动力</td><td>通用人形</td><td>2026.07 Pre-IPO，近2亿美元</td><td>参投</td><td>未退出；投后估值150亿元，公司推进IPO</td><td>蓝思入局被视为对其量产能力的背书<sup><a href="#ref16">[16]</a></sup></td></tr>
+          <tr><td>星海图</td><td>具身基础模型 / 本体</td><td>2026.04 B+，近20亿元</td><td>参投</td><td>未退出；投后估值超200亿元</td><td>补齐具身大脑与万台级量产能力<sup><a href="#ref13">[13]</a></sup></td></tr>
+          <tr><td>擎天租</td><td>机器人租赁</td><td>2026.04 Pre-A，数亿元</td><td>参投</td><td>未退出</td><td>切入设备调度与履约网络，为整机出货提供租赁出口<sup><a href="#ref15">[15]</a></sup></td></tr>
+        </table>
+      </div>
+      <p>截至2026年11月，蓝思科技CVC 尚无可确认的完整退出案例。可孚医疗是唯一已上市公司，但属于医疗赛道基石投资；强脑科技若完成港股上市，将成为其具身智能组合中第一个公开市场估值锚。公司2026年上半年投资收益1.19亿元，主要来自处置衍生金融工具，而非股权退出<sup><a href="#ref3">[3]</a></sup>。</p>
+      <div class="callout"><span class="tag tag-info">简评</span> 用「退出」衡量蓝思的 CVC 会失真：它的回报主要写在被投企业的订单、产线利用率和零部件出货里，而不是股权增值。真正的风险点不在退出周期，而在「投资标的失败 → 产能闲置」的连锁反应。可孚与强脑提供的是资本市场的估值参照，灵宝、佳安、擎天租提供的则是产业协同的现金流验证，两类案例应分开看<sup><a href="#ref20">[20]</a></sup><sup><a href="#ref10">[10]</a></sup><sup><a href="#ref15">[15]</a></sup>。</div>
+
+      <h3 id="performance">1.8 基金业绩</h3>
+      <p>蓝思科技未公开披露任何 CVC 或基金业绩数据。公司没有独立管理的基金，唯一 LP 出资为厦门时代深远基金的2亿元认缴份额，占4.0816%，该基金不纳入蓝思合并报表，其 IRR、DPI、TVPI 均未公开<sup><a href="#ref22">[22]</a></sup><sup><a href="#ref23">[23]</a></sup>。上市公司定期报告只披露其他权益工具投资与联营企业的账面价值，不披露单个项目的投资成本、持股比例或回报倍数；截至2026年6月末，其他权益工具投资合计6.63亿元，长期股权投资合计3.60亿元<sup><a href="#ref3">[3]</a></sup>。</p>
+      <p>因此，无法对蓝思科技CVC 计算有意义的组合 IRR 或 MOIC。可观察的替代指标是机器人业务收入与产能：2026年上半年其他智能终端收入5.34亿元（+46.92%），蓝思智能机器人营收7.62亿元、净利润0.698亿元<sup><a href="#ref3">[3]</a></sup>。这些数字反映的是「投资—制造」协同的结果，而非股权投资的财务回报。</p>
+
+      <h3 id="other">1.9 其他信息</h3>
+      <ul>
+        <li><strong>制造产能。</strong> 蓝思智能机器人永安园区位于湖南浏阳经开区，占地400亩、厂房约18.9万平方米，设计年产能1万台/套大型自动化设备及50万台具身智能机器人，具备从结构件、核心部件到整机的垂直制造链条<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup>。</li>
+        <li><strong>出货与指引。</strong> 2025年12月30日，永安园区首批整机组装机器人交付超600台；公司称2025年全年人形机器人出货超3000台、四足机器狗出货超10000台。公司指引2026年人形机器人核心部件和整机组装规模翻番，2027年出货量目标位居全球前列<sup><a href="#ref7">[7]</a></sup>。</li>
+        <li><strong>产品范围。</strong> 机器人产品涵盖整机、核心关节模组、灵巧手、铝镁合金/液态金属结构件，客户覆盖国内与北美头部机器人公司；公司自2016年起深耕机器人领域，已批量交付关节模组、灵巧手与机构件<sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup>。</li>
+        <li><strong>全球布局。</strong> 形成以长沙为核心、东南亚（越南、泰国）为支撑的机器人全球制造布局，海外产能重点服务北美市场<sup><a href="#ref7">[7]</a></sup>。</li>
+        <li><strong>披露缺口。</strong> 公司未公布50+家被投企业名单、投资主体（总部/子公司/基金）、单笔金额与持股比例；本文的10家名单来自融资报道、工商变更与定期报告，不代表完整组合<sup><a href="#ref8">[8]</a></sup>。</li>
+        <li><strong>媒体口径冲突。</strong> 跨维智能被部分报道写作「蓝思科技参投」，但原文明确为周群飞个人资金<sup><a href="#ref21">[21]</a></sup>；中科慧思第三大股东在政府媒体与工商数据之间存在「湖南华夏投资集团」与「钟飞」的差异<sup><a href="#ref24">[24]</a></sup><sup><a href="#ref25">[25]</a></sup>。本页均按「上市公司 / 个人平台」「工商穿透 / 媒体表述」分列，不作合并。</li>
+        <li><strong>官网核验。</strong> 公司官网 www.hnlens.com 于2026-11-26 实测返回 HTTP 200；英文路径 /en/ 返回404。页面中的官网字段经实际访问确认，未使用推测域名<sup><a href="#ref1">[1]</a></sup>。</li>
+        <li><strong>治理提示。</strong> 由于大量被投企业同时是客户或供应商，蓝思的投资可能构成关联交易；公司未在定期报告中按「CVC 组合」口径集中披露，投资者需结合「其他权益工具投资」「长期股权投资」及关联交易附注交叉阅读<sup><a href="#ref3">[3]</a></sup>。</li>
+      </ul>
+
+      <h2 id="references">2 参考资料</h2>
+      <div class="references">
+        <ol>
+          <li id="ref1"><a href="https://www.hnlens.com/" target="_blank">蓝思科技官网 — 首页</a>（2026-11-26 实测 HTTP 200）</li>
+          <li id="ref2"><a href="https://finance.sina.cn/2026-03-30/detail-inhsuvan3811052.d.html?vt=4" target="_blank">新浪财经 — 蓝思科技2025年营收744.10亿元同比增6.46%，归母净利润40.18亿元同比增10.87%</a>（2026-03-30）</li>
+          <li id="ref3"><a href="http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80202018&amp;gather=1&amp;id=12518404" target="_blank">蓝思科技 — 2026年半年度报告（全文）</a>（2026-08-22披露）</li>
+          <li id="ref4"><a href="https://stcn.com/article/detail/2497647.html" target="_blank">证券时报/深圳商报 — 蓝思科技登陆港交所 上市首日涨超9%</a>（2025-07-10）</li>
+          <li id="ref5"><a href="https://www.stcn.com/article/detail/4244543.html" target="_blank">证券时报 — 蓝思科技：前三季度净利润14.2亿元 同比下降50.06%</a>（2026-10-25）</li>
+          <li id="ref6"><a href="https://paper.cnstock.com/html/2025-11/20/content_2148303.htm" target="_blank">上海证券报 — 迎接AI端侧硬件革命 蓝思科技迈步具身智能赛道</a>（2025-11-20）</li>
+          <li id="ref7"><a href="https://finance.sina.com.cn/roll/2025-12-30/doc-inheqqfp5747405.shtml" target="_blank">证券时报e公司 — 蓝思智能新园区人形机器人首批量产交付</a>（2025-12-30）</li>
+          <li id="ref8"><a href="https://www.pedaily.cn/first/195508.shtml" target="_blank">投资界/创业邦 — 周群飞已投百家机器人</a>（2026-11-26）</li>
+          <li id="ref9"><a href="https://yuanchuang.10jqka.com.cn/20261030/c681289070.shtml" target="_blank">同花顺iNews — 蓝思科技：公司目前已与全球上百家机器人企业达成深度合作</a>（2026-10-30）</li>
+          <li id="ref10"><a href="https://www.stdaily.com/web/gdxw/2025-06/26/content_360833.html" target="_blank">科技日报 — 人形机器人灵宝完成近亿元融资</a>（2025-06-26）</li>
+          <li id="ref11"><a href="https://stcn.com/article/detail/3613860.html" target="_blank">证券时报 — 宁波华翔、龙旗科技入股智鼎机器人</a>（2026-01-27）</li>
+          <li id="ref12"><a href="https://finance.sina.com.cn/stock/relnews/cn/2026-01-13/doc-inhhcntt7625389.shtml" target="_blank">上海证券报 — 强脑科技冲刺港股IPO 知名创投及上市公司力挺</a>（2026-01-13）</li>
+          <li id="ref13"><a href="http://www.eeo.com.cn/2026/0402/825439.shtml" target="_blank">经济观察网 — 星海图完成B+轮近20亿元融资</a>（2026-04-02）</li>
+          <li id="ref14"><a href="https://finance.sina.com.cn/jjxw/2026-04-23/doc-inhvnain3823458.shtml" target="_blank">证券时报 — 普渡机器人完成近10亿元融资 估值突破100亿元</a>（2026-04-23）</li>
+          <li id="ref15"><a href="https://stcn.com/article/detail/3879338.html" target="_blank">证券时报 — “四个月四轮融资” 机器人租赁站上资本风口</a>（2026-04-30）</li>
+          <li id="ref16"><a href="https://m.21jingji.com/article/20260715/dfb70fc09def0a4d58d75a004958c73e.html" target="_blank">21世纪经济报道 — 逐际动力Pre-IPO融近2亿美元，“具身百亿俱乐部”再扩容</a>（2026-07-15）</li>
+          <li id="ref17"><a href="https://stcn.com/article/detail/4138112.html" target="_blank">证券时报 — 灵初智能完成新一轮过亿美元融资</a>（2026-08-27）</li>
+          <li id="ref18"><a href="https://www.jiemian.com/article/9885172.html" target="_blank">界面新闻 — 佳安智能完成近亿元A轮融资</a>（2023-08）</li>
+          <li id="ref19"><a href="https://k.sina.cn/article_7517400647_1c0126e47059098s8m.html" target="_blank">长沙晚报（新浪转载）— 先进制造优质项目“链”上长沙：佳安智能工业具身智能机器人亚太区全价值链业务中心签约落户浏阳</a>（2026-09-17）</li>
+          <li id="ref20"><a href="http://www.163.com/dy/article/KRIBSFOH05568W0A.html" target="_blank">瑞恩资本（网易号）— 可孚医疗今起招股，引入蓝思科技、远信投资、盘京基金、中康科技等基石，5月6日香港上市</a>（2026-04）</li>
+          <li id="ref21"><a href="https://news.pedaily.cn/202607/565797.shtml" target="_blank">投资界 — 市值3000亿，蓝思科技做起CVC</a>（2026-07-02）</li>
+          <li id="ref22"><a href="https://www.zhitongcaijing.com/content/detail/1496497.html" target="_blank">智通财经 — 蓝思科技(300433.SZ)拟2亿元参与投资厦门时代深远创业投资基金</a>（2026-09-15）</li>
+          <li id="ref23"><a href="https://www.chnfund.com/article/e8a4fa2f-2e7c-d3b4-16d8-3a2446e80ff7" target="_blank">中国基金报 — 蓝思科技：参与认购2亿元基金完成私募备案（SGG884）</a>（2026-10-13）</li>
+          <li id="ref24"><a href="https://www.xinhuanet.com/finance/20260810/9b3599aa3e784d1cad31a1e5abc2731d/c.html" target="_blank">新华网 — 中科慧思携三款灵巧手入局 推动具身智能从“能动”迈向“能干”</a>（2026-08-10）</li>
+          <li id="ref25"><a href="https://wap.stockstar.com/detail/RB2026070800006562" target="_blank">证券之星 — 蓝思科技参股成立中科慧思具身智能（湖南）有限公司，持股比例33.33%</a>（2026-07-08）</li>
+          <li id="ref26"><a href="https://finance.sina.com.cn/stock/relnews/cn/2026-05-13/doc-inhxufve9224166.shtml" target="_blank">证券日报 — 蓝思科技：公司积极开展对优质标的股权投资，以资本+实业方式进行多方位合作</a>（2026-05-13）</li>
+          <li id="ref27"><a href="http://www.hunan.gov.cn/hnszf/szf/zfld/zjf/hd_97853/201606/t20160628_4674596.html" target="_blank">湖南省人民政府 — 张剑飞出席长沙智能机器人研究院揭幕仪式</a>（2016-06-28）</li>
+        </ol>
+      </div>
+    </article>
+  </div>
+  <div class="page-footer"><p>具身智能Wiki · 投资机构 · 蓝思科技CVC · 数据截至 2026-11-26</p></div>
+</div>
+</body>
+</html>

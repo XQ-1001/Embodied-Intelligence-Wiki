@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>影智科技 — 具身智能Wiki</title>
+<style>
+  :root { --bg: #ffffff; --text: #202122; --link: #0645ad; --link-visited: #0b0080; --border: #a2a9b1; --infobox-bg: #f9f9f9; --heading: #000000; --toc-bg: #f8f9fa; --toc-border: #a2a9b1; --table-stripe: #f8f9fa; --table-header: #eaecf0; --accent: #1a3a5c; }
+  html { scroll-behavior: smooth; scroll-padding-top: 48px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, '微软雅黑', 'Microsoft YaHei', 'Segoe UI', sans-serif; font-size: 0.875rem; line-height: 1.6; color: var(--text); background: #f6f6f6; }
+  .page-container { max-width: 1200px; margin: 0 auto; padding: 0; }
+  .top-nav { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 8px 20px; font-size: 0.8rem; color: #54595d; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 200; }
+  .top-nav a { color: var(--link); text-decoration: none; }
+  .top-nav a:hover { text-decoration: underline; }
+  .top-nav .breadcrumb-sep { color: #a2a9b1; }
+  .wiki-header { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 24px 20px 8px; }
+  .wiki-header h1 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.8rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 6px; margin-bottom: 4px; }
+  .wiki-header .subtitle { font-size: 0.85rem; color: #54595d; font-style: italic; }
+  .wiki-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "toc article"; gap: 0; background: #fff; min-height: 100vh; }
+  .toc-nav { grid-area: toc; padding: 20px 12px 40px 16px; border-right: 1px solid #eaecf0; background: var(--toc-bg); position: sticky; top: 48px; height: calc(100vh - 48px); overflow-y: auto; font-size: 0.8rem; }
+  .toc-nav .toc-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: #1a3a5c; }
+  .toc-nav ul { list-style: none; padding-left: 0; }
+  .toc-nav li { margin: 2px 0; }
+  .toc-nav a { color: var(--link); text-decoration: none; display: block; padding: 1px 0; }
+  .toc-nav a:hover { text-decoration: underline; }
+  .toc-nav a.active { color: #1a3a5c; font-weight: 700; }
+  .toc-nav .toc-lvl2 { font-weight: 600; }
+  .toc-nav .toc-lvl3 { padding-left: 14px; font-size: 0.78rem; }
+  .toc-nav .toc-lvl4 { padding-left: 14px; font-size: 0.74rem; color: #54595d; }
+  .wiki-article { grid-area: article; padding: 20px 28px 40px 24px; min-width: 0; }
+  .infobox { float: right; width: 280px; margin: 0 0 20px 24px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; font-size: 0.78rem; line-height: 1.45; shape-outside: margin-box; }
+  .infobox-title { background: var(--accent); color: #fff; text-align: center; padding: 6px 8px; font-size: 0.95rem; font-weight: 700; border-radius: 4px 4px 0 0; }
+  .ib-row { display: flex; border-top: 1px solid #ddd; }
+  .ib-label { width: 40%; padding: 3px 6px; font-weight: 600; background: #eaf3f8; color: #1a3a5c; font-size: 0.74rem; }
+  .ib-value { width: 60%; padding: 3px 6px; font-size: 0.74rem; }
+  .ib-section { background: var(--accent); color: #fff; text-align: center; padding: 3px 8px; font-weight: 700; font-size: 0.76rem; border-top: 1px solid var(--border); }
+  h2 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 4px; margin: 28px 0 12px; }
+  h3 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.1rem; font-weight: 600; color: #1a3a5c; margin: 20px 0 10px; }
+  h4 { font-size: 0.95rem; font-weight: 600; color: #333; margin: 14px 0 6px; }
+  p { margin: 8px 0; }
+  .article-intro { font-size: 0.92rem; color: #333; line-height: 1.8; margin-bottom: 16px; }
+  .wiki-article ul { padding-left: 1.6em; margin: 8px 0; }
+  .wiki-article li { margin: 3px 0; line-height: 1.7; }
+  .wikitable { border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; width: 100%; border: 1px solid #a2a9b1; }
+  .wikitable.infotable { width: auto; min-width: 320px; }
+  .table-wrapper { clear: both; overflow-x: auto; }
+  .wikitable td:first-child, .wikitable th:first-child { white-space: nowrap; }
+  .wikitable.entity-table td:first-child { white-space: normal; }
+  .wikitable th { background: var(--table-header); border: 1px solid #a2a9b1; padding: 5px 8px; text-align: center; font-weight: 600; }
+  .wikitable td { border: 1px solid #a2a9b1; padding: 4px 8px; vertical-align: top; }
+  .wikitable tr:nth-child(even) { background: var(--table-stripe); }
+  .tag { display: inline-block; background: #eaf3f8; color: #1a3a5c; padding: 1px 6px; border-radius: 3px; font-size: 0.78rem; margin: 1px 2px; border: 1px solid #c8d9e8; }
+  .tag-info { background: #e8f0fe; color: #1a5096; border-color: #b8d4f0; }
+  .tag-warn { background: #fef6e7; color: #7a5d00; border-color: #e8d5a0; }
+  .callout { border-left: 4px solid #1a3a5c; background: #f0f4f8; padding: 10px 14px; margin: 12px 0; font-size: 0.85rem; }
+  .callout-title { font-weight: 700; color: #1a3a5c; margin-bottom: 4px; }
+  .analysis-block { border: 1px solid #ddd; background: #fafafa; padding: 14px 18px; margin: 12px 0; border-radius: 4px; }
+  .analysis-block h3 { color: #1a3a5c; margin-top: 0; font-size: 0.92rem; }
+  .references { font-size: 0.82rem; margin-top: 24px; }
+  .references ol { padding-left: 2.2em; }
+  .references li { margin: 3px 0; }
+  .references a { color: var(--link); word-break: break-all; }
+  .page-footer { border-top: 1px solid #a2a9b1; padding: 10px 0 20px; margin-top: 30px; font-size: 0.78rem; color: #54595d; background: #fff; text-align: center; }
+  @media (max-width: 992px) { .wiki-layout { grid-template-columns: 1fr; grid-template-areas: "article"; } .toc-nav { display: none; } .infobox { float: none; width: 100%; margin: 0 0 20px 0; } }
+</style>
+</head>
+<body>
+<div class="page-container">
+  <div class="top-nav"><a href="../index.html">具身智能Wiki</a> <span class="breadcrumb-sep">›</span> <span>影智科技</span></div>
+  <div class="wiki-header"><h1>影智科技</h1><div class="subtitle">影智系集团 · InSpace / XBOT · 餐饮具身机器人与门店运营系统</div></div>
+  <div class="wiki-layout">
+    <nav class="toc-nav" id="tocNav" aria-label="页面目录">
+      <div class="toc-title">目录</div>
+      <ul>
+        <li class="toc-lvl2"><a href="#facts">1 事实层</a></li>
+        <li class="toc-lvl3"><a href="#basic">1.1 集团架构与主体边界</a></li>
+        <li class="toc-lvl3"><a href="#team">1.2 创始人与核心团队</a></li>
+        <li class="toc-lvl3"><a href="#funding">1.3 融资与股东</a></li>
+        <li class="toc-lvl3"><a href="#technology">1.4 技术路线</a></li>
+        <li class="toc-lvl3"><a href="#products">1.5 产品形态</a></li>
+        <li class="toc-lvl3"><a href="#scenarios">1.6 应用场景与客户</a></li>
+        <li class="toc-lvl3"><a href="#commercial">1.7 商业化、产能与合作</a></li>
+        <li class="toc-lvl3"><a href="#financial">1.8 财务数据</a></li>
+        <li class="toc-lvl3"><a href="#other">1.9 近期动态与资料缺口</a></li>
+        <li class="toc-lvl2"><a href="#analysis">2 分析层</a></li>
+        <li class="toc-lvl3"><a href="#analysis-structure">2.1 集团架构：境外控股与境内多点</a></li>
+        <li class="toc-lvl3"><a href="#analysis-team">2.2 团队背景与场景选择</a></li>
+        <li class="toc-lvl3"><a href="#analysis-tech">2.3 技术路线与餐饮适配性</a></li>
+        <li class="toc-lvl3"><a href="#analysis-capital">2.4 融资、主体归属与规模扩张</a></li>
+        <li class="toc-lvl3"><a href="#analysis-strategy">2.5 从设备到门店的路径调整</a></li>
+        <li class="toc-lvl3"><a href="#analysis-position">2.6 竞争定位与经济性</a></li>
+        <li class="toc-lvl3"><a href="#analysis-followup">2.7 后续验证重点</a></li>
+        <li class="toc-lvl2"><a href="#refs">3 参考资料</a></li>
+      </ul>
+    </nav>
+    <article class="wiki-article">
+      <aside class="infobox" aria-label="公司信息">
+        <div class="infobox-title">影智科技 · XBOT</div>
+        <div class="ib-row"><div class="ib-label">集团名称</div><div class="ib-value">影智系（inSpace／XBOT）</div></div>
+        <div class="ib-row"><div class="ib-label">核心运营主体</div><div class="ib-value">北京影智科技有限公司<sup><a href="#ref19">[19]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">境外控股平台</div><div class="ib-value">InSpace (Hong Kong) Limited<sup><a href="#ref20">[20]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">成立</div><div class="ib-value">2022年11月（北京主体）；控股平台2022年10月<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref20">[20]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">创始人兼CEO</div><div class="ib-value">唐沐<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref5">[5]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">技术负责人</div><div class="ib-value">王嘉力<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref6">[6]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">业务</div><div class="ib-value">餐饮服务机器人、门店运营系统及品牌方案<sup><a href="#ref5">[5]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">核心平台</div><div class="ib-value">XOS 3.0、爱宝店长、机器人运营管理系统<sup><a href="#ref5">[5]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">主要产品</div><div class="ib-value">XBOT Lite／MINI／C3／i3／X1<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref37">[37]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">自营品牌</div><div class="ib-value">XBOT COFFEE<sup><a href="#ref7">[7]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">门店层主体</div><div class="ib-value">爱咖具身（上海），影智系合计59%<sup><a href="#ref33">[33]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">人员规模</div><div class="ib-value">88人（北京主体2025年报）<sup><a href="#ref19">[19]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">知识产权</div><div class="ib-value">商标135条、专利41条（2026年7月口径）<sup><a href="#ref36">[36]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">投后估值</div><div class="ib-value">公开资料未披露</div></div>
+        <div class="ib-row"><div class="ib-label">官网</div><div class="ib-value"><a href="https://www.aixbot.com/" target="_blank" rel="noopener">aixbot.com</a><sup><a href="#ref1">[1]</a></sup></div></div>
+      </aside>
+
+      <p class="article-intro"><strong>影智科技</strong>（inSpace／XBOT）是以北京影智科技有限公司为核心的餐饮具身智能集团。集团以咖啡机器人切入线下商业服务，随后推出冰淇淋机器人、通用餐饮人形机器人和跨设备运营平台，并以自营品牌 XBOT COFFEE 及门店合资公司验证终端运营。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup></p>
+      <p class="article-intro">公开品牌对应的是一个多层结构，而不是单一公司：境外控股平台 InSpace (Hong Kong) Limited 全资持有北京、苏州、济南、滁州四家“影智科技”；北京主体向下设上海、杭州两家“影智具身”公司和影智机器人科技发展（北京），并参股内蒙古影智（25%）、豆智豆影（30%）等；门店层由影智具身（上海）与管理层合伙平台上海影智同创合计持有爱咖具身59%。<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref20">[20]</a></sup><sup><a href="#ref30">[30]</a></sup><sup><a href="#ref32">[32]</a></sup><sup><a href="#ref33">[33]</a></sup></p>
+      <p class="article-intro">据公司2026年11月披露，通用餐饮具身机器人已在全球部署超过1,600台，覆盖100余座城市，咖啡机器人累计制作超过540万杯。中国企业家杂志同月的专访给出另一组经营数据：2026年机器人收入占公司营收80%以上，10月单月营收2,000多万元且全部来自机器人销售。<sup><a href="#ref10">[10]</a></sup><sup><a href="#ref12">[12]</a></sup><sup><a href="#ref37">[37]</a></sup></p>
+
+      <h2 id="facts">1 事实层</h2>
+      <h3 id="basic">1.1 集团架构与主体边界</h3>
+      <p>可核验的顶层为 InSpace (Hong Kong) Limited：香港私人股份有限公司，公司编号3201094，2022年10月21日成立，100%持有北京、苏州、济南、滁州四家境内公司。<sup><a href="#ref20">[20]</a></sup>其中滁州主体已于2025年8月29日注销。<sup><a href="#ref25">[25]</a></sup>北京影智科技有限公司承担研发、知识产权与主要对外合同，再向下投资区域公司、场景合资公司和参股项目。<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref21">[21]</a></sup></p>
+      <div class="table-wrapper">
+        <table class="wikitable entity-table">
+          <thead><tr><th scope="col">主体</th><th scope="col">登记与股权</th><th scope="col">公开角色</th></tr></thead>
+          <tbody>
+            <tr><td>InSpace (Hong Kong) Limited</td><td>香港私人股份有限公司，编号3201094，2022-10-21成立；100%持有北京、苏州、济南、滁州四家境内公司。</td><td>境外控股平台，融资与股权调整的顶层。<sup><a href="#ref20">[20]</a></sup></td></tr>
+            <tr><td>北京影智科技有限公司</td><td>91110105MAC52P2M5C，2022-11-30，注册资本1500万美元（实缴口径各平台不一致，2025年报记1200万美元），法定代表人唐沐；InSpace 100%持股；2025年报参保88人。</td><td>核心运营、研发与知识产权主体，对外投资7家。<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref36">[36]</a></sup></td></tr>
+            <tr><td>苏州影智科技有限公司</td><td>2022-12-20，20万美元，苏州工业园区集群登记；InSpace 100%持股。</td><td>区域主体；全资持有深圳影智智能。<sup><a href="#ref34">[34]</a></sup><sup><a href="#ref26">[26]</a></sup></td></tr>
+            <tr><td>济南影智科技有限公司</td><td>2023-04-25，100万美元（实缴80万美元）；InSpace 100%持股；2025年报参保0人。</td><td>区域主体，公开经营信息有限。<sup><a href="#ref24">[24]</a></sup></td></tr>
+            <tr><td>滁州影智科技有限公司</td><td>2024-02-05，200万美元；InSpace 100%持股；2025-08-29注销。</td><td>已注销的区域主体。<sup><a href="#ref25">[25]</a></sup></td></tr>
+            <tr><td>深圳影智智能有限公司</td><td>91440300MA5HH54C1A，2022-09-23，200万元，法定代表人唐沐；曾用名深圳如影智慧科技；苏州影智100%持股。</td><td>早期研发/区域主体。<sup><a href="#ref26">[26]</a></sup></td></tr>
+            <tr><td>影智机器人科技发展（北京）有限公司</td><td>91110400MAE8AYB584，2024-12-24，2000万元；北京影智100%持股。</td><td>再投资平台，持有北京爱咖智能机器人100%、北京秘友锦程数智15%。<sup><a href="#ref21">[21]</a></sup></td></tr>
+            <tr><td>北京爱咖智能机器人有限公司</td><td>10万元；影智机器人科技发展（北京）100%持股。</td><td>“爱咖”相关法人主体之一，与爱咖具身（上海）不同。<sup><a href="#ref27">[27]</a></sup></td></tr>
+            <tr><td>影智具身（上海）机器人有限公司</td><td>91310104MAELHB2M72，2025-05-27，100万元（实缴6万元）；北京影智100%持股。</td><td>区域主体，持有爱咖具身30%。<sup><a href="#ref22">[22]</a></sup><sup><a href="#ref33">[33]</a></sup></td></tr>
+            <tr><td>影智具身（杭州）机器人有限公司</td><td>91330110MAK5J1LB8N，2026-01-07，100万元；北京影智100%持股。</td><td>2026年新设的区域主体。<sup><a href="#ref23">[23]</a></sup></td></tr>
+            <tr><td>北京心影新智商业运营管理有限公司</td><td>北京影智认缴70万元、持股70%。</td><td>商业运营平台；公开业务说明缺失。<sup><a href="#ref28">[28]</a></sup></td></tr>
+            <tr><td>上海慢摇科技有限公司</td><td>北京影智认缴30万元、持股30%。</td><td>参股公司；公开业务说明缺失。<sup><a href="#ref42">[42]</a></sup></td></tr>
+            <tr><td>北京豆智豆影科技有限公司</td><td>2025-05-29，注册资本200万元；豆神智创70%、北京影智30%（认缴60万元）。</td><td>与豆神智创的教育硬件合资；产品与销售未披露。<sup><a href="#ref29">[29]</a></sup></td></tr>
+            <tr><td>内蒙古影智科技有限公司</td><td>91150207MADRTXXL56，2024-07-18，1000万元（实缴0），法定代表人隋轶；北京影智25%，华玺35.333%、徐剑20%、许丹10%、深原5%、张睿2%、宝晟1.667%、讯飞云创1%。</td><td>包头项目公司，独立建设产研基地。<sup><a href="#ref30">[30]</a></sup><sup><a href="#ref31">[31]</a></sup></td></tr>
+            <tr><td>上海影智同创企业管理合伙企业（有限合伙）</td><td>91310117MAKANWF27R，2026-04-13，10万元；执行事务合伙人王嘉力，认缴4.82758万元（48.2758%）。</td><td>管理层合伙平台，持有爱咖具身29%；并非北京影智登记子公司。<sup><a href="#ref32">[32]</a></sup></td></tr>
+            <tr><td>爱咖具身（上海）智能科技有限公司</td><td>91310117MAEUCCUGXC，2025-09-01，142.86万元，法定代表人唐昊远；乐蒂爱咖40%、影智具身30%、影智同创29%、上海新一代未来通信1%。</td><td>7S门店运营主体，影智系合计59%。<sup><a href="#ref33">[33]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>上表按“可核验的登记主体与合伙平台”列示16项。天眼查对“影智科技”企业族群的口径为全部企业12家、核心企业1家，且未展开二级投资，与本表不可直接比较。<sup><a href="#ref19">[19]</a></sup></p>
+      <div class="callout">
+        <div class="callout-title">三条主体消歧</div>
+        <p><strong>内蒙古影智不是北京主体的全资子公司。</strong>北京影智持股25%，其余由内蒙古华玺、自然人徐剑/许丹、深原科创、张睿、宝晟及讯飞云创持有；其1000万元注册资本实缴为0。<sup><a href="#ref30">[30]</a></sup><sup><a href="#ref31">[31]</a></sup></p>
+        <p><strong>“北京爱咖智能机器人有限公司”与“爱咖具身（上海）智能科技有限公司”是两个主体。</strong>前者注册资本10万元，由影智机器人科技发展（北京）全资持有；后者是7S门店运营公司，影智系合计持股59%。<sup><a href="#ref27">[27]</a></sup><sup><a href="#ref33">[33]</a></sup></p>
+        <p><strong>上海影智同创是有限合伙企业，不是北京影智的登记子公司。</strong>执行事务合伙人为王嘉力（48.2758%），2026年4月13日成立，入股爱咖在其后约一个月。其“影智系”属性来自管理层关联，最终合伙人名单与协议控制关系未公开。<sup><a href="#ref32">[32]</a></sup></p>
+      </div>
+      <p>人员与知识产权集中在核心主体：北京影智2025年报参保88人；截至2026年7月，天眼查口径商标135条、专利41条。上海具身主体实缴6万元，杭州主体与北京爱咖智能机器人注册资本分别为100万元和10万元，均未见公开经营数据；济南2025年报参保0人，苏州为集群登记地址。<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref22">[22]</a></sup><sup><a href="#ref23">[23]</a></sup><sup><a href="#ref24">[24]</a></sup><sup><a href="#ref27">[27]</a></sup><sup><a href="#ref34">[34]</a></sup><sup><a href="#ref36">[36]</a></sup></p>
+
+      <h3 id="team">1.2 创始人与核心团队</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">人员</th><th scope="col">角色与经历</th></tr></thead>
+          <tbody>
+            <tr><td>唐沐</td><td>创始人兼CEO。曾任腾讯用户研究与体验设计中心总经理和小米生态链副总裁，参与早期QQ体验设计以及小米路由器、小爱音箱等产品。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref4">[4]</a></sup><sup><a href="#ref5">[5]</a></sup></td></tr>
+            <tr><td>王嘉力</td><td>机器人技术负责人，哈尔滨工业大学机电工程博士。公开履历列有航天科工、三一集团、新松机器人经历，负责XOS与机器人硬件平台研发；同时为上海影智同创执行事务合伙人。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref6">[6]</a></sup><sup><a href="#ref32">[32]</a></sup></td></tr>
+            <tr><td>应海平</td><td>2026年1月加入，任渠道负责人，负责整体商业化；此前在涂鸦智能负责全球商业化7年。加入后确定自营品牌、标准品OEM、非标ODM三条路线。<sup><a href="#ref37">[37]</a></sup></td></tr>
+            <tr><td>钱庄</td><td>影智XBOT产品负责人，毕业后进入腾讯QQ事业部。2026年11月受访说明X1的两条产品路线：带柜体的独立经营机器与开放式人机协同店。<sup><a href="#ref37">[37]</a></sup></td></tr>
+            <tr><td>姜浩</td><td>以首席设计官身份出席XBOT COFFEE发布活动，介绍旗舰实验门店的试营业表现。<sup><a href="#ref7">[7]</a></sup></td></tr>
+            <tr><td>曹锐锟、于涛</td><td>唐沐访谈报道列为有连锁门店运营经验的团队成员。各自的正式职务与任职时间未披露。<sup><a href="#ref2">[2]</a></sup></td></tr>
+            <tr><td>咖啡运营团队</td><td>2025年初从头部连锁咖啡品牌引入一二十人，负责标准化、原料与供应链判断。报道未列成员姓名与职务。<sup><a href="#ref37">[37]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="funding">1.3 融资与股东</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">时间／轮次</th><th scope="col">金额</th><th scope="col">投资方</th><th scope="col">归属与口径</th></tr></thead>
+          <tbody>
+            <tr><td>创业初期／天使轮</td><td>未披露</td><td>张小龙、黎万强；蓝鲨硬科技另列黄江吉、林斌、洪锋、郭毅可</td><td>唐沐访谈与媒体报道。境内工商未显名，推测经境外控股平台持股。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref42">[42]</a></sup></td></tr>
+            <tr><td>2024-11／12／媒体称“A轮”</td><td>千万级</td><td>讯飞生态投资、内蒙古宝晟</td><td>36氪快讯写作“影智科技”；同期工商变更发生在内蒙古影智（讯飞云创1%、宝晟1.667%），且报道所述业务与内蒙古影智一致。归属存疑，倾向内蒙古主体。<sup><a href="#ref35">[35]</a></sup><sup><a href="#ref31">[31]</a></sup><sup><a href="#ref30">[30]</a></sup></td></tr>
+            <tr><td>2025-08（中国企业家口径）／2026-07（多家媒体披露）</td><td>2亿元</td><td>香港简坤资本GPTX</td><td>中国企业家称该轮于2025年8月完成；2026年7月媒体以“A轮2亿元”报道。交割与披露时点不一致，页面并列。<sup><a href="#ref37">[37]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></td></tr>
+            <tr><td>2026-07／B轮</td><td>3亿–5亿元；天眼查融资历程记4亿元</td><td>龙石资本、多支政府基金、美元基金、产业投资方</td><td>集团／北京主体口径；单家金额与投后估值未披露。<sup><a href="#ref36">[36]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>按披露区间加总，A、B两轮合计约5亿–7亿元；若采用天眼查B轮4亿元记录，合计约6亿元。钛媒体另一篇报道标题使用“近10亿”，文内给出的分轮金额仍为2亿元与3亿–5亿元。公开材料未提供覆盖历轮的完整金额表、交割日期和投后估值。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup><sup><a href="#ref36">[36]</a></sup></p>
+      <p>股权上，境内四家“影智科技”均由 InSpace (Hong Kong) Limited 100%持有，张小龙等自然人未在境内工商登记显名，唐沐的间接持股比例未披露。<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref20">[20]</a></sup>这一结构意味着：境内注册资本与实缴可查，但完整股东名册、期权池和历轮价格只能在境外文件或公司确认中取得。</p>
+      <p>参股公司的融资应单独列示：内蒙古影智于2024年11月新增安徽讯飞云创（1%，认缴10万元）与内蒙古宝晟（1.667%，认缴16.67万元），其注册资本1000万元、实缴为0。<sup><a href="#ref31">[31]</a></sup><sup><a href="#ref30">[30]</a></sup>36氪2024年12月所称“影智科技获千万级A轮”，投资方与业务描述均与内蒙古影智吻合，不应与北京主体的A/B轮相加。<sup><a href="#ref35">[35]</a></sup></p>
+
+      <h3 id="technology">1.4 技术路线</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">模块</th><th scope="col">作用</th><th scope="col">公开证据</th></tr></thead>
+          <tbody>
+            <tr><td>XOS 3.0</td><td>采用大脑、小脑、本体适配的分层架构。大脑层负责理解任务和规划，小脑层负责低时延动作控制，本体层负责适配咖啡、冰淇淋等不同设备。</td><td>新华网报道了跨本体技能迁移的架构。知味以DeepSeek为底座，融合400万杯以上出品记录所积累的数据，小脑层响应低于10毫秒并有50余种技能，来自媒体转述的发布或访谈口径。<sup><a href="#ref4">[4]</a></sup><sup><a href="#ref5">[5]</a></sup></td></tr>
+            <tr><td>VLA与标准流程</td><td>稳定工序由预设流程执行，遇到标准程序无法处理的异常时可调用模型辅助判断。</td><td>唐沐接受媒体采访时描述的运行方式。公开资料暂缺模型触发率、异常恢复率和跨设备迁移的独立测试。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref4">[4]</a></sup></td></tr>
+            <tr><td>爱宝店长与远程运营</td><td>前端承担语音交互和点单，后端监测物料、设备与经营数据。运营管理系统支持远程管理设备和分级数据访问。</td><td>发布会报道与公司技术研讨会文字记录。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref12">[12]</a></sup></td></tr>
+            <tr><td>端侧计算</td><td>联想车计算与影智展示咖啡机器人的端侧感知、决策和执行方案，公布兼容ROS／ROS2。</td><td>公司CES合作稿。各量产型号的算力平台配置待核。<sup><a href="#ref13">[13]</a></sup></td></tr>
+            <tr><td>数据采集与门店验证</td><td>北京办公楼下设“零号咖啡店”，人机协同制作，兼作数据采集点和样板店；X1规划柜体式独立经营与开放式人机协同两类门店。</td><td>中国企业家杂志专访。采集规模、数据权属与标注流程未披露。<sup><a href="#ref37">[37]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="products">1.5 产品形态</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">产品</th><th scope="col">形态及公开参数</th><th scope="col">发布与交付证据</th></tr></thead>
+          <tbody>
+            <tr><td>XBOT Lite系列</td><td>双臂咖啡机器人，支持冷热双路独立制作。公司在2025年披露双杯约110秒。</td><td>钛媒体报道了义乌某商场的单点运营案例。<sup><a href="#ref4">[4]</a></sup><sup><a href="#ref16">[16]</a></sup></td></tr>
+            <tr><td>XBOT MINI</td><td>小型咖啡机器人，配备可展示互动内容的屏幕。</td><td>2026年1月CES首发。公开材料覆盖展会展示。<sup><a href="#ref15">[15]</a></sup></td></tr>
+            <tr><td>XBOT C3</td><td>咖啡机器人。发布资料列价21.9万元、每小时80杯和±0.02毫米重复定位精度。媒体访谈对机械臂配置及出杯节拍采用了不同描述，设备配置以具体版本为准。</td><td>2026年6月30日发布，7月京东首发。工行活动与杭州文博会有现场应用记录。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref11">[11]</a></sup><sup><a href="#ref17">[17]</a></sup></td></tr>
+            <tr><td>XBOT i3</td><td>冰淇淋机器人，支持多配料组合。发布资料列价17.9万元。</td><td>与C3同场发布并公布京东首发。工行联合参展记录展示了现场出品。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref11">[11]</a></sup></td></tr>
+            <tr><td>XBOT X1</td><td>通用餐饮机器人，采用人形上身、双臂七轴构型与轮式底座。发布资料列本地算力500 TOPS，覆盖取餐、制作、递送等任务。</td><td>2026年6月发布，8月已有调饮和甜品展示。渠道负责人称商业化预计到2027年上半年，批量交付尚缺可核实记录。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref11">[11]</a></sup><sup><a href="#ref37">[37]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="scenarios">1.6 应用场景与客户</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">场景</th><th scope="col">客户或地点</th><th scope="col">可核实进展</th></tr></thead>
+          <tbody>
+            <tr><td>北京游客服务</td><td>天安门广场</td><td>唐沐访谈称，2024年国庆前夕部署咖啡机器人服务游客。持续运营周期未披露。<sup><a href="#ref2">[2]</a></sup></td></tr>
+            <tr><td>机器人咖啡门店与7S</td><td>上海松江高技60中心</td><td>2025年11月18日XBOT爱咖旗舰店开业，展示设备、门店经营和售后服务。门店运营主体见<a href="爱咖具身.html">爱咖具身</a>页。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref9">[9]</a></sup><sup><a href="#ref33">[33]</a></sup></td></tr>
+            <tr><td>连锁咖啡试点</td><td>京东七鲜咖啡</td><td>2026年发布会上披露已有门店试点。影智与京东的协议还涉及新品渠道、联合运维及海外供应链。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref37">[37]</a></sup></td></tr>
+            <tr><td>自营实验店</td><td>XBOT Lab，北京</td><td>机器人承担标准饮品制作等重复工序，员工负责补料、顾客服务和维护。试营业单日最高出品超过1,000杯，属于单店峰值。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup></td></tr>
+            <tr><td>金融、展会与文旅</td><td>工行“工银直通车”、江苏“人工智能+金融”路演、杭州文博会</td><td>报道或公司原文记录了活动服务。江苏路演现场实现数字人民币支付闭环。杭州文博会上，影智与涂鸦智能联合展示咖啡及冰淇淋设备。<sup><a href="#ref10">[10]</a></sup><sup><a href="#ref11">[11]</a></sup><sup><a href="#ref17">[17]</a></sup></td></tr>
+            <tr><td>展会、赛事与品牌活动</td><td>东盟博览会、金融街论坛、成都混团世界杯、首旅如家杯、众擎URKL发布会、2026中国企业AI大会</td><td>公司新闻索引逐条列出上述活动，时间从2025年9月至2026年11月。均为展期或活动服务，常设点位与采购金额未披露。<sup><a href="#ref41">[41]</a></sup></td></tr>
+            <tr><td>海外零售与咖啡连锁</td><td>美国沃尔玛、韩国连锁咖啡客户</td><td>《国际金融报》转述唐沐对海外合作及部署需求的介绍。区域出货、门店清单、续约和验收数据未披露。<sup><a href="#ref9">[9]</a></sup></td></tr>
+            <tr><td>教育（参股业务）</td><td>北京豆智豆影科技有限公司</td><td>影智持股30%的合资公司，另70%由豆神智创持有。具体产品、销售与是否并入集团口径未披露。<sup><a href="#ref29">[29]</a></sup></td></tr>
+            <tr><td>内蒙古基地（参股业务）</td><td>包头九原工业园区</td><td>内蒙古影智包头产研基地总投资3亿元，规划AI仿生机器人3,000件/年、AI毛绒玩具6万件/年、包装盒2.4万件/年；2025年11月环评拟批准公示。与北京主体的餐饮机器人业务分开。<sup><a href="#ref38">[38]</a></sup><sup><a href="#ref39">[39]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="commercial">1.7 商业化、产能与合作</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">时间</th><th scope="col">业务进展</th><th scope="col">披露口径</th></tr></thead>
+          <tbody>
+            <tr><td>2025年10月</td><td>与多伦科技签署框架协议，拟在研发、生产、销售和售后体系上协作。</td><td>框架合作。另有北京亦庄机器人4S店共建签约。<sup><a href="#ref14">[14]</a></sup><sup><a href="#ref16">[16]</a></sup></td></tr>
+            <tr><td>2025年11月</td><td>与绿联智能宣布上海松江AIoT及机器人研发制造基地，规划投资约10亿元，合作方提出2027年咖啡、冰淇淋机器人合计万台目标。</td><td>项目规划金额与产能目标。公开材料未披露影智单独出资额或验收产能。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref9">[9]</a></sup></td></tr>
+            <tr><td>2026年1月</td><td>应海平加入任渠道负责人，确定自营品牌XBOT COFFEE、标准品OEM贴牌、非标ODM定制三条商业化路线。</td><td>访谈披露。此前销售以to小B单台为主。<sup><a href="#ref37">[37]</a></sup></td></tr>
+            <tr><td>2026年3–6月</td><td>3月开始按新路线出货；到6月，仅咖啡业务营收已与2025年全年营收相当。</td><td>公司访谈口径，未拆分OEM、ODM与自营。<sup><a href="#ref37">[37]</a></sup></td></tr>
+            <tr><td>2026年6月</td><td>XBOT COFFEE开放加盟；此前已开30多家直营店。原定2026年签约600台，到11月初已签约300多台。</td><td>签约量不等于开店量；关店率、单店盈利与加盟商回本周期未披露。<sup><a href="#ref37">[37]</a></sup><sup><a href="#ref7">[7]</a></sup></td></tr>
+            <tr><td>2026年10月</td><td>单月营收2,000多万元，全部来自机器人销售；2026年机器人收入占公司营收80%以上。</td><td>公司访谈口径，未经审计；未说明对应法律主体与合并范围。<sup><a href="#ref37">[37]</a></sup></td></tr>
+            <tr><td>2026年11月</td><td>公司披露全球部署1,600余台通用餐饮具身机器人、覆盖100余城，咖啡累计出品540万余杯。</td><td>公司口径。活跃设备、验收或付费设备数及区域分布未披露。<sup><a href="#ref10">[10]</a></sup><sup><a href="#ref12">[12]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>上海7S服务涵盖销售、服务、备件、信息反馈、数据运营、金融支持和设备回购保障。2026年访谈还提到可按月支付物料与AI店长订阅费的RaaS模式，唐沐将耗材、清洗、运维与托管订阅列为2027年的收入重点，并提到上市目标；公开资料暂缺标准费率、渗透率与续约率。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref8">[8]</a></sup><sup><a href="#ref9">[9]</a></sup><sup><a href="#ref37">[37]</a></sup></p>
+
+      <h3 id="financial">1.8 财务数据</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">口径</th><th scope="col">公开数值</th><th scope="col">说明</th></tr></thead>
+          <tbody>
+            <tr><td>2024年财务</td><td>未见公开经审计财报</td><td>营收、利润、毛利率及现金流待披露。</td></tr>
+            <tr><td>2025年营收</td><td>超过1亿元人民币</td><td>公司向媒体披露。未见合并范围、审计报表或分业务收入。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></td></tr>
+            <tr><td>2026年订单</td><td>约3亿–5亿元人民币</td><td>2026年7月访谈的在手订单口径。验收进度、确认收入与回款未知。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></td></tr>
+            <tr><td>2026年10月单月营收</td><td>2,000多万元，全部来自机器人销售</td><td>公司访谈口径，未经审计；不能直接年化为全年收入。<sup><a href="#ref37">[37]</a></sup></td></tr>
+            <tr><td>2026年收入结构</td><td>机器人收入占80%以上</td><td>公司访谈口径；其余约20%未说明来源，可能含供应链或服务收入。<sup><a href="#ref37">[37]</a></sup></td></tr>
+            <tr><td>利润、毛利率与现金流</td><td>未披露</td><td>公开的单点经营案例只能说明该点位的公司披露表现。<sup><a href="#ref4">[4]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="other">1.9 近期动态与资料缺口</h3>
+      <ul>
+        <li>2026年11月3日，公司取得“容器接液控制方法、装置、设备、介质及机器人”专利。<sup><a href="#ref40">[40]</a></sup></li>
+        <li>2026年11月20日，公司同日出现在RONG具身智能关键技术研讨会、杭州文博会与未来生活节、2026中国企业AI大会；并公布C3与i3获DFA亚洲最具影响力设计奖产品及工业设计范畴银奖，爱宝店长获服务及体验设计范畴优异奖。<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref17">[17]</a></sup><sup><a href="#ref18">[18]</a></sup><sup><a href="#ref41">[41]</a></sup></li>
+        <li>2026年11月23日，中国企业家杂志专访披露：2026年机器人收入占比80%以上、10月单月营收2,000多万元、加盟签约300多台、X1商业化预计2027年上半年、公司有上市目标。<sup><a href="#ref37">[37]</a></sup></li>
+        <li>2026年11月27日，公司宣布咖啡机器人全面集成数字人民币支付，并在江苏“人工智能+金融”路演现场完成支付闭环。<sup><a href="#ref10">[10]</a></sup></li>
+        <li>资料缺口：集团合并报表与分主体收入、完整股东名册与唐沐间接持股、B轮投后估值、加盟店存续与单店盈利、海外安装验收、松江基地与内蒙古基地的投产验收，均未见公开一手材料。</li>
+      </ul>
+
+      <h2 id="analysis">2 分析层</h2>
+      <div class="analysis-block">
+        <h3 id="analysis-structure">2.1 集团架构：境外控股与境内多点</h3>
+        <p>这套结构有三个可观察的特征。第一，顶层是境外公司，境内四家“影智科技”均为台港澳法人独资，天使投资人不出现在境内工商登记中；对外融资、股权激励与架构调整通常在香港层完成，境内能看到的是注册资本与实缴。第二，研发、商标、专利和88名参保员工集中在北京朝阳的主体，上海、杭州、济南、苏州更多承担区域销售、研发分部或注册地址功能——苏州为集群登记，济南2025年报参保0人。第三，门店层通过合资公司落地：爱咖具身（上海）由影智具身30%与管理层合伙平台29%合计持股59%，另40%由乐蒂爱咖持有。<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref20">[20]</a></sup><sup><a href="#ref24">[24]</a></sup><sup><a href="#ref32">[32]</a></sup><sup><a href="#ref33">[33]</a></sup><sup><a href="#ref34">[34]</a></sup></p>
+        <p>二级主体的功能分化也能从登记信息看出。影智机器人科技发展（北京）是再投资平台，向下持有北京爱咖智能机器人100%，并参股北京秘友锦程数智15%；内蒙古影智是25%参股的包头项目公司，拥有独立的3亿元产研基地和AI仿生机器人、AI毛绒玩具产线；豆智豆影是30%参股的教育硬件合资。除非有协议或合并报表支持，这些主体的收入不应并入北京主体的经营口径。<sup><a href="#ref21">[21]</a></sup><sup><a href="#ref27">[27]</a></sup><sup><a href="#ref29">[29]</a></sup><sup><a href="#ref30">[30]</a></sup><sup><a href="#ref38">[38]</a></sup></p>
+        <p>这对数据使用有直接影响。公司对外的“1,600台、540万杯、1亿元营收、单月2,000万元”均未说明法律主体与合并范围，最可能指北京主体及其直接销售；爱咖门店的餐饮收入、内蒙古基地的产值、豆智豆影的教育硬件收入都不应自动计入。反过来，2024年12月媒体所称“影智科技千万级A轮”，投资方与业务描述都更接近内蒙古影智；若把它当作北京主体的A轮，会与2026年的2亿元A轮重复计算。<sup><a href="#ref30">[30]</a></sup><sup><a href="#ref35">[35]</a></sup><sup><a href="#ref37">[37]</a></sup></p>
+      </div>
+      <div class="analysis-block">
+        <h3 id="analysis-team">2.2 团队背景与场景选择</h3>
+        <p>唐沐团队的消费电子经验对应点单、交互、外观和成本控制，工业机器人团队需要解决高峰期节拍、清洁和停机恢复，连锁运营团队则补齐点位、物料、巡检和服务流程。对餐饮客户，三类能力要共同落实在一套设备和运营约定里。2026年1月应海平加入后，商业化从to小B单台销售转向自营、OEM、ODM三线，团队的执行重点也从产品定义转向点位与加盟运营。验证这一组合的指标仍是不同门店的稳定产出、故障响应时间和维护成本。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref37">[37]</a></sup></p>
+      </div>
+      <div class="analysis-block">
+        <h3 id="analysis-tech">2.3 技术路线与餐饮适配性</h3>
+        <p>咖啡、冰淇淋的操作空间与工序较可控，预设流程配合异常识别适合追求一致出品的场景。XOS向跨设备复用扩展时，门店真正获益取决于新增品类需要多少工作站改造、采样与验证。X1的多工种演示提供了观察起点，完整班次的可靠性、食品接触流程及维护工时更接近采购条件；公司自己把X1商业化时点放在2027年上半年，也说明人形形态仍在验证期。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref4">[4]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref11">[11]</a></sup><sup><a href="#ref37">[37]</a></sup></p>
+      </div>
+      <div class="analysis-block">
+        <h3 id="analysis-capital">2.4 融资、主体归属与规模扩张</h3>
+        <p>目前可见的扩张同时包含制造、渠道和门店运营，三者占用资金的方式不同。设备销售需要备货和售后，订阅模式还需关注设备回收周期，直营网点涉及装修、补料及持续租金。2026年10月单月2,000多万元营收说明设备销售已能产生经营性现金流入，但这是未经审计的访谈口径，且未拆分OEM与自营，不能据此推断全年利润。公开融资和合作规划提供了观察扩张速度的线索，财务报表及各业务回款周期仍是判断资金效率所需的数据。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref9">[9]</a></sup><sup><a href="#ref37">[37]</a></sup></p>
+      </div>
+      <div class="analysis-block">
+        <h3 id="analysis-strategy">2.5 从设备到门店的路径调整</h3>
+        <p>影智先用咖啡单品建立设备部署，再以7S服务和自营店测试终端运营。2026年的变化是把自营品牌、OEM、ODM拆成三条独立路线，并用加盟放大点位：6月开放加盟，原定签约600台，11月初为300多台；此前已开30多家直营店。自营店可缩短产品与运营反馈周期，加盟和OEM／ODM则可覆盖不同客户。后续可通过开店主体、售后责任、复购和停止运营的点位比例，判断设备供应与品牌经营各自的复制进度——签约量只是意向，开店与存续才是落地。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref8">[8]</a></sup><sup><a href="#ref37">[37]</a></sup></p>
+      </div>
+      <div class="analysis-block">
+        <h3 id="analysis-position">2.6 竞争定位与经济性</h3>
+        <p>在商场、文旅、车店等把饮品作为配套服务的点位，互动和少人值守可以形成额外价值。对于高周转连锁，补料、清洗、故障响应和每杯成本决定设备能否规模采购。钛媒体披露的义乌点位同时给出日均约200杯、约20元客单和月营收超过6万元。按30天计算，前两项对应约12万元月销售额，实际营业天数和各项口径需要进一步核对，单点6–8个月回本也需要结合完整成本表评估。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref4">[4]</a></sup></p>
+        <p>2026年的经营数据把竞争问题推到另一层：公司称机器人收入已占营收80%以上、10月单月2,000多万元，说明设备销售而不是门店直营成为主收入；但同时有300多台加盟签约、30多家直营店和“代运营、全托管、点位回购”等安排。设备毛利、加盟商回本与公司回购责任三者能否同时成立，是比“部署台数”更关键的可持续性指标。<sup><a href="#ref37">[37]</a></sup></p>
+      </div>
+      <div class="analysis-block">
+        <h3 id="analysis-followup">2.7 后续验证重点</h3>
+        <ul>
+          <li>跟踪京东试点转为常态采购的门店数、工行与数字人民币应用的常设点位，以及海外合作从意向到安装验收的进度。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref9">[9]</a></sup><sup><a href="#ref10">[10]</a></sup><sup><a href="#ref11">[11]</a></sup></li>
+          <li>跟踪加盟签约到开店、关店与回购的实际比例，单店盈利与加盟商回本周期；以及X1在2027年上半年的商业化节点。<sup><a href="#ref37">[37]</a></sup></li>
+          <li>补齐B轮投资方与投后估值、按业务线的收入和回款、设备销售与自营或加盟点位的经营数据。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup></li>
+          <li>按法律主体拆分集团数据：北京主体、爱咖门店、内蒙古基地、豆智豆影各自的收入与亏损，以及爱咖是否并表、上海影智同创的合伙协议与控制关系。<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref30">[30]</a></sup><sup><a href="#ref32">[32]</a></sup><sup><a href="#ref33">[33]</a></sup></li>
+        </ul>
+      </div>
+
+      <h2 id="refs">3 参考资料</h2>
+      <div class="references">
+        <ol>
+          <li id="ref1"><a href="https://www.aixbot.com/about" target="_blank" rel="noopener">影智XBOT官网 · 关于我们</a>（2026-11-30核验。页面可达，主体和团队内容从官网页面加载的公开脚本读取。）</li>
+          <li id="ref2"><a href="https://m.163.com/dy/article/L1O75FL705118O92.html" target="_blank" rel="noopener">钛媒体智客ZhiKer · 前小米副总卖咖啡机器人，融资数亿</a>（2026-07-13，网易号转载，含唐沐访谈。）</li>
+          <li id="ref3"><a href="https://news.qq.com/rain/a/20260703A08UX200" target="_blank" rel="noopener">蓝鲨硬科技 · 张小龙黎万强押注、1000台已落地，小米前高管唐沐的咖啡机器人再融数亿</a>（2026-07-03，腾讯新闻。）</li>
+          <li id="ref4"><a href="https://www.tmtpost.com/8057481.html" target="_blank" rel="noopener">钛媒体 · QQ头像之父，靠一台咖啡机器人融了近10亿</a>（2026-07-09，报道中的分轮金额、技术和单点经营资料。）</li>
+          <li id="ref5"><a href="https://www.xinhuanet.com/tech/20260702/38dc541771664522902934eb736f9653/c.html" target="_blank" rel="noopener">新华网 · 影智XBOT发布餐饮具身智能全套方案</a>（2026-07-02，发布会、产品及合作报道。）</li>
+          <li id="ref6"><a href="https://www.1lux.xyz/founders/wang-jiali" target="_blank" rel="noopener">光合及目 · 王嘉力</a>（2026-11-30访问，公开人物履历。）</li>
+          <li id="ref7"><a href="https://m.pcpop.com/article_6938355.html" target="_blank" rel="noopener">泡泡网 · 影智XBOT发布自营咖啡品牌</a>（2026-07-03，发布会与公司经营目标。）</li>
+          <li id="ref8"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/29/detail.md" target="_blank" rel="noopener">影智XBOT · XBOT爱咖机器人咖啡7S全球首店盛大启幕</a>（2025-11-20，公司公告原文。）</li>
+          <li id="ref9"><a href="https://fund.eastmoney.com/a/202511203570120117.html" target="_blank" rel="noopener">国际金融报 · 影智科技、绿联智能投资10亿元建设智能制造产业基地</a>（2025-11-20，东方财富转载。）</li>
+          <li id="ref10"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/43/detail.md" target="_blank" rel="noopener">影智XBOT · 咖啡机器人走进金融服务场景，全面集成数字人民币支付</a>（2026-11-27，公司公告原文。）</li>
+          <li id="ref11"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/42/detail.md" target="_blank" rel="noopener">影智XBOT · 携手工行参加第二届世界人形机器人运动会</a>（2026-09-04，公司活动稿。）</li>
+          <li id="ref12"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/37/detail.md" target="_blank" rel="noopener">影智XBOT · 出席RONG具身智能关键技术研讨会</a>（2026-11-20，公司活动稿。）</li>
+          <li id="ref13"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/34/detail.md" target="_blank" rel="noopener">影智XBOT · CES 2026联想车计算与影智XBOT合作</a>（2026-01-09，公司合作稿。）</li>
+          <li id="ref14"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/27/detail.md" target="_blank" rel="noopener">影智XBOT · 多伦科技与影智科技达成战略合作</a>（2025-10-31，公司合作稿。）</li>
+          <li id="ref15"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/33/detail.md" target="_blank" rel="noopener">影智XBOT · 定义未来商业场景，XBOT携具身智能矩阵亮相CES 2026</a>（2026-01-07，公司展会稿。）</li>
+          <li id="ref16"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/26/detail.md" target="_blank" rel="noopener">影智XBOT · 北京影智科技签约共建具身智能机器人4S店</a>（2025-10-21，公司合作稿。）</li>
+          <li id="ref17"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/39/detail.md" target="_blank" rel="noopener">影智XBOT · 亮相杭州文博会、未来生活节</a>（2026-11-20，公司活动稿。）</li>
+          <li id="ref18"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/41/detail.md" target="_blank" rel="noopener">影智XBOT · 荣获2026 DFA亚洲最具影响力设计奖</a>（2026-11-20，公司新闻稿。）</li>
+          <li id="ref19"><a href="https://www.tianyancha.com/company/5841714566" target="_blank" rel="noopener">天眼查 · 北京影智科技有限公司</a>（页面需登录；经检索摘要与2025年报索引交叉核对：91110105MAC52P2M5C、1500万美元、InSpace 100%、参保88人、对外投资7家。2026-11-30。）</li>
+          <li id="ref20"><a href="https://www.tianyancha.com/company/5920440874" target="_blank" rel="noopener">天眼查 · InSpace (Hong Kong) Limited</a>（页面需登录；公司编号3201094、2022-10-21成立、100%持有北京/苏州/济南/滁州四家境内公司。2026-11-30。）</li>
+          <li id="ref21"><a href="https://www.tianyancha.com/company/7361655856" target="_blank" rel="noopener">天眼查 · 影智机器人科技发展（北京）有限公司</a>（页面需登录；2000万元、2024-12-24、北京影智100%。2026-11-30。）</li>
+          <li id="ref22"><a href="https://www.tianyancha.com/company/7567546994" target="_blank" rel="noopener">天眼查 · 影智具身（上海）机器人有限公司</a>（页面需登录；100万元、实缴6万元、2025-05-27。2026-11-30。）</li>
+          <li id="ref23"><a href="https://www.tianyancha.com/company/7915605221" target="_blank" rel="noopener">天眼查 · 影智具身（杭州）机器人有限公司</a>（页面需登录；100万元、2026-01-07。2026-11-30。）</li>
+          <li id="ref24"><a href="https://www.tianyancha.com/company/6098637900" target="_blank" rel="noopener">天眼查 · 济南影智科技有限公司</a>（页面需登录；100万美元、实缴80万美元、2025年报参保0人。2026-11-30。）</li>
+          <li id="ref25"><a href="https://www.tianyancha.com/company/6786160806" target="_blank" rel="noopener">天眼查 · 滁州影智科技有限公司</a>（页面需登录；200万美元、2025-08-29注销。2026-11-30。）</li>
+          <li id="ref26"><a href="https://www.tianyancha.com/company/5716650319" target="_blank" rel="noopener">天眼查 · 深圳影智智能有限公司</a>（页面需登录；91440300MA5HH54C1A、200万元、2022-09-23、曾用名深圳如影智慧科技。2026-11-30。）</li>
+          <li id="ref27"><a href="https://www.tianyancha.com/company/8105699245" target="_blank" rel="noopener">天眼查 · 北京爱咖智能机器人有限公司</a>（页面需登录；10万元、影智机器人科技发展（北京）100%。2026-11-30。）</li>
+          <li id="ref28"><a href="https://www.tianyancha.com/annualReport/7260364173/2024" target="_blank" rel="noopener">天眼查 · 北京心影新智商业运营管理有限公司2024年报</a>（页面需登录；北京影智认缴70万元、持股70%。2026-11-30。）</li>
+          <li id="ref29"><a href="https://www.tianyancha.com/company/7574415609" target="_blank" rel="noopener">天眼查 · 北京豆智豆影科技有限公司</a>（页面需登录；200万元、2025-05-29、北京影智认缴60万元（30%）。2026-11-30。）</li>
+          <li id="ref30"><a href="https://www.tianyancha.com/company/7046769159" target="_blank" rel="noopener">天眼查 · 内蒙古影智科技有限公司</a>（页面需登录；91150207MADRTXXL56、1000万元、实缴0、股权比例经检索摘要与企查查转述交叉核对。2026-11-30。）</li>
+          <li id="ref31"><a href="https://finance.sina.com.cn/jjxw/2024-11-27/doc-incxnwik6738835.shtml" target="_blank" rel="noopener">新浪财经 · 科大讯飞等入股内蒙古影智科技有限公司</a>（2024-11-27，转述天眼查工商变更：新增安徽讯飞云创、内蒙古宝晟为股东。）</li>
+          <li id="ref32"><a href="https://www.tianyancha.com/company/8022837149" target="_blank" rel="noopener">天眼查 · 上海影智同创企业管理合伙企业（有限合伙）</a>（页面需登录；91310117MAKANWF27R、10万元、2026-04-13、王嘉力认缴4.82758万元（48.2758%）。2026-11-30。）</li>
+          <li id="ref33"><a href="https://www.tianyancha.com/company/7703486487" target="_blank" rel="noopener">天眼查 · 爱咖具身（上海）智能科技有限公司</a>（页面需登录；91310117MAEUCCUGXC、142.86万元、乐蒂爱咖40%/影智具身30%/影智同创29%/新一代未来通信1%。2026-11-30。）</li>
+          <li id="ref34"><a href="https://www.tianyancha.com/company/5858346826" target="_blank" rel="noopener">天眼查 · 苏州影智科技有限公司</a>（页面需登录；20万美元、2022-12-20、苏州工业园区集群登记。2026-11-30。）</li>
+          <li id="ref35"><a href="https://eu.36kr.com/zh/newsflashes/3061406395409792" target="_blank" rel="noopener">36氪 · “影智科技”获千万级A轮融资</a>（2024-12-02，快讯原文：讯飞生态投资、内蒙古宝晟资产共同完成。）</li>
+          <li id="ref36"><a href="https://www.163.com/dy/article/L0TS855K0519QIKK.html" target="_blank" rel="noopener">网易号·市场资讯 · 北京影智科技有限公司获“B轮”融资，金额4亿人民币</a>（2026-07-03，转述天眼查融资历程：龙石资本、多支政府基金、美元基金、产业投资方；商标135条、专利41条、对外投资7家。）</li>
+          <li id="ref37"><a href="https://eu.36kr.com/zh/p/4081584798012294" target="_blank" rel="noopener">中国企业家杂志（36氪授权）· 跟随马化腾、雷军各十年的老将，45岁创业，微信创始人、黎万强投了</a>（2026-11-23，唐沐、应海平、钱庄访谈；2026年收入结构、单月营收、加盟与X1时间表。）</li>
+          <li id="ref38"><a href="http://sthjj.baotou.gov.cn/gsgg/202511/t20251126_715104.html" target="_blank" rel="noopener">包头市生态环境局 · 内蒙古影智科技有限公司包头产研基地项目拟批准公示</a>（2025-11-26，总投资3亿元、AI仿生机器人3,000件/年等产能。）</li>
+          <li id="ref39"><a href="https://baotou.gov.cn/zfxxgk/fdzdgknr/fd_jyta/bm/skxjsj/rxjy/202504/t20250430_529143.html" target="_blank" rel="noopener">包头市科学技术局 · 对包头市十六届人大五次会议第13号建议的答复</a>（2025-04-30，载明引进北京影智科技建设小米生态影智科技内蒙古研究院。）</li>
+          <li id="ref40"><a href="https://finance.jrj.com.cn/2026/11/03205159000610.shtml" target="_blank" rel="noopener">金融界 · 影智科技取得容器接液控制方法、装置、设备、介质及机器人专利</a>（2026-11-03。）</li>
+          <li id="ref41"><a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/list.md" target="_blank" rel="noopener">影智XBOT官网 · 新闻索引</a>（2026-11-30读取；含东盟博览会、金融街论坛、国际赛事、首旅如家、众擎URKL、2026中国企业AI大会等条目及日期。）</li>
+          <li id="ref42"><a href="https://top.qcc.com/tc/f00512ab8528.html" target="_blank" rel="noopener">企查查 · 唐沐相关企业</a>（2026-11-30访问，对外投资清单：上海慢摇科技30万元/30%等；部分详情需登录。）</li>
+        </ol>
+      </div>
+      <div class="page-footer"><p>具身智能Wiki · 影智科技 · 资料核验截至 2026-11-30</p></div>
+    </article>
+  </div>
+</div>
+<script>
+  (function(){
+    var links = document.querySelectorAll('.toc-nav a');
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[e.target.id]; if(a) a.classList.add('active');
+        }
+      });
+    }, {rootMargin: '-10% 0px -80% 0px'});
+    document.querySelectorAll('h2[id],h3[id]').forEach(function(h){ obs.observe(h); });
+  })();
+</script>
+</body>
+</html>

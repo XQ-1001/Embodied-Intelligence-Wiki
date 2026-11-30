@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>爱咖具身 — 具身智能Wiki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Georgia:ital,wght@0,400;0,700;1,400&display=swap');
+  :root { --bg: #ffffff; --text: #202122; --link: #0645ad; --link-visited: #0b0080; --border: #a2a9b1; --infobox-bg: #f9f9f9; --heading: #000000; --toc-bg: #f8f9fa; --toc-border: #a2a9b1; --table-stripe: #f8f9fa; --table-header: #eaecf0; --accent: #1a3a5c; }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, '微软雅黑', 'Microsoft YaHei', 'Segoe UI', sans-serif; font-size: 0.875rem; line-height: 1.6; color: var(--text); background: #f6f6f6; }
+  .page-container { max-width: 1200px; margin: 0 auto; padding: 0; }
+  .top-nav { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 8px 20px; font-size: 0.8rem; color: #54595d; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 200; }
+  .top-nav a { color: var(--link); text-decoration: none; }
+  .top-nav a:hover { text-decoration: underline; }
+  .top-nav .breadcrumb-sep { color: #a2a9b1; }
+  .wiki-header { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 24px 20px 8px; }
+  .wiki-header h1 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.8rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 6px; margin-bottom: 4px; }
+  .wiki-header .subtitle { font-size: 0.85rem; color: #54595d; font-style: italic; }
+  .wiki-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "toc article"; gap: 0; background: #fff; min-height: 100vh; }
+  .toc-nav { grid-area: toc; padding: 20px 12px 40px 16px; border-right: 1px solid #eaecf0; background: var(--toc-bg); position: sticky; top: 48px; height: calc(100vh - 48px); overflow-y: auto; font-size: 0.8rem; }
+  .toc-nav .toc-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: #1a3a5c; }
+  .toc-nav ul { list-style: none; padding-left: 0; }
+  .toc-nav li { margin: 2px 0; }
+  .toc-nav a { color: var(--link); text-decoration: none; display: block; padding: 1px 0; }
+  .toc-nav a:hover { text-decoration: underline; }
+  .toc-nav a.active { color: #1a3a5c; font-weight: 700; }
+  .toc-nav .toc-lvl2 { font-weight: 600; }
+  .toc-nav .toc-lvl3 { padding-left: 14px; font-size: 0.78rem; }
+  .toc-nav .toc-lvl4 { padding-left: 14px; font-size: 0.74rem; color: #54595d; }
+  .wiki-article { grid-area: article; padding: 20px 28px 40px 24px; min-width: 0; }
+  .infobox { float: right; width: 280px; margin: 0 0 20px 24px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; font-size: 0.78rem; line-height: 1.45; shape-outside: margin-box; }
+  .infobox-title { background: var(--accent); color: #fff; text-align: center; padding: 6px 8px; font-size: 0.95rem; font-weight: 700; border-radius: 4px 4px 0 0; }
+  .ib-row { display: flex; border-top: 1px solid #ddd; }
+  .ib-label { width: 40%; padding: 3px 6px; font-weight: 600; background: #eaf3f8; color: #1a3a5c; font-size: 0.74rem; }
+  .ib-value { width: 60%; padding: 3px 6px; font-size: 0.74rem; }
+  .ib-section { background: var(--accent); color: #fff; text-align: center; padding: 3px 8px; font-weight: 700; font-size: 0.76rem; border-top: 1px solid var(--border); }
+  h2 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 4px; margin: 28px 0 12px; }
+  h3 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.1rem; font-weight: 600; color: #1a3a5c; margin: 20px 0 10px; }
+  h4 { font-size: 0.95rem; font-weight: 600; color: #333; margin: 14px 0 6px; }
+  p { margin: 8px 0; }
+  .article-intro { font-size: 0.92rem; color: #333; line-height: 1.8; margin-bottom: 16px; }
+  .wiki-article ul { padding-left: 1.6em; margin: 8px 0; }
+  .wiki-article li { margin: 3px 0; line-height: 1.7; }
+  .wikitable { border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; width: 100%; border: 1px solid #a2a9b1; }
+  .wikitable.infotable { width: auto; min-width: 320px; }
+  .table-wrapper { overflow: hidden; }
+  .wikitable td:first-child, .wikitable th:first-child { white-space: nowrap; }
+  .wikitable th { background: var(--table-header); border: 1px solid #a2a9b1; padding: 5px 8px; text-align: center; font-weight: 600; }
+  .wikitable td { border: 1px solid #a2a9b1; padding: 4px 8px; vertical-align: top; }
+  .wikitable tr:nth-child(even) { background: var(--table-stripe); }
+  .tag { display: inline-block; background: #eaf3f8; color: #1a3a5c; padding: 1px 6px; border-radius: 3px; font-size: 0.78rem; margin: 1px 2px; border: 1px solid #c8d9e8; }
+  .tag-info { background: #e8f0fe; color: #1a5096; border-color: #b8d4f0; }
+  .tag-warn { background: #fef6e7; color: #7a5d00; border-color: #e8d5a0; }
+  .callout { border-left: 4px solid #1a3a5c; background: #f0f4f8; padding: 10px 14px; margin: 12px 0; font-size: 0.85rem; }
+  .callout-title { font-weight: 700; color: #1a3a5c; margin-bottom: 4px; }
+  .analysis-block { border: 1px solid #ddd; background: #fafafa; padding: 14px 18px; margin: 12px 0; border-radius: 4px; }
+  .analysis-block h4 { color: #1a3a5c; margin-top: 0; font-size: 0.92rem; }
+  .references { font-size: 0.82rem; margin-top: 24px; }
+  .references ol { padding-left: 2.2em; }
+  .references li { margin: 3px 0; }
+  .references a { color: var(--link); word-break: break-all; }
+  .page-footer { border-top: 1px solid #a2a9b1; padding: 10px 0 20px; margin-top: 30px; font-size: 0.78rem; color: #54595d; background: #fff; text-align: center; }
+  @media (max-width: 992px) { .wiki-layout { grid-template-columns: 1fr; grid-template-areas: "article"; } .toc-nav { display: none; } .infobox { float: none; width: 100%; margin: 0 0 20px 0; } }
+</style>
+</head>
+<body>
+<div class="page-container">
+  <div class="top-nav"><a href="../index.html">具身智能Wiki</a> <span class="breadcrumb-sep">›</span> <span>爱咖具身</span></div>
+  <div class="wiki-header"><h1>爱咖具身</h1><div class="subtitle">爱咖具身（上海）智能科技有限公司 · XBOT 爱咖 · 成立于2025年9月 · 影智科技（XBOT）旗下的机器人咖啡门店运营平台</div></div>
+  <div class="wiki-layout">
+    <nav class="toc-nav" id="tocNav">
+      <div class="toc-title">目录</div>
+      <ul>
+        <li class="toc-lvl2"><a href="#facts">1 事实层</a></li>
+        <li class="toc-lvl3"><a href="#basic">1.1 基本信息</a></li>
+        <li class="toc-lvl3"><a href="#identity">1.2 身份界定：三个主体与两个品牌</a></li>
+        <li class="toc-lvl3"><a href="#equity">1.3 股权结构与关联方</a></li>
+        <li class="toc-lvl3"><a href="#model">1.4 业务模式：7S 与多模式经营</a></li>
+        <li class="toc-lvl3"><a href="#product">1.5 产品与技术（来自影智XBOT）</a></li>
+        <li class="toc-lvl3"><a href="#scenario">1.6 应用场景与落地</a></li>
+        <li class="toc-lvl3"><a href="#commercial">1.7 商业化与运营数据</a></li>
+        <li class="toc-lvl3"><a href="#financial">1.8 财务数据</a></li>
+        <li class="toc-lvl3"><a href="#others">1.9 其他信息</a></li>
+        <li class="toc-lvl2"><a href="#analysis">2 分析层</a></li>
+        <li class="toc-lvl3"><a href="#a21">2.1 为什么把门店运营放进合资公司</a></li>
+        <li class="toc-lvl3"><a href="#a22">2.2 59:40:1 的治理结构</a></li>
+        <li class="toc-lvl3"><a href="#a23">2.3 单店模型：21.9万元设备与6—8个月回本的边界</a></li>
+        <li class="toc-lvl3"><a href="#a24">2.4 区域复制与“同名不同主体”风险</a></li>
+        <li class="toc-lvl3"><a href="#a25">2.5 竞争定位：不是咖啡品牌，是“设备+运营”的中间层</a></li>
+        <li class="toc-lvl3"><a href="#a26">2.6 待验证清单</a></li>
+        <li class="toc-lvl2"><a href="#refs">3 参考资料</a></li>
+      </ul>
+    </nav>
+    <article class="wiki-article">
+      <aside class="infobox">
+        <div class="infobox-title">爱咖具身 XBOT 爱咖</div>
+        <div class="ib-row"><div class="ib-label">全称</div><div class="ib-value">爱咖具身（上海）智能科技有限公司</div></div>
+        <div class="ib-row"><div class="ib-label">品牌</div><div class="ib-value">XBOT 爱咖；英文名未公布（“AIKA”为音译，未见官方使用）</div></div>
+        <div class="ib-row"><div class="ib-label">成立时间</div><div class="ib-value">2025年9月1日</div></div>
+        <div class="ib-row"><div class="ib-label">注册地</div><div class="ib-value">上海市松江区泗泾镇高技路60弄15号101-1室</div></div>
+        <div class="ib-row"><div class="ib-label">通信地址</div><div class="ib-value">松江区泗泾镇方泗公路18号2幢522室（招聘平台口径）</div></div>
+        <div class="ib-row"><div class="ib-label">法定代表人</div><div class="ib-value">唐昊远</div></div>
+        <div class="ib-row"><div class="ib-label">注册资本</div><div class="ib-value">142.86万元人民币</div></div>
+        <div class="ib-row"><div class="ib-label">企业类型</div><div class="ib-value">有限责任公司（自然人投资或控股）</div></div>
+        <div class="ib-row"><div class="ib-label">参保人数</div><div class="ib-value">4人（2025年报口径）</div></div>
+        <div class="ib-row"><div class="ib-label">经营范围（摘）</div><div class="ib-value">智能机器人销售与研发；餐饮管理；餐饮服务；食品销售；租赁；数据处理与互联网数据服务等</div></div>
+        <div class="ib-section">股权结构（2026-05-08后）</div>
+        <div class="ib-row"><div class="ib-label">乐蒂爱咖</div><div class="ib-value">40%（57.144万元）</div></div>
+        <div class="ib-row"><div class="ib-label">影智具身（上海）</div><div class="ib-value">30%（42.858万元）</div></div>
+        <div class="ib-row"><div class="ib-label">上海影智同创</div><div class="ib-value">29%（41.4294万元）</div></div>
+        <div class="ib-row"><div class="ib-label">上海新一代未来通信</div><div class="ib-value">1%（1.4286万元）</div></div>
+        <div class="ib-section">关联与分支</div>
+        <div class="ib-row"><div class="ib-label">品牌/技术方</div><div class="ib-value">北京影智科技有限公司（XBOT）</div></div>
+        <div class="ib-row"><div class="ib-label">分支机构</div><div class="ib-value">龙爱路分公司（徐汇区，2026-09-21）</div></div>
+        <div class="ib-row"><div class="ib-label">同名实体</div><div class="ib-value">爱咖具身（江苏）智能科技有限公司（南京，2026-07-06）</div></div>
+        <div class="ib-section">融资与官网</div>
+        <div class="ib-row"><div class="ib-label">独立融资</div><div class="ib-value">未披露</div></div>
+        <div class="ib-row"><div class="ib-label">估值</div><div class="ib-value">未披露</div></div>
+        <div class="ib-row"><div class="ib-label">官网</div><div class="ib-value">未公布；品牌母公司官网为 aixbot.com</div></div>
+      </aside>
+
+      <p class="article-intro">爱咖具身（上海）智能科技有限公司成立于2025年9月1日，注册于上海市松江区泗泾镇，法定代表人唐昊远，注册资本142.86万元。<sup><a href="#ref1">[1]</a></sup>公司不是机器人本体或算法公司，而是<strong>“XBOT 爱咖”品牌下的线下门店运营与渠道主体</strong>：2025年11月18日开业的“XBOT爱咖机器人咖啡7S全球首店”，注册地址与爱咖具身完全一致；公司经营范围包含餐饮服务与食品销售，2026年9月又在徐汇区龙爱路设立分公司，并在招聘平台招募“咖啡门店负责人”。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref8">[8]</a></sup>截至本页数据截止日，公司未公开确认这一运营关系，本页将其标注为<strong>有强证据支撑的推断</strong>，而非公司自述事实。</p>
+
+      <p class="article-intro">股权上，爱咖具身由三方构成：运营方<strong>乐蒂爱咖（上海）管理咨询合伙企业</strong>持股40%，影智系<strong>影智具身（上海）机器人有限公司</strong>与<strong>上海影智同创企业管理合伙企业</strong>合计持股59%，上海6G信通智谷关联的<strong>上海新一代未来通信技术发展有限公司</strong>持股1%。<sup><a href="#ref2">[2]</a></sup>影智具身由北京影智科技有限公司100%持有，北京影智即“XBOT/影智科技”品牌与技术所有者，创始人唐沐。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref7">[7]</a></sup>这使爱咖具身成为<strong>影智控股、运营团队持股、地方产业平台参股</strong>的门店层公司，而不是影智的全资子公司。</p>
+
+      <p class="article-intro">业务上，爱咖具身承接的是影智2025年11月发布的<strong>7S服务范式</strong>：在传统4S（销售、零配件、服务、信息反馈）之外，增加数据运营、金融服务与设备回购保障，并以“品牌直营+灵活创业”的多模式经营向合作伙伴输出“交钥匙”门店方案。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref14">[14]</a></sup>设备、操作系统与供应链均来自影智XBOT：C3售价21.9万元、i3售价17.9万元、X1计划2026年底上市，底层为XOS 3.0“一脑多形”系统。<sup><a href="#ref12">[12]</a></sup>爱咖具身自身不披露营收、门店数、单店模型或融资，唯一可核实的经营痕迹是工商登记、分支机构、招聘岗位与首店开业信息。</p>
+
+      <h2 id="facts">1 事实层</h2>
+
+      <h3 id="basic">1.1 基本信息</h3>
+      <table class="wikitable">
+        <tr><th>项目</th><th>内容</th><th>来源/说明</th></tr>
+        <tr><td>公司全称</td><td>爱咖具身（上海）智能科技有限公司</td><td>工商登记（猎聘企业页转载）<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>统一社会信用代码</td><td>91310117MAEUCCUGXC</td><td>工商登记<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>成立日期</td><td>2025年9月1日</td><td>工商登记<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>法定代表人</td><td>唐昊远</td><td>工商登记；同时为龙爱路分公司负责人<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref3">[3]</a></sup></td></tr>
+        <tr><td>注册资本</td><td>142.86万元人民币</td><td>2026-05-08由100万元增资至142.86万元<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></td></tr>
+        <tr><td>企业类型</td><td>有限责任公司（自然人投资或控股）</td><td>工商登记<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>注册地址</td><td>上海市松江区泗泾镇高技路60弄15号101-1室</td><td>工商登记；与7S全球首店所在地“高技60中心”同一地址<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref8">[8]</a></sup></td></tr>
+        <tr><td>通信地址</td><td>上海市松江区泗泾镇方泗公路18号2幢522室</td><td>猎聘企业页“联系地址”<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>参保人数</td><td>4人</td><td>2025年度报告（天眼查）<sup><a href="#ref2">[2]</a></sup></td></tr>
+        <tr><td>经营范围（摘）</td><td>一般项目：智能机器人销售、智能机器人研发、餐饮管理、租赁服务、数据处理服务、互联网数据服务、广告设计/发布等；许可项目：食品销售、餐饮服务</td><td>工商登记<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>分支机构</td><td>爱咖具身（上海）智能科技有限公司龙爱路分公司：2026-09-21成立，地址为徐汇区龙爱路58号地下1层01部位B1-G-14室、B1-G-12-01室，经营范围含餐饮服务、食品销售、智能机器人销售</td><td>工商登记（天眼查）<sup><a href="#ref3">[3]</a></sup></td></tr>
+        <tr><td>官网</td><td><span class="tag tag-warn">未公布</span> 实测 aika-xbot.com、aika-xbot.cn 均无法解析；品牌母公司官网 aixbot.com 返回 HTTP 200</td><td>本页核验（2026-11-28）<sup><a href="#ref7">[7]</a></sup></td></tr>
+      </table>
+
+      <h3 id="identity">1.2 身份界定：三个主体与两个品牌</h3>
+      <p>“爱咖具身”在公开信息中至少对应三个不同主体，且与影智的自营咖啡品牌 XBOT COFFEE 不是同一套体系。若不加区分，容易把母公司的融资、设备出货与门店层的经营混为一谈。</p>
+      <table class="wikitable">
+        <tr><th>主体/品牌</th><th>成立时间</th><th>实际角色</th><th>与影智的关系</th><th>依据</th></tr>
+        <tr><td><strong>北京影智科技有限公司</strong>（影智XBOT）</td><td>2022-11-30</td><td>机器人本体、XOS操作系统、品牌与技术所有者；注册资本1,500万美元，法定代表人唐沐</td><td>母体</td><td>工商登记、官网、媒体<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref15">[15]</a></sup></td></tr>
+        <tr><td><strong>爱咖具身（上海）</strong></td><td>2025-09-01</td><td>“XBOT爱咖”7S门店运营、餐饮服务与区域渠道主体（推断）</td><td>影智系合计持股59%，控股</td><td>工商登记、地址/经营范围/分支/招聘<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup></td></tr>
+        <tr><td><strong>爱咖具身（江苏）</strong></td><td>2026-07-06</td><td>南京建邺区无人智能咖啡门店，注册资本1,000万元，法定代表人林彤</td><td><span class="tag tag-warn">公开信息未见股权关联</span> 可能为区域合作/加盟主体</td><td>工商登记、街道报道<sup><a href="#ref4">[4]</a></sup><sup><a href="#ref17">[17]</a></sup></td></tr>
+        <tr><td><strong>XBOT COFFEE / XBOT Lab</strong></td><td>2026-06-30发布</td><td>影智自营连锁咖啡品牌与首家旗舰实验店，规划2026年底3,000家、长期10万家</td><td>影智直接经营，非爱咖具身</td><td>发布会报道<sup><a href="#ref16">[16]</a></sup></td></tr>
+      </table>
+      <div class="callout">
+        <div class="callout-title">“爱咖具身（上海）运营7S首店”是推断，不是公司确认</div>
+        支持该推断的四条证据：其一，注册地址“高技路60弄15号101-1室”与7S全球首店所在的松江“高技60中心”一致<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref8">[8]</a></sup>；其二，经营范围含“餐饮服务”“食品销售”，而纯设备销售公司通常不需要这两项许可<sup><a href="#ref1">[1]</a></sup>；其三，2026年9月在徐汇龙爱路设立分公司，经营范围同样含餐饮服务<sup><a href="#ref3">[3]</a></sup>；其四，猎聘企业页在招“咖啡门店负责人（8—15k，上海松江区）”，企业规模标注1—49人<sup><a href="#ref1">[1]</a></sup>。反证是：公司从未在官网、公众号或媒体稿件中以“爱咖具身”名义发声，7S首店报道的主体始终是“影智科技”。因此本页将运营关系标为“强证据推断”，并把它与“影智科技事实”分开叙述。
+      </div>
+
+      <h3 id="equity">1.3 股权结构与关联方</h3>
+      <p>爱咖具身的股权在成立后8个月内经历三次调整，最终形成“影智系59%、运营方40%、地方产业平台1%”的结构。<sup><a href="#ref2">[2]</a></sup></p>
+      <table class="wikitable">
+        <tr><th>股东</th><th>认缴出资</th><th>持股比例</th><th>背景</th></tr>
+        <tr><td>乐蒂爱咖（上海）管理咨询合伙企业</td><td>57.144万元</td><td>40%</td><td>运营方持股平台；2025-12-25首次入股，2026-03-10一度持股92.86%</td></tr>
+        <tr><td>影智具身（上海）机器人有限公司</td><td>42.858万元</td><td>30%</td><td>北京影智科技100%持有的上海子公司；认缴100万元、2025年末实缴6万元</td></tr>
+        <tr><td>上海影智同创企业管理合伙企业</td><td>41.4294万元</td><td>29%</td><td>2026-04-13成立，执行事务合伙人王嘉力</td></tr>
+        <tr><td>上海新一代未来通信技术发展有限公司</td><td>1.4286万元</td><td>1%</td><td>上海6G信通智谷关联主体；影智上海研发中心落地合作方</td></tr>
+      </table>
+      <table class="wikitable">
+        <tr><th>时间</th><th>变更</th><th>解读</th></tr>
+        <tr><td>2025-09-01</td><td>公司成立，注册资本100万元</td><td>早于7S首店开业（2025-11-18）两个半月，具备“为开店而设”的时间条件<sup><a href="#ref8">[8]</a></sup></td></tr>
+        <tr><td>2025-12-25</td><td>乐蒂爱咖以30万元出资进入，替换原股东焦振宇</td><td>首店开业后一个多月，运营团队进入股东层</td></tr>
+        <tr><td>2026-03-10</td><td>股东精简为乐蒂爱咖（92.86%）+ 上海新一代未来通信（7.14%）</td><td>运营方一度绝对控股</td></tr>
+        <tr><td>2026-05-08</td><td>影智具身、上海影智同创入股；注册资本增至142.86万元；乐蒂爱咖降至40%</td><td>影智系合计59%，取得控股；同创平台在入股前25天成立</td></tr>
+      </table>
+      <p><strong>向上穿透。</strong>影智具身（上海）的唯一股东为北京影智科技有限公司，认缴100万元，注册地址为高技路60弄15号403-1室，与爱咖具身同园区。<sup><a href="#ref5">[5]</a></sup>北京影智的法定代表人为唐沐，注册资本1,500万美元。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref15">[15]</a></sup>上海影智同创的执行事务合伙人为王嘉力，其个人认缴48.2758%；公开资料称王嘉力为哈工大机电博士，曾任航天科工、三一集团、新松机器人，现负责影智机器人研发与XOS系统。<sup><a href="#ref6">[6]</a></sup></p>
+      <p><strong>治理提示。</strong>股权上影智系59%控股，但爱咖具身的法定代表人、龙爱路分公司负责人均为唐昊远，且乐蒂爱咖持股40%，属于“大股东控股、运营方掌经营”的典型安排。公开信息未披露董事会席位、表决权委托或一致行动协议，<strong>实际控制权不能仅按持股比例推断</strong>。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup></p>
+
+      <h3 id="model">1.4 业务模式：7S 与多模式经营</h3>
+      <p>7S是影智在2025年11月18日首店开业时发布的门店服务范式，爱咖具身是其落地载体。与传统4S相比，7S增加了三项与“持续经营”直接相关的能力：数据运营、金融服务、设备回购保障。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref14">[14]</a></sup></p>
+      <table class="wikitable">
+        <tr><th>模块</th><th>内容</th><th>对门店/合作方的意义</th></tr>
+        <tr><td>S1 销售</td><td>机器人设备、门店方案销售</td><td>传统4S的第一项</td></tr>
+        <tr><td>S2 零配件</td><td>备件供应与更换</td><td>保障设备可用性</td></tr>
+        <tr><td>S3 服务</td><td>安装、培训、运维、售后</td><td>降低门店技术门槛</td></tr>
+        <tr><td>S4 信息反馈</td><td>设备与顾客数据回流</td><td>反哺产品迭代</td></tr>
+        <tr><td>S5 数据运营</td><td>物料监控、客流分析、营收分析</td><td>把“卖设备”延伸为“帮门店经营”</td></tr>
+        <tr><td>S6 金融服务</td><td>为创业者提供运营资金与信贷支持</td><td>降低初始投入门槛，但引入类金融安排</td></tr>
+        <tr><td>S7 设备回购保障</td><td>更换点位或设备升级时的更换、置换</td><td>降低设备残值风险，同样属于履约承诺</td></tr>
+      </table>
+      <p><strong>多模式经营。</strong>7S配套“品牌直营+灵活创业”两类模式：直营由品牌方开店，灵活创业面向大学生等个体创业者，提供设备、金融与运营支持。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref14">[14]</a></sup>2026年6月30日，影智又推出自营连锁品牌 XBOT COFFEE，规划2026年底3,000家门店、长期10万家，并开放“连锁加盟”与“软硬件OEM/ODM”两类合作。<sup><a href="#ref16">[16]</a></sup><sup><a href="#ref12">[12]</a></sup></p>
+      <div class="callout">
+        <div class="callout-title">三种“开店”口径，不要混用</div>
+        ① <strong>XBOT爱咖7S店</strong>（2025-11起）：影智与运营合作方共建的门店/服务范式，爱咖具身承接运营；② <strong>XBOT COFFEE / XBOT Lab</strong>（2026-06起）：影智自营连锁品牌，首店为北京旗舰实验店，规划3,000家；③ <strong>爱咖具身（江苏）</strong>（2026-07起）：南京建邺区无人咖啡门店，股东为林彤与氿宸环保，公开信息未见与上海主体的股权关系。<sup><a href="#ref4">[4]</a></sup><sup><a href="#ref17">[17]</a></sup>三者都可能使用“爱咖/XBOT”品牌元素，但法律主体、收入归属与责任边界不同。
+      </div>
+      <p><strong>收入结构（推断）。</strong>爱咖具身作为门店层公司，可能取得三类收入：门店零售收入（咖啡、冰淇淋）、向合作方收取的运营/服务费、以及设备销售或租赁分成。公开信息未披露任何一项的金额或占比，也未披露与影智之间的设备采购价、品牌授权费与系统使用费。考虑到公司注册资本仅142.86万元、参保4人，其<strong>更接近“轻资产运营+品牌授权”模式，而非重资产自营连锁</strong>。</p>
+
+      <h3 id="product">1.5 产品与技术（来自影智XBOT）</h3>
+      <p>爱咖具身不拥有产品定义权，门店使用的设备、操作系统与AI能力均来自影智XBOT。以下产品信息用于解释门店的成本结构与能力边界，归属主体为影智科技，而非爱咖具身。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref12">[12]</a></sup></p>
+      <table class="wikitable">
+        <tr><th>产品/系统</th><th>类别</th><th>公开参数与能力</th><th>状态/价格</th></tr>
+        <tr><td><strong>XBOT C3</strong></td><td>单臂咖啡机器人</td><td>六轴机械臂，占地1.83㎡，单杯约45秒，80杯/小时，满电连续150杯，重复定位精度±0.02mm，支持AI印花</td><td>21.9万元；2026年7月京东首发<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref15">[15]</a></sup></td></tr>
+        <tr><td><strong>XBOT Lite 3.0</strong></td><td>双臂咖啡机器人</td><td>双臂协同，冷热双路独立制作，双杯约110秒；适合精品咖啡馆、办公区、酒店</td><td>媒体口径23.99万元，公司未在发布会统一公布<sup><a href="#ref9">[9]</a></sup><sup><a href="#ref15">[15]</a></sup></td></tr>
+        <tr><td><strong>XBOT i3</strong></td><td>冰淇淋机器人</td><td>复用咖啡设备制餐逻辑，支持多配料自由搭配</td><td>17.9万元；2026年7月京东首发<sup><a href="#ref12">[12]</a></sup></td></tr>
+        <tr><td><strong>XBOT X1</strong></td><td>通用餐饮人形机器人</td><td>双臂七轴，双臂协同精度≤±1mm，本地算力500TOPS，断网可作业，覆盖取餐、制作、递送，可煮面、调饮</td><td>计划2026年底上市，价格未公布<sup><a href="#ref12">[12]</a></sup></td></tr>
+        <tr><td><strong>XBOT MINI</strong></td><td>小型咖啡机器人</td><td>顶部LED滚动屏、双侧面屏（90°开合）、接入广告大模型，定位“服务即媒体”</td><td>CES 2026首发，价格未公布<sup><a href="#ref10">[10]</a></sup></td></tr>
+        <tr><td><strong>XBOT R3</strong></td><td>拉面机器人</td><td>官网导航标注“敬请期待”</td><td>未上市<sup><a href="#ref7">[7]</a></sup></td></tr>
+        <tr><td><strong>XOS 3.0</strong></td><td>具身操作系统</td><td>“一脑多形”三层架构：大脑层（基于DeepSeek的“知味”餐饮大模型，融合400万杯数据）、小脑层（&lt;10ms响应、50+动作技能）、本体适配层（跨形态复用）；VLA仅在异常时兜底</td><td>2026-06-30发布<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref15">[15]</a></sup></td></tr>
+      </table>
+      <p class="callout"><span class="callout-title">技术路线要点</span>影智的差异化不在“端到端VLA一步到位”，而在<strong>专用程序保稳定、VLA做异常兜底</strong>。唐沐的表述是：大多数正常流程不触发VLA模型，只有遇到标准程序处理不了的问题才调用模型。<sup><a href="#ref15">[15]</a></sup>这与门店场景的核心诉求——连续出杯、少停机、可远程运维——是一致的，但也意味着门店的“智能”上限受限于预设技能库，而非通用泛化能力。</p>
+
+      <h3 id="scenario">1.6 应用场景与落地</h3>
+      <table class="wikitable">
+        <tr><th>场景</th><th>具体落点</th><th>主体</th><th>状态/来源</th></tr>
+        <tr><td>品牌旗舰店</td><td>XBOT爱咖机器人咖啡7S全球首店，上海松江区高技60中心；同步启动万台智造基地</td><td>影智科技（运营推断为爱咖具身）</td><td>2025-11-18开业<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref14">[14]</a></sup></td></tr>
+        <tr><td>城市门店/商场</td><td>徐汇区龙爱路58号地下1层（B1-G-14、B1-G-12-01），含餐饮服务与食品销售</td><td>爱咖具身龙爱路分公司</td><td>2026-09-21成立<sup><a href="#ref3">[3]</a></sup></td></tr>
+        <tr><td>区域无人咖啡</td><td>南京建邺区莫愁湖街道，机器人自动完成研磨、萃取全流程；取得“自制饮品制售（自动设备）”食品经营许可证</td><td>爱咖具身（江苏）</td><td>2026-10取得资质<sup><a href="#ref17">[17]</a></sup></td></tr>
+        <tr><td>汽车4S店/商场/景区/博物馆</td><td>影智对外披露的目标点位：汽车4S店、商场、博物馆、景区、家居店、奢侈品门店</td><td>影智XBOT（设备投放）</td><td>公司规划<sup><a href="#ref15">[15]</a></sup></td></tr>
+        <tr><td>具身智能4S店</td><td>北京亦庄“具身智能机器人4S店”，影智作为30余家共建企业之一签约</td><td>北京影智科技</td><td>2025-10-17签约<sup><a href="#ref9">[9]</a></sup></td></tr>
+        <tr><td>金融/数字人民币</td><td>江苏省“人工智能+金融”路演，XBOT咖啡机器人集成数字人民币支付</td><td>影智XBOT</td><td>2026-11<sup><a href="#ref11">[11]</a></sup></td></tr>
+      </table>
+
+      <h3 id="commercial">1.7 商业化与运营数据</h3>
+      <p>爱咖具身不披露门店数、杯量、单店营收与回本周期。可用的经营数据均来自母公司影智XBOT，属于<strong>品牌层口径</strong>，不能直接等同于爱咖具身的业绩。</p>
+      <table class="wikitable">
+        <tr><th>时间</th><th>口径</th><th>数据</th><th>来源</th></tr>
+        <tr><td>2025-10</td><td>影智XBOT</td><td>服务全球100+城市，制作饮品400万+杯；产品覆盖企业、零售、医疗、文旅</td><td>官方新闻<sup><a href="#ref9">[9]</a></sup></td></tr>
+        <tr><td>2025-11</td><td>影智XBOT</td><td>2025年出货“接近1000多台”，供不应求；与绿联智能规划10亿元基地，2027年目标6000台咖啡+4000台冰淇淋机器人、产值约15亿元</td><td>国际金融报<sup><a href="#ref13">[13]</a></sup></td></tr>
+        <tr><td>2026-01</td><td>影智XBOT</td><td>全球近千个商业网点持续运营；CES发布MINI</td><td>官方新闻<sup><a href="#ref10">[10]</a></sup></td></tr>
+        <tr><td>2026-07</td><td>影智XBOT</td><td>全球100+城市、1000+台、400万+杯；2025年营收突破1亿元；2026年在手订单接近3—5亿元</td><td>钛媒体<sup><a href="#ref15">[15]</a></sup></td></tr>
+        <tr><td>2026-11-27</td><td>影智XBOT</td><td>通用餐饮机器人全球部署1600+台、覆盖100余座城市；咖啡机器人累计制作540万+杯</td><td>官方新闻<sup><a href="#ref11">[11]</a></sup></td></tr>
+        <tr><td>2026-06</td><td>XBOT COFFEE（自营）</td><td>试营业单日最高出品1000+杯；43天累计5000杯、复购率75%；规划2026年底3000家、长期10万家</td><td>发布会报道<sup><a href="#ref16">[16]</a></sup></td></tr>
+      </table>
+      <p><strong>门店层的可核实事实只有三条：</strong>松江7S首店于2025-11-18开业；徐汇龙爱路分公司于2026-09-21成立；南京江苏主体于2026-10取得自动设备制售许可。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref17">[17]</a></sup>没有公开信息证明爱咖具身已开出第二家上海门店，也没有加盟商名单、加盟费或门店存活率数据。</p>
+      <p><strong>海外与渠道（母公司层）。</strong>影智称在美国与沃尔玛有合作，预期2027年在美部署200台；与韩国连锁咖啡店达成合作，部署诉求约1000多台；国内景区、图书馆、博物馆、科技企业均有直接采购。<sup><a href="#ref13">[13]</a></sup>这些属于设备销售渠道，与爱咖具身的门店运营是两条不同的商业化路径。</p>
+
+      <h3 id="financial">1.8 财务数据</h3>
+      <p>爱咖具身为非上市公司，未披露经审计财务报表、营业收入、净利润、毛利率与估值。以下仅为工商与招聘口径的“体量指标”，不能替代财务数据。</p>
+      <table class="wikitable">
+        <tr><th>指标</th><th>数值</th><th>性质/来源</th></tr>
+        <tr><td>注册资本</td><td>142.86万元</td><td>工商登记；2026-05-08由100万元增资<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></td></tr>
+        <tr><td>参保人数</td><td>4人</td><td>2025年度报告<sup><a href="#ref2">[2]</a></sup></td></tr>
+        <tr><td>企业规模（招聘平台）</td><td>1—49人</td><td>猎聘<sup><a href="#ref1">[1]</a></sup></td></tr>
+        <tr><td>营业收入 / 净利润 / 毛利率</td><td>未披露</td><td>无公开财报</td></tr>
+        <tr><td>独立融资 / 估值</td><td>未披露</td><td>未检索到爱咖具身的融资记录</td></tr>
+        <tr><td>母公司2025年营收</td><td>突破1亿元（媒体口径，未经审计披露）</td><td>钛媒体<sup><a href="#ref15">[15]</a></sup></td></tr>
+        <tr><td>母公司融资</td><td>A轮2亿元（香港简坤资本GPTX）、B轮3—5亿元；累计5—7亿元，部分媒体称“近10亿”</td><td>钛媒体等<sup><a href="#ref15">[15]</a></sup></td></tr>
+      </table>
+      <p class="callout"><span class="callout-title">读数提示</span>第一，142.86万元注册资本对应的是<strong>门店运营公司</strong>，不是设备制造公司；单台C3售价21.9万元，意味着一家店的核心设备价值就超过公司注册资本，设备大概率由影智以销售、租赁或分成方式提供，具体安排未披露。<sup><a href="#ref12">[12]</a></sup>第二，4名参保人员与“咖啡门店负责人”招聘并存，说明门店一线人员可能由分公司、外包或灵活用工承担，不能据此推算门店数量。第三，母公司“营收破亿”“在手订单3—5亿”均为公司对媒体披露，未见审计报告；且订单口径包含设备销售，与门店零售收入不可比。<sup><a href="#ref15">[15]</a></sup></p>
+
+      <h3 id="others">1.9 其他信息</h3>
+      <ul>
+        <li><strong>官网与对外发声。</strong>截至2026-11-28，未检索到爱咖具身的独立官网或官方公众号；品牌信息主要出现在影智XBOT官网（aixbot.com，实测HTTP 200）与“影智XBOT”公众号。<sup><a href="#ref7">[7]</a></sup>实测 aika-xbot.com、aika-xbot.cn 均无法解析，不应作为官网引用。</li>
+        <li><strong>招聘信号。</strong>猎聘企业页仅挂出一个岗位“咖啡门店负责人”（8—15k，上海松江区，3—5年经验，大专），而非算法/硬件岗位，与其门店运营定位一致。<sup><a href="#ref1">[1]</a></sup></li>
+        <li><strong>6G产业平台参股。</strong>上海新一代未来通信技术发展有限公司持股1%，其为上海6G信通智谷关联主体；2025-11-18，影智与6G信通智谷签约落地研发中心及上海公司。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref8">[8]</a></sup></li>
+        <li><strong>首店的“万台基地”背景。</strong>7S首店开业同日，影智与绿联智能启动年产能万台级智能制造基地规划；绿联智能董事长李波称将带动产业链15亿元营收与千余个就业岗位。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref14">[14]</a></sup>该基地属于影智的制造端，不在爱咖具身体内。</li>
+        <li><strong>品牌荣誉与IP。</strong>XBOT咖啡机器人曾出现在《流浪地球2》，并获多项工业设计奖项；影智称团队为“国际工业设计六冠王”。<sup><a href="#ref14">[14]</a></sup><sup><a href="#ref7">[7]</a></sup>这些属于品牌资产，爱咖具身可使用，但所有权归影智。</li>
+        <li><strong>名称使用不统一。</strong>公开报道同时出现“XBOT爱咖”“爱咖机器人咖啡7S”“爱咖具身”三种写法；招聘平台写作“爱咖具身(上海)智能科技有限公司”。引用时需区分品牌名与法律主体。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref1">[1]</a></sup></li>
+      </ul>
+
+      <h2 id="analysis">2 分析层</h2>
+      <p class="section-desc" style="color:#54595d;font-size:0.82rem;">以下为基于公开事实的分析判断，不构成投资建议；标注“判断”的内容为作者推论，非公司或第三方结论。</p>
+
+      <div class="analysis-block" id="a21">
+        <h4>2.1 为什么把门店运营放进合资公司</h4>
+        <p>把门店运营从设备公司中拆出来，是连锁餐饮与设备制造结合的常见做法，至少有四重动机。<strong>其一是风险隔离</strong>：门店涉及餐饮服务许可、食品安全、劳动用工、商铺租赁与消费者投诉，这些责任若留在拟融资/拟上市的科技主体内，会增加合规与尽调成本。<strong>其二是报表隔离</strong>：自营门店在爬坡期通常亏损，放在体外汇总，可以让母公司的“设备销售+服务”收入保持较好毛利。<strong>其三是签约主体</strong>：加盟商、商场物业、地方补贴项目需要一个属地化、经营范围含餐饮服务的公司来签约。<strong>其四是团队激励</strong>：运营团队持股40%，比在母公司拿期权更直接。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref16">[16]</a></sup></p>
+        <p>时间线支持这一解释：公司2025-09-01成立，早于首店开业两个半月；首店开业后一个多月，运营方乐蒂爱咖才进入股东层；直到2026-05-08影智系才通过增资取得59%控股。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref8">[8]</a></sup>这说明结构不是一开始就设计好的，而是<strong>“先把店跑起来，再把股权关系补齐”</strong>。</p>
+        <p><strong>判断：</strong>爱咖具身更像影智的“门店实验与渠道承接平台”，而不是一个独立成长的连锁咖啡公司。它的价值取决于影智是否持续输入设备、品牌与供应链；一旦母公司转向自营 XBOT COFFEE，爱咖具身的战略优先级可能下降。</p>
+      </div>
+
+      <div class="analysis-block" id="a22">
+        <h4>2.2 59:40:1 的治理结构</h4>
+        <p>这一结构把三类资源绑在一起：影智系59%提供设备、技术、品牌与供应链；乐蒂爱咖40%提供门店运营与本地资源；上海新一代未来通信1%提供6G产业平台与地方关系。<sup><a href="#ref2">[2]</a></sup>从资源互补看，这是合理的；从治理看，存在三个需要观察的点。</p>
+        <p><strong>第一，控制权与经营权分离。</strong>影智系股权过半，但法定代表人由唐昊远担任，乐蒂爱咖持股40%，足以对增资、章程修改等特别决议形成否决（取决于章程约定）。公开信息未见一致行动或表决权委托安排，<strong>“谁说了算”不能只看59%</strong>。<sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup></p>
+        <p><strong>第二，关联交易的定价机制不透明。</strong>爱咖具身向影智采购设备、使用XOS系统与“XBOT爱咖”品牌，可能还共享供应链与售后。这些交易的定价（设备加价率、品牌授权费、系统服务费、分成比例）未披露，直接影响少数股东利益与门店真实盈亏。<sup><a href="#ref2">[2]</a></sup></p>
+        <p><strong>第三，股权历史过短。</strong>公司成立至今不足15个月，股权在8个月内三次变更，且2026-03至2026-05间由运营方绝对控股、随后被影智系控股。这种“先控股后让渡”的反复，说明各方仍在磨合，<strong>治理稳定性尚未经过周期检验</strong>。<sup><a href="#ref2">[2]</a></sup></p>
+        <p><strong>判断：</strong>59:40:1不是终局结构。若门店规模化，影智有动机进一步增持或收回品牌授权；若门店亏损，运营方可能要求母公司承担更多设备与营销成本。观察指标是后续增资、章程修改与关联交易披露。</p>
+      </div>
+
+      <div class="analysis-block" id="a23">
+        <h4>2.3 单店模型：21.9万元设备与6—8个月回本的边界</h4>
+        <p>影智披露的标杆案例是：一台Lite系列机器人放在浙江义乌某商场，日均出杯约200杯，客单价约20元，单月营收超过6万元，净利润超过3万元，回本周期6—8个月。<sup><a href="#ref15">[15]</a></sup>按此倒推，月营收6万元对应月销约3,000杯、日均100杯（按20元/杯），与“日均200杯”存在口径差异；若日均200杯、客单20元，月营收应为12万元。两组数字不能同时成立，说明<strong>“200杯”“6万元”“3万元净利”可能来自不同月份或不同点位</strong>，引用时应保留原始口径，不宜自行换算。<sup><a href="#ref15">[15]</a></sup></p>
+        <p>更关键的是成本结构。C3单价21.9万元，Lite媒体口径23.99万元；此外还有装修、保证金、租金、原料、补料人工、清洗维护、支付手续费与品牌/系统费用。<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref15">[15]</a></sup>钛媒体指出，机器人仍需人工补豆、补奶、清洗，并非真正“无人”；单杯定价多在20元以上，高于瑞幸、库迪的9.9—15元价格带，客流对回本更敏感。<sup><a href="#ref15">[15]</a></sup></p>
+        <p><strong>判断：</strong>6—8个月回本只可能出现在“高客流、低租金、高客单”的极优点位，不能作为爱咖具身门店的平均水平。7S中的“金融服务”和“设备回购保障”实际上是在<strong>用类金融安排降低创业者的进入门槛与残值风险</strong>，这会把部分经营风险从加盟商转移回品牌方/运营方；若门店批量失败，回购与信贷承诺的履约压力会集中显现。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref14">[14]</a></sup></p>
+      </div>
+
+      <div class="analysis-block" id="a24">
+        <h4>2.4 区域复制与“同名不同主体”风险</h4>
+        <p>爱咖具身（江苏）于2026-07-06成立，注册资本1,000万元，林彤持股40%、氿宸（上海）环保科技有限公司持股60%，注册在南京建邺区莫愁湖街道，主营无人智能咖啡；2026-10在街道与市场监管部门帮扶下取得“自制饮品制售（自动设备）”食品经营许可证。<sup><a href="#ref4">[4]</a></sup><sup><a href="#ref17">[17]</a></sup>公开信息未显示其与爱咖具身（上海）或影智存在股权关系。</p>
+        <p>这意味着三种可能：其一，江苏主体是获得品牌/设备授权的区域加盟商；其二，是影智体系内另外设立的区域公司（股权由合作方代持）；其三，是独立创业者使用“爱咖具身”字号并采购XBOT设备。<strong>在没有授权文件或股权链证据前，不能把江苏门店的资质、门店数与营收记到上海主体名下。</strong><sup><a href="#ref17">[17]</a></sup></p>
+        <p><strong>判断：</strong>“同名不同主体”是加盟型扩张的常见现象，但会带来三类风险：品牌授权边界不清（谁有权使用“爱咖/XBOT”）、食安与售后责任不清（出问题由谁承担）、以及对外融资/宣传时的主体混用。对研究者的直接含义是：<strong>看到“爱咖具身”的门店或新闻，先确认法律主体，再决定归到哪张表</strong>。</p>
+      </div>
+
+      <div class="analysis-block" id="a25">
+        <h4>2.5 竞争定位：不是咖啡品牌，是“设备+运营”的中间层</h4>
+        <p>爱咖具身面对的竞争不是单一的。向下，是瑞幸、库迪等连锁咖啡品牌，它们用全自动咖啡机、标准化原料与数字化点单把单杯成本压到极低，9.9元价格带已成为消费者锚点。<sup><a href="#ref15">[15]</a></sup>向上，是咖爷科技等商用全自动咖啡机厂商，2026年6月完成近4亿元B轮，路线是“没有机械臂、没有大模型”，只把研磨、粉重、填压、萃取做到稳定，同样能服务无人/少人门店。<sup><a href="#ref15">[15]</a></sup>横向，是其他咖啡机器人厂商与无人咖啡亭，硬件形态相近，差异在品牌、点位与运营。</p>
+        <p>影智/爱咖的差异化有三点：<strong>具身智能叙事</strong>（XOS 3.0、AI印花、AI经营智能体“爱宝店长”）、<strong>整店输出</strong>（7S、金融、回购、数据运营）、<strong>点位选择</strong>（4S店、商场、博物馆、景区等“不值得开传统咖啡店”的地方）。<sup><a href="#ref12">[12]</a></sup><sup><a href="#ref15">[15]</a></sup>这套组合卖的不是“咖啡”，而是“低门槛开一家有话题性的机器人咖啡店”。</p>
+        <p><strong>判断：</strong>该定位的真实对手不是瑞幸，而是<strong>商用全自动咖啡机+普通店员</strong>的组合。若一台21.9万元的机械臂不能显著降低人工、提升出杯或带来额外客流，门店的经济性就不如一台几万元的全自动咖啡机。爱咖具身能否成立，最终取决于它能否用运营能力（选址、引流、复购、运维）弥补硬件溢价，而不是取决于机器人能不能拉花。</p>
+      </div>
+
+      <div class="analysis-block" id="a26">
+        <h4>2.6 待验证清单</h4>
+        <p><strong>主体与授权：</strong>（1）爱咖具身（上海）是否确为7S首店及龙爱路店的运营/签约主体，是否有影智的书面品牌授权；（2）爱咖具身（江苏）与上海主体/影智的授权或股权关系；（3）“XBOT爱咖”商标的注册人与许可范围。</p>
+        <p><strong>经营数据：</strong>（4）上海两家门店的日销杯量、客单价、月营收与净利；（5）门店总数、直营/加盟比例、闭店率；（6）设备采购价、品牌授权费、系统服务费与分成比例；（7）7S中“金融服务”“设备回购”的履约主体、资金安排与已发生案例。</p>
+        <p><strong>合规与财务：</strong>（8）自动设备制售许可在上海的覆盖范围与门店复制周期；（9）食品安全、设备故障与消费者投诉的处理机制；（10）爱咖具身的实缴资本、社保人数、关联交易与审计报表；（11）母公司融资/上市计划对门店层股权的影响。</p>
+        <p><strong>战略：</strong>（12）爱咖7S店与XBOT COFFEE自营店是否形成内部竞争，各自的区域与客群如何划分；（13）2026年底3,000家门店目标的落地进度，以及爱咖具身在其中的角色。</p>
+      </div>
+
+      <h2 id="refs">3 参考资料</h2>
+      <div class="references">
+        <ol>
+          <li id="ref1">猎聘《爱咖具身(上海)智能科技有限公司》企业页（工商信息、经营范围、参保规模、招聘岗位“咖啡门店负责人”）。<a href="https://www.liepin.com/company/21398365/" target="_blank" rel="noopener">https://www.liepin.com/company/21398365/</a>（2026-11-28访问，页面直接读取）</li>
+          <li id="ref2">天眼查《爱咖具身（上海）智能科技有限公司》及2025年度报告（统一社会信用代码、股东认缴、2025-12-25/2026-03-10/2026-05-08变更、参保4人）。<a href="https://www.tianyancha.com/company/7703486487" target="_blank" rel="noopener">https://www.tianyancha.com/company/7703486487</a>；年报：<a href="https://www.tianyancha.com/annualReport/7703486487/2025" target="_blank" rel="noopener">https://www.tianyancha.com/annualReport/7703486487/2025</a>（页面需登录，股东与变更数据经公开检索索引及多源转述交叉核对，未见工商原始文件）</li>
+          <li id="ref3">天眼查《爱咖具身（上海）智能科技有限公司龙爱路分公司》（91310104MAKMNA7784，2026-09-21成立，徐汇区龙爱路58号地下1层B1-G-14、B1-G-12-01，经营范围含餐饮服务）。<a href="https://www.tianyancha.com/company/8223593045" target="_blank" rel="noopener">https://www.tianyancha.com/company/8223593045</a>（页面需登录，数据经检索索引核对）</li>
+          <li id="ref4">天眼查《爱咖具身（江苏）智能科技有限公司》（91320105MAKHYJX9X4，2026-07-06成立，注册资本1,000万元，林彤40%、氿宸（上海）环保科技有限公司60%）。<a href="https://www.tianyancha.com/company/8128338845" target="_blank" rel="noopener">https://www.tianyancha.com/company/8128338845</a>（页面需登录，数据经检索索引核对）</li>
+          <li id="ref5">天眼查《影智具身（上海）机器人有限公司2025年报》（唯一股东北京影智科技有限公司，认缴100万元，2025-12-31实缴6万元，注册地高技路60弄15号403-1室）。<a href="https://www.tianyancha.com/annualReport/7567546994/2025" target="_blank" rel="noopener">https://www.tianyancha.com/annualReport/7567546994/2025</a>（页面需登录，数据经检索索引核对）</li>
+          <li id="ref6">天眼查《上海影智同创企业管理合伙企业》（2026-04-13成立，执行事务合伙人王嘉力，认缴48.2758%）。<a href="https://www.tianyancha.com/company/8022837149" target="_blank" rel="noopener">https://www.tianyancha.com/company/8022837149</a>（页面需登录；王嘉力履历另见公开人物资料 <a href="https://www.1lux.xyz/founders/wang-jiali" target="_blank" rel="noopener">https://www.1lux.xyz/founders/wang-jiali</a>）</li>
+          <li id="ref7">影智XBOT官方网站（首页及“影智技术”“产品说明书”页面）。<a href="https://www.aixbot.com/" target="_blank" rel="noopener">https://www.aixbot.com/</a>（2026-11-28实测HTTP 200；站点为SPA，正文经其JS bundle与CMS Markdown接口读取）</li>
+          <li id="ref8">影智XBOT《XBOT爱咖机器人咖啡7S全球首店盛大启幕》，2025-11-20。<a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/29/detail.md" target="_blank" rel="noopener">https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/29/detail.md</a>（官网新闻CMS原文，已读取全文）</li>
+          <li id="ref9">影智XBOT《北京影智科技签约共建全球首家具身智能机器人4S店》，2025-10-21。<a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/26/detail.md" target="_blank" rel="noopener">https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/26/detail.md</a>（含“100+城市、400万+杯”、双臂双杯110秒）</li>
+          <li id="ref10">影智XBOT《定义未来商业场景，XBOT携「具身智能矩阵」闪耀CES 2026》，2026-01-07。<a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/33/detail.md" target="_blank" rel="noopener">https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/33/detail.md</a>（MINI、双侧面屏、“近千个商业网点”）</li>
+          <li id="ref11">影智XBOT《XBOT咖啡机器人走进金融服务场景，全面集成数字人民币支付》，2026-11-27。<a href="https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/43/detail.md" target="_blank" rel="noopener">https://inspace-website.oss-cn-beijing.aliyuncs.com/news/details/43/detail.md</a>（1600+台、100+城市、540万+杯）</li>
+          <li id="ref12">新华网《影智XBOT发布餐饮具身智能全套方案 打通技术落地商业闭环》，2026-07-02。<a href="http://www.xinhuanet.com/tech/20260702/38dc541771664522902934eb736f9653/c.html" target="_blank" rel="noopener">http://www.xinhuanet.com/tech/20260702/38dc541771664522902934eb736f9653/c.html</a>（XOS 3.0、C3 21.9万元、i3 17.9万元、X1 500TOPS、7S/加盟/OEM）</li>
+          <li id="ref13">国际金融报（东方财富转载）《押注智能机器人，影智科技、绿联智能投资10亿元建设智能制造产业基地》，2025-11-20。<a href="https://fund.eastmoney.com/a/202511203570120117.html" target="_blank" rel="noopener">https://fund.eastmoney.com/a/202511203570120117.html</a>（10亿元基地、一期2000㎡、二期12亩、2027年6000+4000台、15亿元产值、美国沃尔玛/韩国合作）</li>
+          <li id="ref14">上观新闻/文汇报《XBOT爱咖机器人咖啡7S全球首店启幕，“6G+具身智能”赛道点燃引擎》，2025-11-20（网易转载）。<a href="https://www.163.com/dy/article/KEQUJ99V05568W0A.html" target="_blank" rel="noopener">https://www.163.com/dy/article/KEQUJ99V05568W0A.html</a>（7S定义、双模式经营、万台基地、15亿元营收）</li>
+          <li id="ref15">钛媒体·蓝字计划《QQ头像之父，靠一台咖啡机器人融了近10亿》，2026-07-09。<a href="https://www.tmtpost.com/8057481.html" target="_blank" rel="noopener">https://www.tmtpost.com/8057481.html</a>（A轮2亿/B轮3—5亿、2025年营收破亿、C3 21.9万元、义乌点位6—8个月回本、食安与竞争分析）</li>
+          <li id="ref16">泡泡网《影智XBOT发布自营咖啡品牌，用一杯咖啡验证具身智能商业化“最后一公里”》，2026-07-03。<a href="https://m.pcpop.com/article_6938355.html" target="_blank" rel="noopener">https://m.pcpop.com/article_6938355.html</a>（XBOT COFFEE/XBOT Lab、单日1000+杯、43天5000杯/复购75%、3000家/10万家规划）</li>
+          <li id="ref17">雨薇公益（南京）转载交汇点《莫愁湖街道：暖心托举，让青年创业在烟火街巷落地扎根》，2026-10-29。<a href="https://www.163.com/dy/article/LAD7CND90525IP8J.html" target="_blank" rel="noopener">https://www.163.com/dy/article/LAD7CND90525IP8J.html</a>（爱咖具身（江苏）无人咖啡、自动设备制售许可、2026-10-20感谢信）</li>
+        </ol>
+      </div>
+
+      <div class="page-footer"><p>具身智能Wiki · 爱咖具身 · 数据截止 2026-11-28 · 事实性内容均标注来源；分析层为作者判断</p></div>
+    </article>
+  </div>
+</div>
+<script>
+  (function(){
+    var links = document.querySelectorAll('.toc-nav a');
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[e.target.id]; if(a) a.classList.add('active');
+        }
+      });
+    }, {rootMargin: '-10% 0px -80% 0px'});
+    document.querySelectorAll('h2[id],h3[id]').forEach(function(h){ obs.observe(h); });
+  })();
+</script>
+</body>
+</html>
