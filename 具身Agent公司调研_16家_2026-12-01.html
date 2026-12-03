@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 家具身 Agent 公司调研 · 具身智能Wiki</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f6f6; color: #202122; font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+nav { padding: 14px clamp(16px, 4vw, 40px); background: #1a3a5c; }
+nav a { color: #fff; }
+main { max-width: 1200px; margin: auto; padding: 24px clamp(16px, 4vw, 40px) 48px; background: #fff; overflow-wrap: anywhere; }
+a { color: #0645ad; }
+h1, h2, h3 { color: #1a3a5c; line-height: 1.35; }
+h1 { font-size: clamp(26px, 4vw, 36px); }
+h2 { margin-top: 2rem; padding-bottom: 5px; border-bottom: 1px solid #a2a9b1; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 8px 10px; border: 1px solid #a2a9b1; text-align: left; vertical-align: top; }
+th { background: #eaecf0; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+</style>
+</head>
+<body>
+<nav><a href="index.html#research-reports">具身智能Wiki › 研究报告</a></nav>
+<main>
+<h1>16 家具身 Agent 公司调研</h1>
+<p>调研日期：2026-12-01。范围：原名单 01–16；00「灵犀智涌」不计入本次外部公司调研。SeeAct AI 按用户补充，指穆尧创办的「观行智能」，与同名网页智能体学术项目区分。</p>
+<h2>阅读口径</h2>
+<ul>
+<li><strong>技术路线</strong>：优先记录官网、技术报告、开源仓库和创始人访谈中的自述；自述代表公司的方向，不代表已经通过独立验证。</li>
+<li><strong>产品矩阵</strong>：区分模型、Agent/Harness、开发平台、硬件和解决方案。技术模块有名称，不等于已经成为独立收费产品。</li>
+<li><strong>融资</strong>：日期主要是公告或报道日期，不一定是交割日；保留“数亿元”“系列轮”等原始口径，不将注册资本、估值或媒体估算当作融资额，不重复累加同一交易。</li>
+<li><strong>场景</strong>：分别标注目标、演示/评测、POC/试点、商业交付。客户合作、榜单成绩和量产规划不能相互替代。</li>
+<li><strong>信息边界</strong>：“未查到可靠披露”只表示本次公开检索未确认。部分公司资料有限，报告保留待核验项，不据此推断其不存在相应业务。</li>
+</ul>
+<h2>横向速览</h2>
+<p>本表是对下文材料的研究归纳，详细依据见各公司条目；融资金额均为人民币，明确标注美元的除外。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>序号</th>
+<th>公司</th>
+<th>技术叙事与核心抓手</th>
+<th>Agent 相关代表产品/体系</th>
+<th>已检索到的重要融资口径</th>
+<th>场景与当前证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>拉格朗日</td>
+<td>Agentic OS、受控 Physical RSI</td>
+<td>Agentic OS、AI4AI、LW-30F</td>
+<td>2026 年融资记录存在 A 轮/天使轮冲突，金额未披露</td>
+<td>汽车物流工厂任务闭环，公司案例</td>
+</tr>
+<tr>
+<td>02</td>
+<td>墨奇智能</td>
+<td>Agentic-Native、MoRA、软硬一体</td>
+<td>MoRA、MORPHI KINO</td>
+<td>天使轮系列超 10 亿元；另有后续股权记录</td>
+<td>商用服务切入、家庭长期目标；长程家务演示</td>
+</tr>
+<tr>
+<td>03</td>
+<td>灵生科技</td>
+<td>RUDA 跨本体架构、Physical Harness</td>
+<td>PhiAgent、RoboAgent、数据 INFRA</td>
+<td>2026-10 亿元级 A 轮</td>
+<td>光模块、电池装配等工业交付披露</td>
+</tr>
+<tr>
+<td>04</td>
+<td>智元机器人</td>
+<td>预训练—后训练—部署后持续学习</td>
+<td>GO-3、Genie Evolver、Genie Master</td>
+<td>多轮 A/B 系列及产业投资；完整最新总额未确认</td>
+<td>工业、公共服务部署；便利店 RSI 验证</td>
+</tr>
+<tr>
+<td>05</td>
+<td>逐际动力</td>
+<td>System 0/1/2、大小脑融合</td>
+<td>COSA、FluxVLA Engine、Oli、TRON 2</td>
+<td>2026-07 近 2 亿美元 Pre-IPO；半年约 4 亿美元</td>
+<td>全自主移动操作演示、产业合作</td>
+</tr>
+<tr>
+<td>06</td>
+<td>星尘智能</td>
+<td>Design for AI、模型—OS—绳驱本体</td>
+<td>AOS、Lumo、DuoCore、CoMind、S1/T1</td>
+<td>2026-10 10 亿元 B+ 轮</td>
+<td>科研、商服、文娱、工业；开发者应用验证</td>
+</tr>
+<tr>
+<td>07</td>
+<td>星衍智能</td>
+<td>PRITH、Physical Harness、系统级改进</td>
+<td>Auriga、StellaVLA</td>
+<td>2026-11 数千万元种子轮</td>
+<td>海外仓储拣选切入；公开仿真评测</td>
+</tr>
+<tr>
+<td>08</td>
+<td>欧拉万象</td>
+<td>Real-World RSI、Action-Native</td>
+<td>UniWAM、OLA 模型、家庭机器人</td>
+<td>2026-10 数亿元天使+轮</td>
+<td>家庭目标、创客共创及模型研究</td>
+</tr>
+<tr>
+<td>09</td>
+<td>初光跃迁 Simate</td>
+<td>AI for Physical AI、研发自进化</td>
+<td>Sinfra、Sipai、RoboScientist</td>
+<td>2026-10 数亿元种子轮报道</td>
+<td>研发平台、仿真到真机演示，部分仍在开发</td>
+</tr>
+<tr>
+<td>10</td>
+<td>诺因智能</td>
+<td>GLOW、全栈家庭具身智能</td>
+<td>KnowinAgent 等五模块、KNOWIN-X1</td>
+<td>2026-09 数亿元天使+++轮，累计超 10 亿元</td>
+<td>家庭演示、工程验证与量产准备</td>
+</tr>
+<tr>
+<td>11</td>
+<td>SeeAct AI 观行智能</td>
+<td>Experience Scaling、奖励驱动自进化</td>
+<td>端侧算力＋模型＋Agent System</td>
+<td>未查到可靠公开轮次/金额</td>
+<td>工业优先的产品化目标，客户交付未确认</td>
+</tr>
+<tr>
+<td>12</td>
+<td>索塔无界</td>
+<td>原生 4D 模型、端侧 Agent、场景收敛</td>
+<td>SOTA-Agent、SOTA-EGO4D、智能工位</td>
+<td>2026-11 数千万元天使轮</td>
+<td>欧洲商超合作与后台验证</td>
+</tr>
+<tr>
+<td>13</td>
+<td>超维动力 KAI</td>
+<td>数据—模型—本体协同、高拟人</td>
+<td>KAI World Model、Infra、Bot、Hand、Halo</td>
+<td>2026-09 超 5 亿元天使+轮系列</td>
+<td>采集设备/灵巧手交付；整机多场景目标</td>
+</tr>
+<tr>
+<td>14</td>
+<td>日冕开物</td>
+<td>世界模型、精细操作、工业后训练</td>
+<td>LaMPA、超级工站</td>
+<td>2026-07 两轮种子轮合计数亿元</td>
+<td>远图服务器制造 POC、联合实验室</td>
+</tr>
+<tr>
+<td>15</td>
+<td>六角未来</td>
+<td>Physical Coding、工具与技能演化</td>
+<td>URAI、HexaShell</td>
+<td>数据库记录 2026-07 天使轮，金额未披露</td>
+<td>仿真评测与双臂真机实验</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Manifold AI 流形空间</td>
+<td>世界模型、世界动作策略、R²SI</td>
+<td>WorldScape、Policy、R²SI、WorldArena</td>
+<td>2026-06 新一轮数亿元；Pre-A 阶段累计近 10 亿元</td>
+<td>模型与机器人实验；物流/制造目标</td>
+</tr>
+</tbody>
+</table></div>
+<h2>01｜拉格朗日</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>定位是 Physical Agent Infra：以 <strong>Agentic OS</strong> 将模型决策接入真实设备与业务流程，以 <strong>Physical RSI</strong> 将现场异常和执行证据转化为下一版能力。其重点包括任务状态、跨设备协同、结果验证和故障恢复；改进候选要经过评测、安全门禁和审批再发布，不能直接由模型任意改写生产系统。<a href="https://www.lagrangex.com/">官网</a>、<a href="https://www.lagrangex.com/articles/2026-09-14-physical-rsi/">Physical RSI 技术立场，2026-09-14</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agentic OS</td>
+<td>任务编排、设备协同、状态管理、异常恢复，承载执行证据和能力部署</td>
+<td>官网公开、配有现场案例；独立许可方式未披露</td>
+</tr>
+<tr>
+<td>AI4AI</td>
+<td>Auto Research/Auto Engineering，依据运行反馈生成模型、技能、工作流或运行时的改进候选</td>
+<td>官网能力体系，商业产品边界未披露</td>
+</tr>
+<tr>
+<td>LW-30F</td>
+<td>工业轮式双臂机器人，承接搬运、上下料和多工位任务</td>
+<td>官网披露 2026-09-25 发布</td>
+</tr>
+</tbody>
+</table></div>
+<p>产品来源：<a href="https://www.lagrangex.com/en/">官网产品与体系介绍</a>。</p>
+<h3>3. 融资情况</h3>
+<p>投资界记录 2026-05-29 A 轮，金额未披露，投资方列百度风投、正凯集团、普华资本、浙民投；同一公司页面又收录 2026-06-01 天使轮及不同投资方名单。**轮次和机构口径有冲突，本报告不将其认定为两笔独立融资，也不计算累计额。**建议以公司或投资机构公告复核。<a href="https://vc.pedaily.cn/company/905528.html">投资界公司记录</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<ul>
+<li><strong>公司案例</strong>：汽车物流工厂中，将移动、感知、操作技能与其他设备协同，依据现场反馈判断任务是否完成并处理异常。</li>
+<li><strong>目标扩张</strong>：工业搬运、上下料、多工位协作。</li>
+<li><strong>证据边界</strong>：已公开真实工厂实践，但未披露客户名称、验收指标、部署数量或连续运行统计。<a href="https://www.lagrangex.com/articles/2026-08-10-agent-in-factory/">工业具身 Agent 案例，2026-08-10</a></li>
+</ul>
+<h2>02｜墨奇智能（Morphi）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>主张 <strong>Agentic-Native</strong>：让任务推理与自主能力内生于具身模型，而不是仅把大模型作为外部指令解释器。核心名称为 <strong>MoRA（MORPHI Reasoning &amp; Autonomy）</strong>。展商自述强调覆盖数据、训练评测、本体、运控、端侧部署和场景反馈的全栈系统；长期面向家庭，先从可验证的商业服务任务积累经验。<a href="https://www.worldrobotconference.com/expo/company/646.html">企业展商资料</a>、<a href="https://www.shyp.gov.cn/shypq/xwzx-bmdt/20260825/512096.html">杨浦区政府介绍，2026-08-25</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MoRA</td>
+<td>具身大脑，支持任务理解、环境变化响应和连续操作</td>
+<td>已发布技术路线；开放 API/独立模型授权未确认</td>
+</tr>
+<tr>
+<td>MORPHI KINO</td>
+<td>轮式双臂本体，融合导航、多模态感知、双臂操作，完成识别、抓取、递送、整理</td>
+<td>2026 WRC 公开展示</td>
+</tr>
+<tr>
+<td>数据与端侧部署体系</td>
+<td>让真实作业反馈进入训练与能力迭代</td>
+<td>属全栈能力，未见单独命名的外售平台</td>
+</tr>
+</tbody>
+</table></div>
+<p>产品来源：<a href="https://www.worldrobotconference.com/expo/company/646.html">企业展商资料</a>。</p>
+<h3>3. 融资情况</h3>
+<p>2026 年 7 月披露成立六个月内完成<strong>超 10 亿元天使轮系列融资</strong>，估值超 70 亿元。参与机构包括阿里巴巴、腾讯、蓝驰、君联、华业天成、高榕、中科创星、源码、光合、柏睿和 58 产业基金；该信息有交易律师公告支持。数据库另列 9 月天使++轮、阿里参与、金额未披露，不把该记录与 7 月系列轮机械相加。<a href="https://www.allbrightlaw.com/CN/10454/580064B33585A93A.aspx">锦天城交易公告，2026-07-13</a>、<a href="https://pitchhub.36kr.com/project/3613916238508929">36氪项目融资记录</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<ul>
+<li><strong>近期目标</strong>：酒店等商业服务，验证长程作业、异常恢复与连续运行。</li>
+<li><strong>已演示</strong>：WRC 上连续约 15 分钟的清理桌面、冰箱补货、洗烘衣物及折叠任务。</li>
+<li><strong>长期目标</strong>：家庭服务。展会连续任务演示不等于家庭用户规模交付；公开客户数量和持续运营指标尚未确认。<a href="https://www.shyp.gov.cn/shypq/xwzx-bmdt/20260825/512096.html">杨浦区政府报道</a></li>
+</ul>
+<h2>03｜灵生科技（LivSyn Robotics）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>以 <strong>RUDA（Robotics Unified Device Architecture）</strong> 建立统一数据、控制与执行架构，解耦高层决策和底层运控，通过跨本体适配连接模型与异构机器人。Physical Harness 是其适配与运行体系的叙事，闭环覆盖数据获取、训练、部署及反馈。<a href="https://livsynrobotics.com/products/ruda">RUDA 官方介绍</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RUDA</td>
+<td>跨本体接口、数据同步、真机/仿真/遥操作与训练部署评估闭环</td>
+<td>官网产品架构</td>
+</tr>
+<tr>
+<td>PhiAgent</td>
+<td>官网列为具身数据引擎；RUDA 页面同时涵盖多模态推理、任务拆解等能力</td>
+<td>官网存在不同层级描述，具体版本边界需确认</td>
+</tr>
+<tr>
+<td>RoboAgent</td>
+<td>技能编排、运动规划、导航、故障处理和执行反馈</td>
+<td>机器人任务执行/编排智能体</td>
+</tr>
+<tr>
+<td>UMI、EGO、Dex</td>
+<td>夹爪、头环、手套等人本示教数据入口</td>
+<td>数据设备产品</td>
+</tr>
+<tr>
+<td>DataCube、LDP</td>
+<td>端侧同步与质检，数据治理、标注、版本管理</td>
+<td>数据基础设施</td>
+</tr>
+</tbody>
+</table></div>
+<p>产品来源：<a href="https://livsynrobotics.com/products/ruda">RUDA</a>、<a href="https://www.livsynrobotics.com/l1">数据 INFRA 与采训推链路</a>。</p>
+<h3>3. 融资情况</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>披露时间</th>
+<th>轮次与金额</th>
+<th>投资方/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-10</td>
+<td>天使轮，千万级人民币</td>
+<td>天容海色、朗科投资、夸克电力，数据库口径</td>
+</tr>
+<tr>
+<td>2025-12</td>
+<td>Pre-A/Pre-A+ 合计亿元级</td>
+<td>宁波方正、鸿瑞达投资、朗科投资，数据库口径</td>
+</tr>
+<tr>
+<td>2026-10-08</td>
+<td>A 轮，亿元级</td>
+<td>华方资本、道禾长期旗下道禾元启、苏文电能及未具名产业战略投资方</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://m.pedaily.cn/vc/company/711305.html">投资界融资历程</a>、<a href="https://www.36kr.com/p/4016868961980550">36氪 A 轮报道</a>。</p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>报道披露已进入光模块插拔、电池装配等工业场景，并覆盖 3C 质检、物料转运及大组件搬运；柔性物体操作如叠衣仍作为拓展方向。光模块“近 100%”是特定测试条件下的公司口径，不能视为所有工位的长期可靠性。客户具体名称和批量运行数据未充分披露。<a href="https://www.36kr.com/p/4016868961980550">36氪场景报道</a></p>
+<h2>04｜智元机器人（AGIBOT）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>围绕全链路学习组织三阶段：<strong>GO-3 Preview 负责预训练，Genie Evolver 负责后训练，Genie Master 负责部署后的 Agent 执行与改进</strong>。其自进化叙事同时涉及经验/记忆积累和动作策略更新；Agent 框架与本体、模型及训练基础设施配合。<a href="https://cms-tos.agibot.com/manuals/20261029/20261112/AGIBOT-Product-Brochure-ZH-20261029-16f7592ab69b.pdf">智元官方产品手册，2026-10-29版</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genie Master</td>
+<td>具身 Agent 框架，连接判断、执行与反馈，在部署环境积累经验并调整行为</td>
+<td>2026-10 发布；曾宣布年底开源，不能提前等同已开源</td>
+</tr>
+<tr>
+<td>Genie Evolver</td>
+<td>联合真机、物理仿真和世界模型的后训练系统</td>
+<td>已公开技术体系</td>
+</tr>
+<tr>
+<td>GO-3 Preview</td>
+<td>为任务迁移和复杂技能提供具身基座能力</td>
+<td>已发布预览版</td>
+</tr>
+<tr>
+<td>Genie Studio / Genie Sim</td>
+<td>部署工具及仿真、训练评测支持</td>
+<td>产品生态组件</td>
+</tr>
+<tr>
+<td>精灵 G2 / G2 Max</td>
+<td>承载服务及工业操作的本体平台</td>
+<td>已有部署披露</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://cms-tos.agibot.com/manuals/20261029/20261112/AGIBOT-Product-Brochure-ZH-20261029-16f7592ab69b.pdf">官方产品手册</a>、<a href="https://m.jiemian.com/article/15262681.html">创新日开源计划报道，2026-10-29</a>。</p>
+<h3>3. 融资情况</h3>
+<p>已完成多轮 A/B 系列融资。2025 年公开报道包括腾讯领投的新融资、京东及上海具身智能基金参与 B+轮，以及 LG 电子、韩国未来资产等国际产业资本加入。2025 年曾披露 C 轮计划，2026-07 又有启动赴港上市流程的报道；<strong>计划不等于融资已完成或已上市</strong>。本次未确认截至调研日的完整最新轮次与累计金额，不将生态孵化公司的融资并入母公司。<a href="https://m.21jingji.com/article/20250524/herald/b36f22fc4c3e1637f016d978eba18f95.html">21财经 B+轮报道</a>、<a href="https://static.nfnews.com/content/202508/22/c11650609.html?enterColumnId=0%29">南方+产业投资报道</a>、<a href="https://companies.caixin.com/m/2026-07-24/102467799.html">财新，2026-07-24</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<ul>
+<li><strong>Agent 专项验证</strong>：精灵 G2 在便利店进行熟食打包、取货、补货，2026 年 11 月开展连续作业验证。</li>
+<li><strong>产业部署披露</strong>：龙旗工厂平板质检、芯片和 CNC 上下料，G2 Max 面向搬运、拆码垛；另有广州地铁部署报道。</li>
+<li><strong>边界</strong>：本体在客户场景交付，并不证明每台都采用 Genie Master 或已实现无人递归自进化，需要逐项目确认配置。<a href="https://www.ithome.com/1/018/423.htm">框架发布报道</a>、<a href="https://www.jushenhome.com/news_d.php?id=2201">创新日场景汇总</a></li>
+</ul>
+<h2>05｜逐际动力（LimX Dynamics）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>全栈布局本体、大小脑融合与具身 Agentic OS。官方三层架构为 <strong>System 0 全身运动基础模型、System 1 人形 VLA/WAM、System 2 由语言模型和世界模型驱动的 COSA</strong>。重点是把高阶认知、决策和全身运动控制连接起来，在行动过程中持续感知与调整。<a href="https://www.limxdynamics.com/zh/news/BK000063">官方 Pre-IPO 公告</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LimX COSA</td>
+<td>Cognitive OS of Agents，统一调度模型、技能和本体，处理长程移动操作</td>
+<td>2026-01 发布，7 月更新 0.5</td>
+</tr>
+<tr>
+<td>FluxVLA Engine</td>
+<td>标准化 VLA 工程底座，服务模型训练与开发</td>
+<td>2026-04 宣布开源</td>
+</tr>
+<tr>
+<td>LimX Oli</td>
+<td>全尺寸人形平台，承载 COSA 自主认知与移动操作</td>
+<td>已发布、展示长程任务</td>
+</tr>
+<tr>
+<td>TRON 2</td>
+<td>模块化、多形态通用机器人基座，适配不同验证需求</td>
+<td>已发布</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://www.limxdynamics.com/zh/news/BK000056">官方 B 轮公告与产品介绍</a>、<a href="https://www.limxdynamics.com/zh/about">官网里程碑</a>。</p>
+<h3>3. 融资情况</h3>
+<p>2026-02-02 完成 <strong>2 亿美元 B 轮</strong>，包括磊石资本、东方富海、基石等机构，京东、中鼎、光洋、东土等产业投资人，以及尚颀、蔚来资本等老股东。2026-07-14 宣布 <strong>近 2 亿美元 Pre-IPO</strong>，引入 IDG、蓝思、GGG Group/Redstone VC、华山资本、合肥滨湖产发等，官方称过去半年累计约 4 亿美元。Pre-IPO 是轮次名称，不表示已上市。<a href="https://www.limxdynamics.com/zh/news/BK000056">B 轮官方公告</a>、<a href="https://www.limxdynamics.com/zh/news/BK000063">Pre-IPO 官方公告</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>现有证据包括 Oli 全自主捡网球和长程移动操作演示，与上汽北京共建具身智能联合实验室，以及面向全球开发者与行业用户的基座平台。未来计划扩大自主机器人部署；已售本体数量、搭载 COSA 的生产任务数量和付费运行时长需分别核验。<a href="https://www.limxdynamics.com/zh/about">官网发展历程</a></p>
+<h2>06｜星尘智能（Astribot）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>核心理念是 <strong>Design for AI</strong>，将 AI 模型、具身 OS 和绳驱本体共同设计；以 Lumo 基座模型与 DuoCore 快慢系统兼顾任务理解及实时控制。路线覆盖模型、运行平台、操作性能与人机交互，而非只有 OS。<a href="https://www.astribot.com/">公司官网</a>、<a href="https://wrc.cie.org.cn/expo/company/441.html">企业 WRC 展商资料</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astribot OS（AOS）</td>
+<td>机器人应用开发平台；活动资料称将感知、移动、操作、交互封装为可调用技能</td>
+<td>已举办应用开发及真机验证活动；开放范围需询价/确认</td>
+</tr>
+<tr>
+<td>Lumo / DuoCore</td>
+<td>基座模型与快慢系统部署框架</td>
+<td>企业公开技术体系</td>
+</tr>
+<tr>
+<td>CoMind / Be My Eye</td>
+<td>多机器人按任务共享有效观测信息，辅助协同决策和动作生成</td>
+<td>官方研究成果</td>
+</tr>
+<tr>
+<td>Astribot S1 / T1</td>
+<td>绳驱机器人，分别承载操作应用和开放开发场景</td>
+<td>已发布硬件</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://wrc.cie.org.cn/expo/company/441.html">WRC 企业资料</a>、<a href="https://www.astribot.com/AI/CoMind/">CoMind 官方页</a>、<a href="https://www.robothot.com/astribot-opens-robot-app-development-to-non-specialists-with-shenzhen-hackathon">AOS 黑客松报道，2026-10-28</a>。AOS 的详细 API、运行时架构，本次未取得公开技术文档。</p>
+<h3>3. 融资情况</h3>
+<p>2026-06 披露 B 轮系列融资，深圳发改委转载报道采用“三个月累计超 10 亿元、估值破百亿”口径；财务顾问港交所公告对其协助完成的 B 轮交易使用“数亿元”，可能对应交易范围不同。2026-10 披露 <strong>10 亿元 B+轮</strong>，投控东海领投，洪泰、光华阳光管理基金、善恒等跟投，先沐追加，投后估值 150 亿元。两种 B 轮口径不重复计总额。<a href="https://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/mqfc/myqyfzdt/content/post_12839260.html">深圳发改委</a>、<a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0603/2026060300210_c.pdf">财务顾问公告</a>、<a href="https://finance.eastmoney.com/a/202610143895185721.html">B+轮报道</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>企业披露覆盖科研教育、商业服务、文娱演出和工业应用。AOS 黑客松验证了从应用构建到真机运行的开发链路，但比赛应用不等于正式商业客户。对于操作类交付，还应区分遥操作、人机协作和自主模型执行，不能用硬件交付替代 Agent 自主运行规模。<a href="https://wrc.cie.org.cn/expo/company/441.html">企业展商资料</a>、<a href="https://www.robothot.com/astribot-opens-robot-app-development-to-non-specialists-with-shenzhen-hackathon">AOS 活动报道</a></p>
+<h2>07｜星衍智能（StellarEdge）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>公司对外提出 <strong>PRITH（Physical Running-time Intelligence Through Harness）</strong>，以通用推理、物理运行时、底层动作模型协同实现 Physical RSI。其 Auriga 项目具体体现为：持续模型会话根据执行反馈修订计划，所有物理动作通过统一执行网关，并留下可回放证据。<a href="https://m.sohu.com/a/1106802123_115035">公司融资访谈式报道，2026-11-26</a>、<a href="https://auriga.stelledge.com/">Auriga 官方项目</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auriga</td>
+<td>任务无关的具身 Agent Harness，组织观测、工具调用、行动和失败后的在线调整</td>
+<td>有项目页、报告、代码和评测记录</td>
+</tr>
+<tr>
+<td>PRITH / Physical Harness</td>
+<td>更上层的系统路线与运行接口，不宜直接视作独立 SKU</td>
+<td>技术路线</td>
+</tr>
+<tr>
+<td>StellaVLA</td>
+<td>具身操作策略模型，报道提到泛化与扰动评测</td>
+<td>公开研究报道；本次未进一步确认完整产品授权方式</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://auriga.stelledge.com/">Auriga 项目页</a>、<a href="https://robot.ofweek.com/2026-11/ART-8321202-8420-30713669.html">StellaVLA 与系统介绍</a>。Auriga 项目页的 57.7% 是<strong>维度等权成功率</strong>，按全部测试局直接汇总为 55.17%；不能混为一个指标。</p>
+<h3>3. 融资情况</h3>
+<p>2026 年 11 月报道完成<strong>数千万元人民币种子轮</strong>，纳川资本投资，丰禾资本担任长期财务顾问。不同报道的宣布日写为 11 月 24 日或 26 日，本报告视为同一事件，具体交割日期未披露。<a href="https://m.sohu.com/a/1106802123_115035">亿欧报道</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>以海外仓储订单拣选为切入点，期望在高频作业中积累可复用经验。当前可直接查验的技术证据以公开项目、仿真任务和评测记录为主；未确认具名海外付费客户、连续运营时长或部署台数。<a href="https://m.sohu.com/a/1106802123_115035">融资与商业方向报道</a>、<a href="https://auriga.stelledge.com/">Auriga 项目</a></p>
+<h2>08｜欧拉万象（Ola Dimensions）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>公司用 <strong>Real-World RSI</strong> 描述真实任务反馈推动能力改进，模型方向为 <strong>Action-Native Foundation Model</strong>。联合研究成果 <strong>UniWAM</strong> 将物理语义理解、未来视觉预测和动作生成放入统一 MoT 架构，并联合利用机器人、人类第一视角和视觉问答数据。<a href="https://github.com/UniWAM/UniWAM">UniWAM 官方仓库</a>、<a href="https://pitchhub.36kr.com/project/3778123832587139">36氪公司资料及融资披露</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UniWAM</td>
+<td>将推理器、世界生成器、动作预测器连接，作为具身操作模型基础</td>
+<td>代码、训练及部分模型权重已公开</td>
+</tr>
+<tr>
+<td>OLA-Sem / OLA-Geo</td>
+<td>分别强调语义与空间几何能力，是其模型路线的阶段成果</td>
+<td>已有研究发布报道</td>
+</tr>
+<tr>
+<td>家庭机器人</td>
+<td>移动底盘＋双臂，面向基础家务及个性化技能养成</td>
+<td>创客共创、样机迭代阶段报道</td>
+</tr>
+<tr>
+<td>Real-World RSI 系统</td>
+<td>把执行失败和经验用于后续模型/系统改进</td>
+<td>长期体系，未确认单独在售平台</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://github.com/UniWAM/UniWAM">官方仓库</a>、<a href="https://www.leaderobot.com/news/10219">产品及创客进展报道</a>。仓库明确当前版本不包含部分真实世界推理链路，<strong>开源模型不等于整套家庭机器人系统开源</strong>。</p>
+<h3>3. 融资情况</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>披露时间</th>
+<th>轮次与金额</th>
+<th>主要投资方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-04</td>
+<td>种子轮，数千万元</td>
+<td>五源资本、高瓴创投</td>
+</tr>
+<tr>
+<td>2026-05</td>
+<td>种子+轮，数亿元，数据库口径</td>
+<td>招商局创投、赛富、九合、拙朴、百度风投等</td>
+</tr>
+<tr>
+<td>2026-06</td>
+<td>天使轮，官方地方报道为超亿元</td>
+<td>具体机构见项目记录；不同数据库金额表述不一</td>
+</tr>
+<tr>
+<td>2026-10</td>
+<td>天使+轮，数亿元</td>
+<td>诚元祥、芯能、锡洲国际、拓邦、弘毅等</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://pitchhub.36kr.com/project/3778123832587139">36氪融资记录</a>、<a href="https://qh.sz.gov.cn/gkmlpt/content/12/12847/post_12847406.html">前海管理局，2026-06-17</a>。不把“四轮”推算成精确累计金额。</p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>长期面向家庭服务，早期通过 Maker/创客用户共创，让机器人逐步适应个体家庭任务。目前证据包括模型实验、样机及体验官计划，未确认普通消费者大规模交付及稳定付费运营。<a href="https://www.leaderobot.com/news/10219">产品路径报道</a></p>
+<h2>09｜初光跃迁（Simate）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>主张 <strong>AI for Physical AI</strong>：不仅提升机器人策略，也用 AI 改进物理智能研发流程。当前官网将系统明确分为平台、模型和 AI 科学家三部分，连接任务定义、学习、实验、部署与证据回流；Physical RSI 是长期改进方向。<a href="https://mate-robot.cn/">Simate 官方网站</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sinfra</td>
+<td>数据、训练、仿真、算力、部署及实验记录一体化；展示 Agent 辅助配置和监控训练</td>
+<td>官网标注 in development，部分页面交互为演示</td>
+</tr>
+<tr>
+<td>Sipai</td>
+<td>学习机器人行为的模型系统</td>
+<td>官网展示模型与评测入口</td>
+</tr>
+<tr>
+<td>Simate-beta</td>
+<td>早期通用物理快系统/策略模型名称</td>
+<td>研究版本；不能直接等同当前 Sipai 全部能力</td>
+</tr>
+<tr>
+<td>RoboScientist</td>
+<td>根据实验、对照和证据支持下一轮研究</td>
+<td>research preview</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://mate-robot.cn/">官网</a>、<a href="https://mate-robot.cn/sifra/">Sinfra 工作流</a>、<a href="https://mate-robot.cn/research/sinfra/">Sinfra Agent 演示说明</a>、<a href="https://www.xenserobotics.com/zh/article/387/detail/52">合作方对早期模型的介绍</a>。<strong>页面训练曲线、成本节省和聊天交互明确含示例，不应写成客户实测成果。</strong></p>
+<h3>3. 融资情况</h3>
+<p>2026 年 10 月公开资料记录<strong>数亿元种子轮</strong>，投资方包括辰韬、小米、百度风投、芯禾等。具体金额、各轮交割和估值没有可靠精确披露；个别文章把种子轮、工商入股和多轮融资混述，本报告采用有机构名单的种子轮口径。<a href="https://vc.pedaily.cn/company/903892.html">投资界</a>、<a href="https://pitchhub.36kr.com/project/4024431024792705">36氪项目资料</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>面向机器人研发团队的训练、实验、仿真和部署流程，官网展示套环等仿真/真机任务。媒体称 AutoResearch 向高校内测，但其与当前 RoboScientist 的名称和版本关系需确认。未查到可验证的规模商业客户案例或整机批量交付数据。<a href="https://mate-robot.cn/">官网演示与阶段</a>、<a href="https://pitchhub.36kr.com/project/4024431024792705">36氪内测描述</a></p>
+<h2>10｜诺因智能（KNOWIN）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>以 <strong>GLOW 生成式具身大模型体系</strong>和家庭机器人做全栈协同，连接经验生成、环境理解、任务决策、动作执行及反馈。KnowinAgent 被官方明确称为 Harness/任务运行时；官网 2026 年 11 月更新还描述了从练习过程反思并修订操作程序的能力。<a href="https://knowinai.com/tech.html">GLOW 官方技术页</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KnowinDream</td>
+<td>扩展训练经验和数据覆盖</td>
+<td>GLOW 内部模块</td>
+</tr>
+<tr>
+<td>KnowinWorld</td>
+<td>空间结构和物体交互建模</td>
+<td>GLOW 内部模块</td>
+</tr>
+<tr>
+<td>KnowinBrain</td>
+<td>场景理解、任务规划和策略生成</td>
+<td>GLOW 内部模块</td>
+</tr>
+<tr>
+<td>KnowinAct</td>
+<td>将策略转为连续动作</td>
+<td>GLOW 内部模块</td>
+</tr>
+<tr>
+<td>KnowinAgent</td>
+<td>全局调度、上下文管理、失败恢复与程序改进</td>
+<td>技术页和评测更新已公开</td>
+</tr>
+<tr>
+<td>KNOWIN-X1</td>
+<td>折叠双臂家庭机器人，承载家务和互动能力</td>
+<td>已展示，工程验证/量产准备</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://knowinai.com/tech.html">官方技术页</a>、<a href="https://finance.eastmoney.com/a/202608103836635114.html">五模块介绍</a>、<a href="https://knowinai.com/">X1 官网</a>。五个模型/系统模块不应计作五款已独立销售的产品。</p>
+<h3>3. 融资情况</h3>
+<p>2026-08-10 披露 <strong>5 亿元天使++轮</strong>，经纬领投，红点、商汤国香、华登科技、L2F 跟投。2026-09-29 再披露<strong>数亿元天使+++轮</strong>，京东相关基金领投，正心谷、南山战新投、华登投资跟投；公司称累计五轮、融资超 10 亿元。后者已包含前序资金，不再次相加。<a href="https://finance.eastmoney.com/a/202608103836635114.html">8月融资报道</a>、<a href="https://finance.sina.com.cn/roll/2026-09-29/doc-initnfqm6149853.shtml">9月融资报道</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>目标包括家务协作、收纳、陪伴和咖啡等生活任务；已展示一次示范学习浇水、开盒收纳的真机效果。2026 年 9 月报道规划 2027 年第一季度推进发布与量产，因此当前应记为演示和工程准备，不记为规模家庭交付。<a href="https://knowinai.com/">X1 官网</a>、<a href="https://finance.sina.com.cn/roll/2026-09-29/doc-initnfqm6149853.shtml">产品进度报道</a></p>
+<h2>11｜SeeAct AI（观行智能，穆尧创业公司）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>强调 <strong>Experience Scaling 与奖励驱动的递归自我改进</strong>：上层 Agent 规划并管理经验，底层策略作为技能执行；交互结果既可更新记忆，也可训练策略。依据是创始人直接访谈，尚非完整产品技术白皮书。<a href="https://www.leiphone.com/category/ai/k1XGdu6w3n7xGgKB.html">穆尧访谈，2026-09-24</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>端侧软硬一体方案</td>
+<td>算力平台＋World/Policy/Reward Model＋Agent System，可采用工控机形态交付</td>
+<td>创始人描述的产品方向，型号与销售状态未确认</td>
+</tr>
+<tr>
+<td>可持续改进的策略系统</td>
+<td>部署后针对用户场景自主探索、评价和学习</td>
+<td>研发目标</td>
+</tr>
+</tbody>
+</table></div>
+<p>RoboTwin、RoboClaw 等是创始人研究背景及合作成果，不直接归为公司独占商业产品。<a href="https://www.jnexpert.com/article/detail?id=35805">访谈转载</a></p>
+<h3>3. 融资情况</h3>
+<p>截至本次检索，<strong>未查到可可靠确认的融资轮次、金额、投资方和估值</strong>。不依据创始人学术背景或论坛出席推定融资状态。</p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>创始人选择工业作为优先验证方向，理由是节拍和成败评价较明确；远期扩展家庭、商超、餐饮和酒店。“约 48 小时达到用户可用状态”是目标，未找到具名客户验收证据。<a href="https://m.leiphone.com/category/ai/k1XGdu6w3n7xGgKB.html">创始人访谈</a></p>
+<h2>12｜索塔无界（SOTA）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>官网强调以<strong>原生 4D 大脑</strong>驱动真实物理智能，以明确商业场景组织模型、数据和部署闭环。近期公司介绍提出 SOTA-Agent 将端侧模型、Harness、Skills 整合，连接认知、操作和运控；中长期发展 WLA4D 世界—语言—动作模型。<a href="https://sotabot.ai/">索塔官网</a>、<a href="https://api3.cls.cn/share/article/2546903?app=stib&amp;os=ios&amp;sv=230">融资发布中的公司技术介绍</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SotaMind / 原生4D模型</td>
+<td>端侧理解与具身操作基础</td>
+<td>官网栏目；详细模型文档未确认</td>
+</tr>
+<tr>
+<td>SOTA-Agent / SotaAgent</td>
+<td>端侧任务与技能组织、模型和执行系统协同</td>
+<td>公司公开产品体系</td>
+</tr>
+<tr>
+<td>SotaData / SOTA-EGO4D</td>
+<td>场景操作数据管线及商超 4D 数据集</td>
+<td>已有发布报道；开放使用范围未确认</td>
+</tr>
+<tr>
+<td>智能工位方案</td>
+<td>围绕具体商超工序集成模型、机器人和交付服务</td>
+<td>欧洲场景验证</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://sotabot.ai/">官网</a>、<a href="https://www.gasgoo.com/apps/e060bad9eca91db7f01403fc7120041f/robot/news/70479595-seeds-%E7%B4%A2%E5%A1%94%E6%97%A0%E7%95%8C%E5%AE%8C%E6%88%90%E6%95%B0%E5%8D%83%E4%B8%87%E5%85%83%E8%9E%8D%E8%B5%84/">盖世汽车产品与合作报道</a>。早期采访的 Physica-Claw 与当前 SOTA-Agent 的版本关系未明确，不重复当作独立销售产品。</p>
+<h3>3. 融资情况</h3>
+<p>2026-11-27 披露<strong>数千万元天使轮</strong>，旭珂投资（K-Capital）、浦东创投、林洋与君参与，资金用于研发与商业部署。有数据库把相同机构组合记为 8 月事件；缺少两次交易证据，因此不重复计算。<a href="https://www.thepaper.cn/newsDetail_forward_34576679">澎湃新闻</a>、<a href="https://www.taibo.cn/company/122204">早期日期记录</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>已披露与一家欧洲头部商超集团达成合作，首个验证场景在商超后台，逐步拓展理货、补货等工序。三年部署超千台是未来计划；客户名称、首批验收数量和付费运行指标未公开。早期 POC 意向与后续合作进展应按时间区分。<a href="https://sotabot.ai/">官网合作自述</a>、<a href="https://www.thepaper.cn/newsDetail_forward_34576679">澎湃融资与部署报道</a></p>
+<h2>13｜超维动力（Kinetix AI / KAI）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>采取全栈具身基础模型路线，以高拟人身体、交互方式和人类经验构建机器人学习体系。核心闭环是人类数据进入 AI 基础设施，训练世界模型与动作能力，再由机器人真实执行反馈推动迭代。<a href="https://www.kinetixai.tech/en">公司官网</a>、<a href="https://www.xinhuanet.com/finance/20260911/4d078d9b78244448916213c1887f0241/c.html">新华网融资与技术介绍</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KAI World Model</td>
+<td>机器人世界建模及行动能力基础</td>
+<td>已发布</td>
+</tr>
+<tr>
+<td>KAI Embodied AI Infra</td>
+<td>具身模型研发和数据处理基础设施</td>
+<td>官网体系；商业许可未确认</td>
+</tr>
+<tr>
+<td>KAI Halo Lite / Ego Data</td>
+<td>第一视角、多模态数据采集入口及学习数据</td>
+<td>采集硬件已有交付报道</td>
+</tr>
+<tr>
+<td>KAI Hand</td>
+<td>仿人灵巧手，支持精细操作</td>
+<td>已开售和交付报道</td>
+</tr>
+<tr>
+<td>KAI Bot</td>
+<td>高拟人人形本体，承担模型真实执行</td>
+<td>已发布，规模交付未确认</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://www.kinetixai.tech/en">官网</a>、<a href="https://www.iitime.com.cn/html/10201/10592542.htm">产品矩阵与交付报道</a>。本次未找到独立命名的 Agent OS/Harness 产品，不能把 World Model 或 Infra 自动等同为 Agent 系统。</p>
+<h3>3. 融资情况</h3>
+<p>2026-09-11 披露完成<strong>超 5 亿元人民币天使+轮系列融资</strong>，祥峰资本、方广资本、万石资本等参与，资金用于数据、模型和本体迭代。保留“系列融资”口径，不推算为单次交割，也未确认累计总额或估值。<a href="https://www.xinhuanet.com/finance/20260911/4d078d9b78244448916213c1887f0241/c.html">新华网</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>官网覆盖家庭、工厂、餐饮酒店和商店，属于目标场景。较明确的商业进度是灵巧手和采集头环对产业客户交付；该证据不等于 KAI Bot 已在上述场景大规模自主工作。客户名单及整机经营数据未确认。<a href="https://www.kinetixai.tech/en">官网场景</a>、<a href="https://www.iitime.com.cn/html/10201/10592542.htm">硬件交付报道</a></p>
+<h2>14｜日冕开物（RIMBOT）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>官网定位为物理世界基础模型与解决方案公司。联合创始人钟元鑫在访谈中进一步强调分层：高层通识推理接入通用大模型和 Harness，公司重点突破 <strong>System 1 接触交互与精细操作、System 0 运控</strong>，利用工业场景的明确反馈做后训练和 Physical RSI 验证。<a href="https://rimbot.com/">官网</a>、<a href="https://test.42how.com/article/f5fbd8f7-da45-43c3-81f4-929b3c72ac25">钟元鑫直接访谈</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LaMPA</td>
+<td>自研世界模型，融资报道中的主要研发方向</td>
+<td>已披露名称；本次未取得完整官方论文，具体架构不作确定断言</td>
+</tr>
+<tr>
+<td>超级工站</td>
+<td>结合感知、决策、操作及现场数据反馈的工业具身方案</td>
+<td>与远图公开 POC</td>
+</tr>
+<tr>
+<td>数据采集治理与训练体系</td>
+<td>围绕工业真实操作建立数据资产，支持模型迭代</td>
+<td>联合实验室建设方向</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://www.zhangtongshe.com/article/detail?id=102329">融资报道</a>、<a href="https://sdxw.iqilu.com/share/YS0yMS0xNzM5OTkwMQ.html">远图×日冕联合发布活动报道</a>。未发现已独立对外销售、具有完整文档的 Agent OS 产品。</p>
+<h3>3. 融资情况</h3>
+<p>2026-07-17 报道完成<strong>连续两轮种子轮、合计数亿元人民币</strong>，鼎峰科创、远图未来、百度风投、沃衍资本、武岳峰科创、万林国际共同参与。报道还称新融资在交割中，不能视为已完成。不同数据库的 3 月、7 月记录可能反映分轮或公告时差，不另行叠加。<a href="https://www.zhangtongshe.com/article/detail?id=102329">张通社</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>2026-09-16 与远图在东莞发布服务器制造“超级工站”POC并成立联合实验室，展示板卡测试上下料、换料与异常物料处理。地方报道引述特定任务成功率超 99%；创始人访谈同时说明仍有人配合，量产还需压力测试、稳定性和并线验证。2027 百台、2030 万台属于规划。<a href="https://www.cnbayarea.org.cn/city/dongguan/zxdt/content/post_1339068.html">粤港澳大湾区门户报道</a>、<a href="https://test.42how.com/article/f5fbd8f7-da45-43c3-81f4-929b3c72ac25">技术负责人访谈</a></p>
+<h2>15｜六角未来（HexaFuture）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>核心方向为 <strong>Physical Coding</strong>：用通用模型写、调用、验证机器人工具，让执行反馈转化为可保留的代码或技能。URAI 研究采用编程 Agent 改进工具、执行 Agent 选择工具的分工；基础模型权重可保持不变，自进化发生在工具和执行策略层面。<a href="https://hexafuture.ai/blog/urai/">URAI 官方研究介绍</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URAI</td>
+<td>Universal Robot–Agent Interface，统一工具接口及机器人执行能力</td>
+<td>研究成果</td>
+</tr>
+<tr>
+<td>HexaShell-Preview</td>
+<td>用薄命令行接口连接 Coding Agent 与机器人；回合间诊断、修复并测试工具</td>
+<td>公开报告、代码与官方隐藏种子评测</td>
+</tr>
+<tr>
+<td>HexaShell 通用版</td>
+<td>共享机器人 API、Python 执行循环、感知几何与沙箱，适配不同仿真器和真机</td>
+<td>2026-11 官方研究发布</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://hexafuture.ai/blog/hexashell/">Preview 官方页</a>、<a href="https://hexafuture.ai/blog/hexashell-universal/">通用版官方页</a>。<strong>版本机制不同</strong>：通用版保留共享固定工具，任务经验可写入短篇自然语言技能；不应把所有版本都描述为运行时自动重写工具。</p>
+<h3>3. 融资情况</h3>
+<p>投资界记录北京六角未来科技有限公司于 <strong>2026-07-27 完成天使轮</strong>，真知创投、百度风投参与，金额未披露。该信息属于数据库记录，本次未找到同等详细的公司或投资方公告，置信度低于有交易公告佐证的融资事件。<a href="https://vc.pedaily.cn/company/903630.html">投资界公司与融资记录</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>现有证据以机器人研究、仿真基准和双臂真实操作实验为主。通用版报告包含整理、堆叠、分类和放置等真机任务，作者报告 90 次中成功 76 次；这是有限实验，不是客户 SLA。Preview 的官方榜单结果、通用版作者自测和真机试验不可混用。未查到具名工业客户批量交付。<a href="https://hexafuture.ai/blog/hexashell/">Preview 评测边界</a>、<a href="https://hexafuture.ai/blog/hexashell-universal/">通用版实验与局限</a></p>
+<h2>16｜Manifold AI（流形空间）</h2>
+<h3>1. 如何描述技术路线</h3>
+<p>以世界模型作为物理 AI 基础，先学习行动如何改变环境，再转为机器人策略。<strong>WorldScape</strong> 支持移动和操作交互的实时视觉预测；<strong>WorldScape Policy</strong> 将世界模型与动作专家连接，统一建模视觉、深度与连续动作。后续进一步引入记忆、上下文学习及 <strong>R²SI（Recursive Robot Self-Improvement）</strong>。<a href="https://manifoldai.cn/assets/file/WorldScape.pdf">官方 WorldScape 报告</a>、<a href="https://manifoldai.cn/assets/file/WorldScapePolicy.pdf">官方 Policy 报告</a>、<a href="https://manifoldai.cn/index.html">官网研究时间线</a></p>
+<h3>2. Agent 产品矩阵与功能</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>产品/体系</th>
+<th>功能与定位</th>
+<th>公开阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WorldScape / v2</td>
+<td>交互式世界模型；v2 开源 MoE 训练框架、面向异构动作控制</td>
+<td>研究发布及部分开源</td>
+</tr>
+<tr>
+<td>WorldScape Policy / v2</td>
+<td>从世界预测走向机器人控制；v2 强调记忆和上下文学习</td>
+<td>技术报告与演示</td>
+</tr>
+<tr>
+<td>WorldScape R²SI</td>
+<td>面向机器人递归改进的系统研究</td>
+<td>2026-10 官网发布</td>
+</tr>
+<tr>
+<td>WorldArena</td>
+<td>世界模型评测平台</td>
+<td>公开评测基础设施，不等同执行 Agent</td>
+</tr>
+<tr>
+<td>RoboScape / AirScape</td>
+<td>分别面向机器人及空中智能体的世界模型研究</td>
+<td>学术/研究成果</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源：<a href="https://manifoldai.cn/index.html">官方研究时间线与项目入口</a>、<a href="https://manifoldai.cn/assets/file/WorldScapePolicy.pdf">WorldScape Policy 技术报告</a>。上述研究模块是否均提供商业授权、API 或独立产品，目前未确认。</p>
+<h3>3. 融资情况</h3>
+<p>2026-03-04 宣布<strong>近 2 亿元 Pre-A</strong>，华控基金、锡创投联合领投，达泰跟投，君联、同创伟业、英诺等老股东追加。2026-06-18 披露新一轮<strong>数亿元</strong>，国新基金、毅峰资本、北汽产投、芯能创投等加入；报道口径为成立一年完成六轮、<strong>Pre-A 阶段累计近 10 亿元</strong>。不同媒体使用 Pre-A+、Pre-A++ 等名称，本报告保留“新一轮”，不把阶段累计与单轮相加。<a href="https://m.chinaventure.com.cn/news/114-20260304-390332.html">投中网3月融资</a>、<a href="https://www.caixin.com/2026-06-18/102455446.html">财新6月融资</a></p>
+<h3>4. 目标场景或已落地场景</h3>
+<p>官网面向机器人和 XR 等物理 AI 硬件；融资报道列电商物流、3C、汽车制造及 MR 泛娱乐为拓展方向。技术报告有双臂操作实验和任务泛化验证，但本次未确认具名客户、正式产线数量及商业收入。榜单领先应附版本、日期和协议，不写成持续领先或商业成熟度证明。<a href="https://manifoldai.cn/index.html">官网</a>、<a href="https://manifoldai.cn/assets/file/WorldScapePolicy.pdf">官方 Policy 实验</a>、<a href="https://pdf.dfcfw.com/pdf/H3_AP202606211823711439_1.pdf?1782072598000.pdf=">应用方向报道</a></p>
+<h2>跨公司比较：这些技术名词分别指什么</h2>
+<p>下表为研究归纳，不是各公司认可的统一行业分类；同一家公司可以跨多层布局。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比较层</th>
+<th>核心问题</th>
+<th>本名单中的代表</th>
+<th>调研时应看的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行系统 / Harness</td>
+<td>模型如何可靠地调用设备、管理任务、观察失败并恢复？</td>
+<td>拉格朗日、灵生、逐际、星衍、索塔、诺因</td>
+<td>接口、任务状态、异常恢复、版本部署、跨本体迁移</td>
+</tr>
+<tr>
+<td>Agent 与工具/记忆演化</td>
+<td>如何把失败转成下次可用的程序、技能或经验？</td>
+<td>六角未来、观行、智元、诺因</td>
+<td>改进前后对照、冻结测试、跨任务迁移、是否仍需人工编辑</td>
+</tr>
+<tr>
+<td>模型与动作学习</td>
+<td>语义、世界预测和动作如何共同学习？</td>
+<td>墨奇、欧拉、Manifold、超维、日冕</td>
+<td>模型架构、训练数据、任务泛化、真实接触控制表现</td>
+</tr>
+<tr>
+<td>研发自动化</td>
+<td>AI 能否帮助提出实验、训练、评价和迭代？</td>
+<td>初光跃迁、拉格朗日、智元</td>
+<td>是否启动真实作业、可复现实验、成本与效果记录</td>
+</tr>
+<tr>
+<td>应用开发生态</td>
+<td>第三方能否快速组合机器人技能和发布应用？</td>
+<td>星尘、逐际、智元</td>
+<td>SDK、技能接口、实际开发者案例、真机部署与维护成本</td>
+</tr>
+</tbody>
+</table></div>
+<p>判断“自进化”时，应分别追问：改的是提示词/记忆、工具代码、任务策略权重，还是训练研发流程；是在单次任务中恢复，还是跨任务持续积累；改进由谁评价，是否经过独立测试再进入生产。仅使用 RSI、Agentic OS 或 Physical Harness 名称不足以回答这些问题。</p>
+<h2>仍需补证的重点</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>公司/问题</th>
+<th>当前缺口</th>
+<th>最有价值的补充材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拉格朗日融资</td>
+<td>A轮/天使轮及投资方存在冲突</td>
+<td>公司或投资方原始融资公告</td>
+</tr>
+<tr>
+<td>SeeAct AI</td>
+<td>融资、产品型号、付费客户未确认</td>
+<td>公司介绍、产品手册、交易公告、客户验收</td>
+</tr>
+<tr>
+<td>六角未来融资</td>
+<td>目前主要依赖数据库</td>
+<td>投资方或公司公告</td>
+</tr>
+<tr>
+<td>智元融资</td>
+<td>最新完整母公司融资总额未确认</td>
+<td>当前股权/融资公告；区分母公司与孵化公司</td>
+</tr>
+<tr>
+<td>星尘 B轮</td>
+<td>单笔交易和阶段系列融资范围不同</td>
+<td>对应各笔交割的公告与范围</td>
+</tr>
+<tr>
+<td>星衍、索塔出海</td>
+<td>具名客户、验收数量和经营指标不足</td>
+<td>客户侧确认、合同范围及连续运营数据</td>
+</tr>
+<tr>
+<td>家庭机器人各公司</td>
+<td>演示、试用与量产交付易混淆</td>
+<td>发货数量、退货/售后、家庭长期运行统计</td>
+</tr>
+<tr>
+<td>全部公司自进化</td>
+<td>跨任务可持续提升缺少统一验证</td>
+<td>基线、冻结评测、人工干预率、失败恢复率和单位部署成本</td>
+</tr>
+</tbody>
+</table></div>
+<p>本文为公开资料研究；所有链接访问于 2026-12-01。没有把“未找到”改写成“没有”，也没有将融资、榜单、演示和交付数量作为同一种成熟度指标。</p>
+</main>
+</body>
+</html>

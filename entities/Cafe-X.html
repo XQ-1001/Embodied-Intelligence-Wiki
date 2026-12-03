@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe X — 具身智能Wiki</title>
+<style>
+  :root { --bg: #ffffff; --text: #202122; --link: #0645ad; --link-visited: #0b0080; --border: #a2a9b1; --infobox-bg: #f9f9f9; --heading: #000000; --toc-bg: #f8f9fa; --toc-border: #a2a9b1; --table-stripe: #f8f9fa; --table-header: #eaecf0; --accent: #1a3a5c; }
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, '微软雅黑', 'Microsoft YaHei', 'Segoe UI', sans-serif; font-size: 0.875rem; line-height: 1.6; color: var(--text); background: #f6f6f6; }
+  .page-container { max-width: 1200px; margin: 0 auto; padding: 0; }
+  .top-nav { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 8px 20px; font-size: 0.8rem; color: #54595d; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 200; }
+  .top-nav a { color: var(--link); text-decoration: none; }
+  .top-nav a:hover { text-decoration: underline; }
+  .top-nav .breadcrumb-sep { color: #a2a9b1; }
+  .wiki-header { background: #fff; border-bottom: 1px solid #c8ccd1; padding: 24px 20px 8px; }
+  .wiki-header h1 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.8rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 6px; margin-bottom: 4px; }
+  .wiki-header .subtitle { font-size: 0.85rem; color: #54595d; font-style: italic; }
+  .wiki-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "toc article"; gap: 0; background: #fff; min-height: 100vh; }
+  .toc-nav { grid-area: toc; padding: 20px 12px 40px 16px; border-right: 1px solid #eaecf0; background: var(--toc-bg); position: sticky; top: 48px; height: calc(100vh - 48px); overflow-y: auto; font-size: 0.8rem; }
+  .toc-nav .toc-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: #1a3a5c; }
+  .toc-nav ul { list-style: none; padding-left: 0; }
+  .toc-nav li { margin: 2px 0; }
+  .toc-nav a { color: var(--link); text-decoration: none; display: block; padding: 1px 0; }
+  .toc-nav a:hover { text-decoration: underline; }
+  .toc-nav a.active { color: #1a3a5c; font-weight: 700; }
+  .toc-nav .toc-lvl2 { font-weight: 600; }
+  .toc-nav .toc-lvl3 { padding-left: 14px; font-size: 0.78rem; }
+  .toc-nav .toc-lvl4 { padding-left: 14px; font-size: 0.74rem; color: #54595d; }
+  .wiki-article { grid-area: article; padding: 20px 28px 40px 24px; min-width: 0; }
+  .infobox { float: right; width: 280px; margin: 0 0 20px 24px; border: 1px solid #ccc; background: #f9f9f9; border-radius: 4px; font-size: 0.78rem; line-height: 1.45; shape-outside: margin-box; }
+  .infobox-title { background: var(--accent); color: #fff; text-align: center; padding: 6px 8px; font-size: 0.95rem; font-weight: 700; border-radius: 4px 4px 0 0; }
+  .ib-row { display: flex; border-top: 1px solid #ddd; }
+  .ib-label { width: 40%; padding: 3px 6px; font-weight: 600; background: #eaf3f8; color: #1a3a5c; font-size: 0.74rem; }
+  .ib-value { width: 60%; padding: 3px 6px; font-size: 0.74rem; }
+  .ib-section { background: var(--accent); color: #fff; text-align: center; padding: 3px 8px; font-weight: 700; font-size: 0.76rem; border-top: 1px solid var(--border); }
+  h2 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 400; color: var(--heading); border-bottom: 1px solid #a2a9b1; padding-bottom: 4px; margin: 28px 0 12px; }
+  h3 { font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.1rem; font-weight: 600; color: #1a3a5c; margin: 20px 0 10px; }
+  h4 { font-size: 0.95rem; font-weight: 600; color: #333; margin: 14px 0 6px; }
+  p { margin: 8px 0; }
+  .article-intro { font-size: 0.92rem; color: #333; line-height: 1.8; margin-bottom: 16px; }
+  .wiki-article ul { padding-left: 1.6em; margin: 8px 0; }
+  .wiki-article li { margin: 3px 0; line-height: 1.7; }
+  .wikitable { border-collapse: collapse; margin: 12px 0; font-size: 0.84rem; width: 100%; border: 1px solid #a2a9b1; }
+  .wikitable.infotable { width: auto; min-width: 320px; }
+  .table-wrapper { overflow: hidden; }
+  .wikitable td:first-child, .wikitable th:first-child { white-space: nowrap; }
+  .wikitable th { background: var(--table-header); border: 1px solid #a2a9b1; padding: 5px 8px; text-align: center; font-weight: 600; }
+  .wikitable td { border: 1px solid #a2a9b1; padding: 4px 8px; vertical-align: top; }
+  .wikitable tr:nth-child(even) { background: var(--table-stripe); }
+  .tag { display: inline-block; background: #eaf3f8; color: #1a3a5c; padding: 1px 6px; border-radius: 3px; font-size: 0.78rem; margin: 1px 2px; border: 1px solid #c8d9e8; }
+  .tag-info { background: #e8f0fe; color: #1a5096; border-color: #b8d4f0; }
+  .tag-warn { background: #fef6e7; color: #7a5d00; border-color: #e8d5a0; }
+  .callout { border-left: 4px solid #1a3a5c; background: #f0f4f8; padding: 10px 14px; margin: 12px 0; font-size: 0.85rem; }
+  .callout-title { font-weight: 700; color: #1a3a5c; margin-bottom: 4px; }
+  .analysis-block { border: 1px solid #ddd; background: #fafafa; padding: 14px 18px; margin: 12px 0; border-radius: 4px; }
+  .analysis-block h4 { color: #1a3a5c; margin-top: 0; font-size: 0.92rem; }
+  .references { font-size: 0.82rem; margin-top: 24px; }
+  .references ol { padding-left: 2.2em; }
+  .references li { margin: 3px 0; }
+  .references a { color: var(--link); word-break: break-all; }
+  .page-footer { border-top: 1px solid #a2a9b1; padding: 10px 0 20px; margin-top: 30px; font-size: 0.78rem; color: #54595d; background: #fff; text-align: center; }
+  @media (max-width: 992px) { .wiki-layout { grid-template-columns: 1fr; grid-template-areas: "article"; } .toc-nav { display: none; } .infobox { float: none; width: 100%; margin: 0 0 20px 0; } }
+  h2[id], h3[id], .references li[id] { scroll-margin-top: 48px; }
+  .table-wrapper { clear: both; overflow-x: auto; }
+  .wikitable th[scope="row"] { background: transparent; text-align: left; }
+  @media (max-width: 992px) {
+    .wiki-layout { grid-template-areas: "toc" "article"; }
+    .toc-nav { display: block; position: static; height: auto; border-right: 0; border-bottom: 1px solid #eaecf0; padding: 12px 20px; }
+    .wiki-article { padding: 16px 20px 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-container">
+  <nav class="top-nav" aria-label="面包屑">
+    <a href="../index.html">具身智能Wiki</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="../index.html#overseas">海外具身智能</a>
+    <span class="breadcrumb-sep">›</span>
+    <span aria-current="page">Cafe X</span>
+  </nav>
+  <header class="wiki-header">
+    <h1>Cafe X</h1>
+    <div class="subtitle">Cafe X Technologies, Inc. · 机器人咖啡亭 · 机场自营与企业设备销售</div>
+  </header>
+  <div class="wiki-layout">
+    <nav class="toc-nav" aria-label="目录">
+      <div class="toc-title">目录</div>
+      <ul>
+        <li class="toc-lvl2"><a href="#facts">1 事实层</a></li>
+        <li class="toc-lvl3"><a href="#basic">1.1 公司主体</a></li>
+        <li class="toc-lvl3"><a href="#team">1.2 创始人与核心团队</a></li>
+        <li class="toc-lvl3"><a href="#financing">1.3 融资与股东</a></li>
+        <li class="toc-lvl3"><a href="#technology">1.4 技术路线</a></li>
+        <li class="toc-lvl3"><a href="#product">1.5 产品</a></li>
+        <li class="toc-lvl3"><a href="#deployments">1.6 应用场景与客户</a></li>
+        <li class="toc-lvl3"><a href="#commercial">1.7 商业化</a></li>
+        <li class="toc-lvl3"><a href="#financials">1.8 财务数据</a></li>
+        <li class="toc-lvl3"><a href="#updates">1.9 经营沿革与近期动态</a></li>
+        <li class="toc-lvl2"><a href="#analysis">2 分析层</a></li>
+        <li class="toc-lvl3"><a href="#analysis-operations">2.1 点位与运营</a></li>
+        <li class="toc-lvl3"><a href="#analysis-economics">2.2 设备销售与单点经济性</a></li>
+        <li class="toc-lvl3"><a href="#analysis-gaps">2.3 数据缺口</a></li>
+        <li class="toc-lvl2"><a href="#references">3 参考资料</a></li>
+      </ul>
+    </nav>
+    <article class="wiki-article">
+      <aside class="infobox" aria-label="Cafe X 信息卡">
+        <div class="infobox-title">Cafe X</div>
+        <div class="ib-row"><div class="ib-label">法定主体</div><div class="ib-value">Cafe X Technologies, Inc.<sup><a href="#ref1">[1]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">注册时间</div><div class="ib-value">2014-05-20 · 美国特拉华州<sup><a href="#ref1">[1]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">申报办公地</div><div class="ib-value">美国加州南旧金山（2023 年）<sup><a href="#ref1">[1]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">创始人</div><div class="ib-value">Henry Hu<sup><a href="#ref1">[1]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">核心产品</div><div class="ib-value">Robotic Coffee Bar<sup><a href="#ref2">[2]</a></sup></div></div>
+        <div class="ib-section">融资与经营</div>
+        <div class="ib-row"><div class="ib-label">历史累计融资</div><div class="ib-value">1,700 万美元（2023 年路演自述）<sup><a href="#ref7">[7]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">最新投后估值</div><div class="ib-value">待核验</div></div>
+        <div class="ib-row"><div class="ib-label">FY2022 营收</div><div class="ib-value">185.45 万美元（未审计）<sup><a href="#ref1">[1]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">官网所列点位</div><div class="ib-value">14 处，含 SFO 自营 3 处<sup><a href="#ref3">[3]</a></sup></div></div>
+        <div class="ib-row"><div class="ib-label">官网</div><div class="ib-value"><a href="https://www.cafexapp.com/">cafexapp.com</a><sup><a href="#ref2">[2]</a></sup></div></div>
+      </aside>
+
+      <p class="article-intro"><strong>Cafe X</strong> 是一家美国机器人咖啡设备商及点位运营商。其 Robotic Coffee Bar 将固定式工业机械臂、饮品设备和自助点单取餐系统集成在一座咖啡亭内。公司在旧金山国际机场（SFO）自营点位，也向企业及独立咖啡运营商销售设备和软件服务。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref4">[4]</a></sup></p>
+
+      <h2 id="facts">1 事实层</h2>
+      <h3 id="basic">1.1 公司主体</h3>
+      <p>美国主体的 SEC 申报编号（CIK）为 0001748775。以下主体关系和用途见公司于 2023 年 5 月提交的 Form C-AR。<sup><a href="#ref1">[1]</a></sup></p>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">主体</th><th scope="col">注册时间与地点</th><th scope="col">业务归属</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cafe X Technologies, Inc.</th><td>2014-05-20，美国特拉华州</td><td>Cafe X 品牌运营及 SEC 申报主体，从事设备设计、制造、运营和对外销售。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref2">[2]</a></sup></td></tr>
+            <tr><th scope="row">Cafe X Technologies Limited</th><td>2014-09-16，中国香港</td><td>当期披露为美国主体全资子公司，主要承担研发。<sup><a href="#ref1">[1]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="team">1.2 创始人与核心团队</h3>
+      <ul>
+        <li><strong>Henry Hu</strong> 于 2014 年开始创办 Cafe X，曾就读于 Babson College，2016 年获 Thiel Fellowship。2023 年申报列其为创始人、CEO 及董事，负责销售和运营等职能。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref4">[4]</a></sup></li>
+        <li><strong>Jason Calacanis</strong> 是早期投资人，按 2023 年申报自 2017 年起担任董事。<strong>Cynthia Yeung</strong> 在 2018 年任 COO，且列于当年的 Form D 高管和董事名单。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref5">[5]</a></sup><sup><a href="#ref6">[6]</a></sup></li>
+        <li><strong>Sebastian Gomez-Puerto</strong> 曾参与早期创立与商务拓展，见其本人履历，该履历作为其后来任职的 SunVessel 的 SEC 申报附件公开。<sup><a href="#ref15">[15]</a></sup></li>
+      </ul>
+
+      <h3 id="financing">1.3 融资与股东</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">时间</th><th scope="col">发行或披露</th><th scope="col">可核实金额与口径</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2017-01</th><td>美国首店开业时的融资报道</td><td>WIRED 报道，当时累计获约 500 万美元风险投资。<sup><a href="#ref4">[4]</a></sup></td></tr>
+            <tr><th scope="row">2018-08</th><td>Form D 股权发行申报</td><td>申报时已售 942.07 万美元，26 名投资者参与，拟发行总额 1,201.57 万美元。Crunchbase News 将此轮称为 Seed-1，并援引 Hu 确认由 Jason Calacanis 和 Craft Ventures 领投。公司后来的路演把 Craft Ventures 标于 Series A。<sup><a href="#ref5">[5]</a></sup><sup><a href="#ref6">[6]</a></sup><sup><a href="#ref7">[7]</a></sup></td></tr>
+            <tr><th scope="row">2020–2021</th><td>多次发行 SAFE</td><td>Form C-AR 列示合计 201.40 万美元，涉及 17 名持有人。<sup><a href="#ref1">[1]</a></sup></td></tr>
+            <tr><th scope="row">2023-04</th><td>Republic 众筹 Crowd SAFE</td><td>平台显示筹得 317,398 美元、393 位投资者。Form C-U 记录关闭时收到 319,548 美元承诺，最终结算当时尚未完成。同期 Form C-AR 报告约 321,281 美元，并在发行表另列含中介证券的预计面额 327,706 美元。路演所列 5,000 万美元为 SAFE 转股估值上限，当前投后估值仍待核验。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref16">[16]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>2023 年 Republic 路演自报此前累计融资 1,700 万美元，列出的支持方包括 Craft Ventures、Launch、Social Capital、Khosla Ventures、Felicis Ventures 和 Valor Equity Partners。同期 Form C-AR 披露 Henry Hu 当时拥有 42.66% 的表决权，A 类普通股每股 10 票。<sup><a href="#ref7">[7]</a></sup><sup><a href="#ref1">[1]</a></sup></p>
+
+      <h3 id="technology">1.4 技术路线</h3>
+      <p>早期系统由固定工业机械臂完成取杯、移杯及交付，由 WMF 商用咖啡机完成萃取。消费者从终端或手机下单并付款，再凭取餐码领取饮品。2018 年推出的 2.0 沿用三菱机械臂，重新设计夹具以适配多种杯型，并与 Ammunition 合作改进工业设计及交互。2023 年公司披露团队自行设计并集成设备与软件。<sup><a href="#ref4">[4]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref17">[17]</a></sup></p>
+
+      <h3 id="product">1.5 产品</h3>
+      <p>Robotic Coffee Bar 是封闭式自助咖啡亭，供应咖啡、其他饮料及小食，支持企业白标部署。2023 年路演标称每日最多 600 杯，支持移动下单、最多同时制作 7 杯，并使用双取餐窗口。上述指标为当时的产品规格，实际吞吐取决于菜单、客流和设备可用性。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref7">[7]</a></sup></p>
+
+      <h3 id="deployments">1.6 应用场景与客户</h3>
+      <p>截至 2026-12-02，Cafe X 官网列出 14 处点位，覆盖美国、德国和阿联酋。Food Robot Index 于 2026-11-23 汇总了 17 处公开可识别的历史及现有点位，其中 13 处按其所见最新公开资料标为在用、4 处标为撤点。两份名单的覆盖范围不同，公开站点统计仅能说明可识别地点。<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref13">[13]</a></sup></p>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">场景</th><th scope="col">点位与角色</th><th scope="col">核验依据</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">机场自营</th><td>SFO 航站楼 T3 East 出发区、T3 East 到达区及 T1 B2 登机口附近，均由 Cafe X 自营。</td><td>公司官网列点，机场旅客指南将三处均标注为全天开放。<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref9">[9]</a></sup></td></tr>
+            <tr><th scope="row">咖啡品牌运营</th><td>Onyx Coffee Lab 以 Bionics by Onyx 品牌运营两处点位，分别位于本顿维尔及西北阿肯色州国家机场（XNA）。</td><td>XNA 旅客指南确认 Onyx 与 Cafe X 合作，Axios 在该点位实地体验并采访 Onyx 联合创始人。<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref10">[10]</a></sup><sup><a href="#ref18">[18]</a></sup></td></tr>
+            <tr><th scope="row">访客及企业场所</th><td>迪拜未来博物馆、Tesla 柏林-勃兰登堡超级工厂访客大厅、JPMorgan Chase Polaris 办公区、Deloitte Wichita 智能工厂及 Astellas 创新中心。</td><td>公司公开点位清单。The Spoon 另有 Tesla 柏林设施上线报道。<sup><a href="#ref3">[3]</a></sup><sup><a href="#ref11">[11]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="commercial">1.7 商业化</h3>
+      <p>自营点向消费者销售饮品和小食。B2B 业务向客户交付设备，并按年销售软件及服务。2023 年路演报价为每台 28.5 万美元，另收每年 1.5 万美元的软件及服务费，当时要求在设备使用期内订阅。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref7">[7]</a></sup></p>
+      <p>同一轮路演披露，2022 年交付首批 5 台 B2B 设备，2023 年 3 月有 10 台已收不可退订金、正在生产。路演所列 2023 至 2025 年交付目标依次为 25、50 和 100 台，尚待后续交付披露验证。公司称 2022 年 SFO 两台设备合计收入超过 70 万美元，当时机场业务的 EBITDA 利润率超过 50%，这两个指标均为公司披露的机场运营口径。<sup><a href="#ref7">[7]</a></sup></p>
+
+      <h3 id="financials">1.8 财务数据</h3>
+      <p>下表采用 2023 年提交的 Form C-AR 数据，单位为美元。FY2022 的利润表附件标注为未审计。<sup><a href="#ref1">[1]</a></sup></p>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">指标</th><th scope="col">FY2021</th><th scope="col">FY2022</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">营业收入</th><td>271,794</td><td>1,854,499</td></tr>
+            <tr><th scope="row">销售成本</th><td>125,528</td><td>1,185,651</td></tr>
+            <tr><th scope="row">净利润</th><td>−1,462,759</td><td>71,160</td></tr>
+            <tr><th scope="row">期末现金及现金等价物</th><td>306,300</td><td>154,152</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>FY2022 收入中，设备销售、运输与安装合计 111.49 万美元，自动售卖净收入 72.10 万美元，软件与支持收入 1.40 万美元。公司当年录得营业亏损 39.86 万美元，另有非营业收入 53.34 万美元和非营业费用 6.36 万美元，最终呈报净利润约 7.12 万美元。<sup><a href="#ref1">[1]</a></sup></p>
+
+      <h3 id="updates">1.9 经营沿革与近期动态</h3>
+      <div class="table-wrapper">
+        <table class="wikitable">
+          <thead><tr><th scope="col">时间</th><th scope="col">事件</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2017-01</th><td>香港科学园点位先行运行，1 月 30 日旧金山 Metreon 开出首个美国点位。<sup><a href="#ref4">[4]</a></sup></td></tr>
+            <tr><th scope="row">2019-12 至 2020-01</th><td>先后在圣何塞和旧金山国际机场部署新版设备，随后关闭旧金山市区的 3 个早期点位并裁撤当地门店员工。<sup><a href="#ref8">[8]</a></sup><sup><a href="#ref13">[13]</a></sup></td></tr>
+            <tr><th scope="row">2023-12</th><td>旧金山机场委员会通过决议，将自动精品咖啡特许经营租约授予 Cafe X Technologies, Inc.。<sup><a href="#ref12">[12]</a></sup></td></tr>
+            <tr><th scope="row">2025</th><td>SFO 的 T1 B2 点位见于 1 月公开记录。2025 年 10 月，Cafe X 及 Henry Hu 公开提到 SFO 第三处点位，位于 T3 行李提取层。<sup><a href="#ref13">[13]</a></sup><sup><a href="#ref14">[14]</a></sup></td></tr>
+            <tr><th scope="row">2026-05 至 08</th><td>Cafe X 自述曾在 Tesla Model S 与 Model X 交付活动中用 Draft 系统供应饮品，随后在 8 月介绍该系统的视觉控流和冷藏出液功能。<sup><a href="#ref19">[19]</a></sup><sup><a href="#ref20">[20]</a></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="analysis">2 分析层</h2>
+      <h3 id="analysis-operations">2.1 点位与运营</h3>
+      <p>从香港及旧金山市区试点到机场运营，Cafe X 将设备投向有集中客流、非高峰时段也有服务需求的地点。固定工位和标准化菜单有利于稳定执行，但站点可用率也取决于补料、清洗、故障响应和场地方流程。Onyx 联合创始人 2025 年称，该项目可用率由试运行时约 60% 提升至接近 95%，并指出机场补料安检曾造成停机。这是合作运营方对项目的陈述。<sup><a href="#ref4">[4]</a></sup><sup><a href="#ref8">[8]</a></sup><sup><a href="#ref9">[9]</a></sup><sup><a href="#ref10">[10]</a></sup></p>
+
+      <h3 id="analysis-economics">2.2 设备销售与单点经济性</h3>
+      <p>自营设备产生终端零售收入，也能用来验证菜单和运维流程。企业采购让设备商通过设备交付和持续服务收费，并让本地咖啡品牌参与运营。2022 年申报的收入构成显示，设备及相关交付收入已高于零售净收入。评估扩张可持续性还需要看到站点利用率、场租、人工补给成本、设备维保和服务续费等指标。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref10">[10]</a></sup></p>
+
+      <h3 id="analysis-gaps">2.3 数据缺口</h3>
+      <p>截至本次核验，能取得的最新完整财务期为 FY2022。当前投后估值、股权明细、累计交付量、活跃设备数及站点盈利数据仍待核实。<sup><a href="#ref1">[1]</a></sup><sup><a href="#ref3">[3]</a></sup><sup><a href="#ref7">[7]</a></sup><sup><a href="#ref21">[21]</a></sup></p>
+
+      <section class="references" aria-labelledby="references">
+        <h2 id="references">3 参考资料</h2>
+        <ol>
+          <li id="ref1">Cafe X Technologies, Inc. Form C-AR（FY2022，2023-05-01，SEC 申报及未审计财务附件）。<a href="https://www.sec.gov/Archives/edgar/data/1748775/000194503223000001/cafexc-ar.pdf">申报原文</a></li>
+          <li id="ref2">Cafe X 公司官网（主体及产品定位，2026-12-02 访问）。<a href="https://www.cafexapp.com/">Robotic Coffee Bars</a></li>
+          <li id="ref3">Cafe X 公司官网（点位与运营方，2026-12-02 访问）。<a href="https://www.cafexapp.com/locations">Locations</a></li>
+          <li id="ref4">WIRED（早期团队、香港先行点位、美国首店与工位流程，2017-01-30）。<a href="https://www.wired.com/2017/01/cafe-x-robot-barista/">This Robot Barista Makes a Dang Good Latte</a></li>
+          <li id="ref5">Cafe X Technologies, Inc. SEC Form D（2018-08-06）。<a href="https://www.sec.gov/Archives/edgar/data/1748775/000174877518000001/xslFormDX01/primary_doc.xml">股权发行申报</a></li>
+          <li id="ref6">Crunchbase News（2018-08-06，融资与旧金山点位实访）。<a href="https://news.crunchbase.com/startups/robot-coffee-chain-cafe-x-is-almost-done-raising-12-million/">Robot Coffee Chain Cafe X Is Almost Done Raising $12 Million</a></li>
+          <li id="ref7">Republic（2023 年发行人路演、Crowd SAFE 条款和平台募资结果）。<a href="https://republic.com/cafe-x">Cafe X – Robotic Coffee Bars</a></li>
+          <li id="ref8">Axios（旧金山市区撤点与机场转向，2020-01-07）。<a href="https://www.axios.com/2020/01/07/cafe-x-shuts-some-of-its-robot-coffee-shops">Cafe X shuts some of its robot coffee shops</a></li>
+          <li id="ref9">旧金山国际机场旅客指南（2026-12-02 访问）。<a href="https://www.flysfo.com/passengers/shop-dine-relax/cafe-x-0">T1 B2</a> · <a href="https://www.flysfo.com/passengers/shop-dine-relax/cafe-x-t3">T3 E 出发</a> · <a href="https://www.flysfo.com/passengers/shop-dine-relax/cafe-x-2">T3 到达</a></li>
+          <li id="ref10">Axios Northwest Arkansas（XNA 实地体验与 Onyx 访谈，2025-05-12）。<a href="https://www.axios.com/local/nw-arkansas/2025/05/12/onyx-robot-coffee-xna">A robot served me coffee at XNA</a></li>
+          <li id="ref11">The Spoon（Tesla 柏林工厂部署，2023-11-10）。<a href="https://thespoon.tech/cafe-xs-robot-barista-is-now-slinging-coffee-in-teslas-berlin-giga-factory/">Cafe X’s Robot Barista at Tesla’s Berlin Giga Factory</a></li>
+          <li id="ref12">旧金山机场委员会会议纪要（2023-12-19，第 12 页第 14 项）。<a href="https://www.flysfo.com/sites/default/files/2024-01/m121923.pdf#page=12">Automated Specialty Coffee Lease</a></li>
+          <li id="ref13">Food Robot Index（第三方点位名录及逐站来源，2026-11-23 快照）。<a href="https://foodrobotindex.com/maker/cafe-x/">Cafe X site records</a></li>
+          <li id="ref14">Henry Hu 转发 Cafe X 帖文（2025-10，第三处 SFO 点位及行李提取区位置）。<a href="https://www.linkedin.com/posts/henryhu1_third-location-at-sfo-and-the-only-specialty-activity-7382306466067668993-VLVB">公开帖文</a></li>
+          <li id="ref15">SunVessel SEC 申报附件（2019 年，Sebastian Gomez-Puerto 的公开履历）。<a href="https://www.sec.gov/Archives/edgar/data/1787345/000167025419000518/document_6.pdf#page=1">公开履历附件</a></li>
+          <li id="ref16">SpecStream（转录 Cafe X 于 2023-05-01 提交的 Form C-U 募集进展）。<a href="https://specstream.ai/data/crowdfunding/company/cafe-x-technologies-inc-1748775">Filings</a></li>
+          <li id="ref17">The Spoon（2018-02-27，Henry Hu 介绍第二代 Robotic Coffee Bar）。<a href="https://thespoon.tech/an-interview-cafe-xs-henry-hu-about-the-companys-new-coffee-making-robot/">An Interview With Henry Hu</a></li>
+          <li id="ref18">西北阿肯色州国家机场旅客指南（2026-12-02 访问）。<a href="https://www.flyxna.com/shop-and-dine/bionics-by-onyx-coffee">Bionics By Onyx Coffee</a></li>
+          <li id="ref19">Cafe X 公司帖文（2026-05，Tesla 交付活动供饮）。<a href="https://www.linkedin.com/posts/cafe-x-technologies-inc-_cafe-x-had-the-honor-of-serving-drinks-at-activity-7463726604255608832-sYKU">活动帖文</a></li>
+          <li id="ref20">Cafe X @getcafex（2026-08-31，Draft 系统的公司自述）。<a href="https://www.teapaw.org/getcafex">社交账号公开镜像</a></li>
+          <li id="ref21">Crowdonomics（Cafe X 申报索引与财务摘要，2026-12-02 访问）。<a href="https://www.crowdonomics.co/company/cafe-x-robotic-coffee-bars">Cafe X filings</a></li>
+        </ol>
+      </section>
+    </article>
+  </div>
+  <footer class="page-footer">具身智能Wiki · 资料核验截至 2026-12-02</footer>
+</div>
+</body>
+</html>

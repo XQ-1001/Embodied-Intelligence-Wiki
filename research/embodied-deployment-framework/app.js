@@ -1,301 +1,429 @@
-const { industries, families, methods, playbook, criteria } = window.deploymentMethodology;
-const cases = window.deploymentCases;
+const { industries, families } = window.deploymentMethodology;
+const qualification = window.deploymentQualification;
 const stageNames = {
-  live: "已上线",
-  running: "持续或跨站运营",
-  pilot: "生产试点已结束"
+  live: "已投运", running: "已披露持续作业", accepted: "已验收",
+  pilot: "现场试运行或验证", demonstration: "现场示范", ended: "项目期结束"
 };
-const regionNames = { cn: "中国大陆", overseas: "海外对标" };
+const regionNames = { all: "全球", cn: "中国", overseas: "海外" };
+const siteTypes = ["实体站点", "独立线路", "运营区"];
+const pageSize = 15;
 const byId = (id) => document.getElementById(id);
-const encode = (text) => String(text).replace(/[&<>"']/g, (char) => ({
+const encode = (text) => String(text ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
-const inRegion = (item, region) => region === "all" || item.region === region;
-const map = { region: "all", group: "G7", family: "A", segment: "", task: "" };
+const formGroups = [
+  ["human", "人形", /人形|Figure 0[23]|Digit/i],
+  ["leg", "四足与足式", /四足|机器狗|机器犬|六足/],
+  ["mobile", "轮式与履带式", /轮式|移动|履带|AMR|Robotaxi|接驳车|无人车|矿卡|牵引式/i],
+  ["arm", "机械臂与工作站", /机械臂|操作臂|协作机器人|机械手|机器人臂|工作站/],
+  ["air", "飞行", /无人机|飞行/],
+  ["water", "水面与水下", /水面|水下|无人船/],
+  ["wearable", "可穿戴与康复", /外骨骼|康复/]
+];
+const sectorBySegment = { 农业: "G10", 建筑: "G11", 医疗机构: "G12", 康复医疗: "G12" };
+const studies = [
+  window.coverageIndustrial, window.coverageField, window.coverageService, window.coverageTransport
+];
+const reviews = Object.assign({}, ...studies.map((study) => study.reviews));
+const records = [
+  ...window.deploymentValidatedSites,
+  ...window.deploymentIndustrial,
+  ...window.deploymentField,
+  ...window.deploymentService,
+  ...window.deploymentMobility,
+  ...window.deploymentAdditional,
+  ...studies.flatMap((study) => study.records)
+].map((item) => ({
+  ...item,
+  industry: (item.segment === "医药" && item.family === "E" ? "G12" : sectorBySegment[item.segment]) || item.industry,
+  segment: item.segment === "医药" && item.family === "E" ? "医疗机构" : item.segment,
+  siteType: item.siteType || "实体站点"
+}));
+const recordById = new Map(records.map((item) => [item.id, item]));
+const globalCells = new Set(records.map((item) => item.industry + item.family));
+const cellStates = {
+  searched: ["待证", "已检索，公开证据不足"],
+  notApplicable: ["不适用", "按工序口径不适用"],
+  regional: ["区内无", "该区域暂无入库案例"],
+  pending: ["待复核", "仍待复核"]
+};
+const cellState = (key) => globalCells.has(key) ? "regional" : reviews[key]?.status || "pending";
+const allTransactions = [
+  ...window.deploymentValidatedTransactions,
+  ...records.filter((item) => item.commercial).map((item) => ({
+    ...item.commercial, sites: [item.id], provider: item.vendor
+  }))
+];
+const map = { region: "all", group: "", family: "", segment: "", task: "" };
+let recordPage = 0;
+const filterIds = ["case-country", "case-type", "case-stage", "case-form", "case-route"];
+const sortNames = (values) => [...new Set(values)].sort((a, b) => a.localeCompare(b, "zh-CN"));
+
+function count(items, field) {
+  const tally = new Map();
+  for (const item of items) tally.set(item[field], (tally.get(item[field]) || 0) + 1);
+  return tally;
+}
+
+function sourceLink(url, label, className = "") {
+  if (!/^https?:\/\//i.test(url || "")) return "";
+  return '<a class="' + className + '" href="' + encode(url) + '" target="_blank" rel="noopener noreferrer">' + encode(label) + '</a>';
+}
+
+function field(label, value) {
+  return '<div><dt>' + label + '</dt><dd>' + encode(value || "未披露") + '</dd></div>';
+}
+
+function stage(item) {
+  return '<span class="stage stage-' + item.stage + '">' + stageNames[item.stage] + '</span>';
+}
+
+function inRegion(item) {
+  return map.region === "all" || item.region === map.region;
+}
+
+function inScenario(item) {
+  return (!map.group || item.industry === map.group)
+    && (!map.family || item.family === map.family)
+    && (!map.segment || item.segment === map.segment)
+    && (!map.task || item.task === map.task);
+}
+
+function optionMarkup(values, selected) {
+  return values.map((value) => '<option value="' + encode(value) + '"' + (value === selected ? " selected" : "") + '>' + encode(value) + '</option>').join("");
+}
+
+function renderOverview() {
+  const local = records.filter((item) => item.region === "cn").length;
+  const types = count(records, "siteType");
+  const scenarios = new Set(records.map((item) => JSON.stringify([item.industry, item.segment, item.task])));
+  const entityCount = new Set(records.filter((item) => item.siteType === "实体站点")
+    .map((item) => item.country + "|" + (item.facility || item.site))).size;
+  const columns = [
+    ["有实质差异的部署案例", records.length + " 条", "中国 " + local + " · 海外 " + (records.length - local) + " · " + count(records, "country").size + " 个国家或地区"],
+    ["部署地点", entityCount + " 个可识别实体地点", (types.get("实体站点") || 0) + " 条实体案例 · " + (types.get("独立线路") || 0) + " 条线路案例 · " + (types.get("运营区") || 0) + " 条运营区案例"],
+    ["行业 × 工序覆盖", globalCells.size + " / " + (industries.length * families.length) + " 个组合有案例", scenarios.size + " 个细分场景 · " + count(records, "task").size + " 种工序"]
+  ];
+  byId("study-stats").innerHTML = columns.map(([label, value, detail]) =>
+    '<div><span class="kicker">' + label + '</span><strong>' + value + '</strong><small>' + detail + '</small></div>'
+  ).join("");
+  byId("overview-stages").textContent = [...count(records, "stage")]
+    .map(([key, total]) => stageNames[key] + " " + total).join(" · ");
+}
+
+function renderCoverageIndex() {
+  const gaps = industries.flatMap((industry) => families.filter((family) => !globalCells.has(industry.id + family.id))
+    .map((family) => ({ industry, family, review: reviews[industry.id + family.id] })));
+  const searched = gaps.filter(({ review }) => review?.status === "searched").length;
+  const notApplicable = gaps.filter(({ review }) => review?.status === "notApplicable").length;
+  const pending = gaps.length - searched - notApplicable;
+  byId("coverage-summary").textContent = "逐格补查 · " + searched + " 个待证 · " + notApplicable + " 个不适用"
+    + (pending ? " · " + pending + " 个待复核" : "");
+  byId("coverage-list").innerHTML = '<p class="muted">「待证」指已按所列检索词核查公开材料，仍缺入库证据。「不适用」按该行业与工序的统计定义判定。</p>'
+    + '<ul>' + gaps.map(({ industry, family, review }) => '<li><button type="button" class="text-button" data-review-group="'
+      + industry.id + '" data-review-family="' + family.id + '">' + industry.name + ' × ' + family.name
+      + '</button><small>' + cellStates[review?.status || "pending"][0] + '</small></li>').join("") + '</ul>';
+}
+
+function renderQualification() {
+  const types = qualification.rules.map(([name, description]) =>
+    '<article><h3>' + encode(name) + '</h3><p>' + encode(description) + '</p></article>'
+  ).join("");
+  const rules = qualification.gates.map((rule) => '<li>' + encode(rule) + '</li>').join("");
+  const sources = qualification.references.map(({ url, label }) => sourceLink(url, label)).join(" · ");
+  byId("qualification-content").innerHTML = '<div class="findings-grid">' + types + '</div>'
+    + '<div class="definition"><h3>取证与统计</h3><ul>' + rules + '</ul>'
+    + '<p>案例数按实际任务和差异计数。实体地点数按可识别现场统计。项目规模与设备台数在案例详情中披露。逐格补查覆盖公开机构、业主、厂商及行业资料，范围和证据缺口可从地图点开查看。</p>'
+    + '<p>' + sources + '</p></div>';
+}
 
 function renderMatrix() {
   const counts = new Map();
-  for (const item of cases.filter((record) => inRegion(record, map.region))) {
+  for (const item of records.filter(inRegion)) {
     const key = item.industry + item.family;
     counts.set(key, (counts.get(key) || 0) + 1);
   }
-
-  const headers = families.map((family) => `<th scope="col">${encode(family.name)}<span>${family.tasks.length} 项</span></th>`).join("");
+  const headers = families.map(({ name }) => '<th scope="col">' + name + '</th>').join("");
   const rows = industries.map((industry) => {
     const cells = families.map((family) => {
-      const count = counts.get(industry.id + family.id) || 0;
+      const key = industry.id + family.id;
+      const total = counts.get(key) || 0;
+      const state = total ? "has-data" : cellState(key);
       const selected = industry.id === map.group && family.id === map.family;
-      const label = `${industry.name} × ${family.name}，${count} 个站点样例`;
-      return `<td><button type="button" data-group="${industry.id}" data-family="${family.id}" aria-label="${encode(label)}" aria-pressed="${selected}" class="${count ? "has-data" : ""}">${count || "·"}</button></td>`;
+      const label = industry.name + " × " + family.name + "，" + (total ? total + " 条案例" : cellStates[state][1]);
+      return '<td><button type="button" data-group="' + industry.id + '" data-family="' + family.id
+        + '" aria-label="' + label + '" aria-pressed="' + selected + '" class="' + state + '">'
+        + (total || cellStates[state][0]) + '</button></td>';
     }).join("");
-    return `<tr><th scope="row">${encode(industry.name)}</th>${cells}</tr>`;
+    return '<tr><th scope="row">' + industry.name + '</th>' + cells + '</tr>';
   }).join("");
-  byId("matrix-table").innerHTML = `<thead><tr><th scope="col">行业 / 工序族</th>${headers}</tr></thead><tbody>${rows}</tbody>`;
+  byId("matrix-table").innerHTML = '<thead><tr><th scope="col">行业 / 工序</th>' + headers + '</tr></thead><tbody>' + rows + '</tbody>';
+}
+
+function renderGap(title) {
+  const key = map.group + map.family;
+  const state = cellState(key);
+  const review = reviews[key];
+  const queries = review?.queries || [];
+  const sources = review?.sources || [];
+  const reason = state === "regional" ? "切换到全球可查看该组合已有的案例。" : review?.description;
+  return '<h3 tabindex="-1" id="drill-title">' + title + '</h3><p class="map-label">' + cellStates[state][1] + '</p>'
+    + (reason ? '<p class="coverage-description">' + encode(reason) + '</p>' : '')
+    + (sources.length ? '<ul class="coverage-sources" aria-label="边界证据">' + sources.map(({ url, label }) =>
+      '<li>' + sourceLink(url, label) + '</li>').join("") + '</ul>' : '')
+    + (queries.length ? '<details class="coverage-queries"><summary>查看检索词（' + queries.length + '）</summary><ul>'
+      + queries.map((query) => '<li>' + encode(query) + '</li>').join("") + '</ul></details>' : '');
 }
 
 function renderDrill() {
-  const industry = industries.find((item) => item.id === map.group);
-  const family = families.find((item) => item.id === map.family);
-  const cellCases = cases.filter((item) =>
-    item.industry === map.group && item.family === map.family && inRegion(item, map.region)
-  );
-  const tasks = [...new Set([...family.tasks, ...cellCases.map((item) => item.task)])];
-  const options = (values, selected) => values.map((value) =>
-    `<option value="${encode(value)}"${value === selected ? " selected" : ""}>${encode(value)}</option>`
+  const cell = records.filter((item) => inRegion(item)
+    && (!map.group || item.industry === map.group)
+    && (!map.family || item.family === map.family));
+  const segments = sortNames(cell.map((item) => item.segment));
+  if (!segments.includes(map.segment)) map.segment = "";
+  const segment = cell.filter((item) => !map.segment || item.segment === map.segment);
+  const tasks = sortNames(segment.map((item) => item.task));
+  if (!tasks.includes(map.task)) map.task = "";
+  const hits = segment.filter((item) => !map.task || item.task === map.task);
+  const labels = [...count(hits, "stage")].map(([key, total]) => stageNames[key] + " " + total).join(" · ");
+  const picked = map.group ? hits.slice(0, 4) : [];
+  const siteLinks = picked.map((item) => '<button type="button" data-case="' + item.id + '"><span>'
+    + encode(item.customer) + '</span><small>' + encode(item.task) + '</small></button>').join("");
+  const title = [
+    industries.find((item) => item.id === map.group)?.name,
+    families.find((item) => item.id === map.family)?.name
+  ].filter(Boolean).join(" × ") || "全部行业与工序";
+  if (map.group && !cell.length) {
+    byId("drill").innerHTML = renderGap(title);
+    return;
+  }
+  byId("drill").innerHTML = '<h3>' + title + '</h3>'
+    + '<div class="drill-controls"><label>细分行业<select id="drill-segment"><option value="">全部</option>'
+    + optionMarkup(segments, map.segment) + '</select></label><label>实际工序<select id="drill-task"><option value="">全部</option>'
+    + optionMarkup(tasks, map.task) + '</select></label></div><p class="map-label">' + hits.length
+    + ' 条案例</p><p class="muted">' + (labels || "当前组合暂无入选案例。") + '</p>'
+    + '<div class="drill-cases">' + siteLinks + '</div><div class="drill-actions"><a href="#cases">浏览站点库</a><a href="#transactions">商业与付款</a></div>';
+}
+
+function selectionLine(id) {
+  const labels = [
+    regionNames[map.region],
+    industries.find((item) => item.id === map.group)?.name,
+    families.find((item) => item.id === map.family)?.name,
+    map.segment, map.task
+  ].filter(Boolean);
+  const clear = map.group || map.segment || map.task;
+  byId(id).innerHTML = '<strong>' + labels.map(encode).join(" / ") + '</strong>'
+    + (clear ? ' <button type="button" class="text-button" data-clear-scope>显示全部场景</button>' : '');
+}
+
+function matchingRecords() {
+  const country = byId("case-country").value;
+  const type = byId("case-type").value;
+  const state = byId("case-stage").value;
+  const route = byId("case-route").value;
+  const form = byId("case-form").value;
+  const pattern = formGroups.find(([key]) => key === form)?.[2];
+  const words = byId("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return records.filter((item) => {
+    const searchable = [item.id, item.country, item.customer, item.site, item.segment, item.task, item.operation, item.form, item.vendor].join(" ").toLowerCase();
+    return inRegion(item) && inScenario(item) && (country === "all" || country === item.country)
+      && (type === "all" || type === item.siteType) && (state === "all" || state === item.stage)
+      && (route === "all" || route === item.route) && (!pattern || pattern.test(item.form))
+      && words.every((word) => searchable.includes(word));
+  });
+}
+
+function photo(item) {
+  return '<figure><img src="' + encode(item.image) + '" alt="' + encode(item.imageAlt || item.title || item.operation)
+    + '" loading="lazy"><figcaption>' + encode(item.credit) + '</figcaption></figure>';
+}
+
+function renderRecords() {
+  selectionLine("case-scope");
+  const results = matchingRecords();
+  const illustrated = results.filter((item) => item.image);
+  byId("case-count").textContent = results.length + " 条案例" + (illustrated.length ? " · " + illustrated.length + " 个图文" : "");
+  byId("featured").hidden = !illustrated.length;
+  byId("case-grid").innerHTML = illustrated.map((item) =>
+    '<article class="case-card">' + photo(item) + '<div class="case-copy"><span class="eyebrow">'
+    + encode(item.customer) + ' · ' + encode(item.task) + '</span><h3>' + encode(item.title || item.operation)
+    + '</h3>' + stage(item) + '<p>' + encode(item.technology) + '</p><div class="case-actions">'
+    + '<button type="button" class="button" data-case="' + item.id + '">查看案例</button>'
+    + sourceLink(item.demo, item.demoLabel || "查看演示") + '</div></div></article>'
   ).join("");
-  const filtered = cellCases.filter((item) =>
-    (!map.segment || item.segment === map.segment) && (!map.task || item.task === map.task)
-  );
-  const siteLinks = filtered.map((item) =>
-    `<button type="button" data-case="${item.id}"><span>${encode(item.customer)}</span><small>${encode(item.task)} ↗</small></button>`
+  const pages = Math.max(1, Math.ceil(results.length / pageSize));
+  recordPage = Math.min(recordPage, pages - 1);
+  const rows = results.slice(recordPage * pageSize, (recordPage + 1) * pageSize).map((item) =>
+    '<tr><td><button type="button" data-case="' + item.id + '">' + encode(item.customer)
+    + '</button><small>' + encode(item.site) + '</small><small>' + encode(item.country) + ' · ' + item.siteType + '</small></td>'
+    + '<td>' + encode(item.task) + '<small>' + encode(item.segment) + '</small></td><td>' + encode(item.form)
+    + '</td><td>' + encode(item.vendor) + '</td><td>' + stage(item) + '<small>' + qualification.routes[item.route] + '</small></td></tr>'
   ).join("");
-  byId("drill").innerHTML = `
-    <p class="kicker">当前组合</p>
-    <h3>${encode(industry.name)} × ${encode(family.name)}</h3>
-    <div class="drill-controls">
-      <label>二级行业<select id="drill-segment"><option value="">全部二级行业</option>${options(industry.segments, map.segment)}</select></label>
-      <label>工序<select id="drill-task"><option value="">全部工序</option>${options(tasks, map.task)}</select></label>
-    </div>
-    <p class="map-label">站点样例 · ${filtered.length}</p>
-    <div class="drill-cases">${siteLinks || '<p class="muted">当前组合待补样。可从终端客户、采购和集成商渠道找证据。</p>'}</div>
-    <button class="text-button drill-entry" type="button" id="assess-selection">${map.segment && map.task ? "带入切入评估 ↗" : "选定二级行业和工序后评估"} </button>`;
+  byId("records").innerHTML = '<thead><tr><th scope="col">客户与站点</th><th scope="col">工序</th><th scope="col">机器人形态</th>'
+    + '<th scope="col">厂商</th><th scope="col">部署阶段</th></tr></thead><tbody>'
+    + (rows || '<tr><td colspan="5">当前筛选暂无案例。</td></tr>') + '</tbody>';
+  byId("record-pagination").innerHTML = pages > 1
+    ? '<button type="button" class="button" data-page="-1"' + (recordPage === 0 ? " disabled" : "")
+      + '>上一页</button><span>第 ' + (recordPage + 1) + ' / ' + pages + ' 页</span><button type="button" class="button" data-page="1"'
+      + (recordPage === pages - 1 ? " disabled" : "") + '>下一页</button>' : "";
+}
+
+function transactionFields(terms) {
+  const labels = {
+    offer: "供给与商业模式", basis: "计费与结算单位", amount: "披露金额",
+    payment: "付款条件", risk: "运维和风险承担", receipt: "实收披露"
+  };
+  const visible = Object.entries(labels).filter(([key]) => terms[key]);
+  if (terms.offer && !terms.payment && !terms.amount) visible.push(["payment", "付款条件"]);
+  return visible.length ? '<dl class="deal-fields">'
+    + visible.map(([key, label]) => field(label, terms[key])).join("") + '</dl>' : '<p class="muted">未找到本案例的公开交易条款。</p>';
+}
+
+function renderTransactions() {
+  selectionLine("deal-scope");
+  const matchingIds = new Set(matchingRecords().map((item) => item.id));
+  const groups = new Map();
+  for (const deal of allTransactions) {
+    const sites = deal.sites.filter((id) => matchingIds.has(id));
+    if (!sites.length) continue;
+    const provider = deal.provider || recordById.get(sites[0]).vendor;
+    const key = JSON.stringify([provider, deal.offer, deal.basis, deal.payment, deal.amount, deal.asOf]);
+    if (!groups.has(key)) groups.set(key, { ...deal, provider, sites: [] });
+    groups.get(key).sites.push(...sites);
+  }
+  byId("transaction-results").innerHTML = [...groups.values()].map((deal) =>
+    '<article class="transaction"><h3>' + encode(deal.provider) + '</h3>' + transactionFields(deal)
+    + (deal.asOf ? '<p class="muted">披露时间 · ' + encode(deal.asOf) + '</p>' : "")
+    + (deal.source ? '<p>' + sourceLink(deal.source.url, deal.source.label) + '</p>' : "")
+    + '<details><summary>关联部署案例（' + deal.sites.length + '）</summary><div class="record-refs">'
+    + deal.sites.map((id) => {
+      const item = recordById.get(id);
+      return '<button type="button" data-case="' + id + '" class="record-ref">' + encode(item.customer)
+        + ' · ' + encode(item.site) + '</button>';
+    }).join("") + '</div></details></article>'
+  ).join("") || '<p class="empty">当前筛选暂无公开交易条款。案例详情仍可查阅现场与部署证据。</p>';
+}
+
+function refreshResults() {
+  recordPage = 0;
+  renderRecords();
+  renderTransactions();
+}
+
+function refreshScenario() {
+  renderMatrix();
+  renderDrill();
+  refreshResults();
+}
+
+function setRegion(region) {
+  map.region = region;
+  byId("case-region").value = region;
+  for (const button of byId("region-control").querySelectorAll("[data-region]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.region === region));
+  }
+  const country = byId("case-country");
+  const countries = sortNames(records.filter(inRegion).map((item) => item.country));
+  const selected = countries.includes(country.value) ? country.value : "all";
+  country.innerHTML = '<option value="all">全部国家或地区</option>' + optionMarkup(countries, selected);
+  country.value = selected;
+  refreshScenario();
 }
 
 byId("matrix-table").addEventListener("click", (event) => {
   const button = event.target.closest("[data-group]");
   if (!button) return;
-  document.querySelector("#matrix-table [aria-pressed='true']").setAttribute("aria-pressed", "false");
-  button.setAttribute("aria-pressed", "true");
   Object.assign(map, { group: button.dataset.group, family: button.dataset.family, segment: "", task: "" });
-  renderDrill();
+  refreshScenario();
+  byId("matrix-table").querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
 });
-
 byId("region-control").addEventListener("click", (event) => {
   const button = event.target.closest("[data-region]");
-  if (!button || button.dataset.region === map.region) return;
-  map.region = button.dataset.region;
-  map.task = "";
-  setPressed(byId("region-control"), button);
-  renderMatrix();
-  renderDrill();
+  if (button) setRegion(button.dataset.region);
 });
-
 byId("drill").addEventListener("change", (event) => {
-  const field = event.target.id === "drill-task" ? "task" : "segment";
-  map[field] = event.target.value;
-  renderDrill();
-  byId(event.target.id).focus();
-});
-
-byId("drill").addEventListener("click", (event) => {
-  if (!event.target.closest("#assess-selection")) return;
-  if (!map.segment || !map.task) {
-    byId(map.segment ? "drill-task" : "drill-segment").focus();
-    return;
+  const id = event.target.id;
+  if (id === "drill-segment") {
+    map.segment = event.target.value;
+    map.task = "";
+  } else if (id === "drill-task") {
+    map.task = event.target.value;
   }
-  assess(map.segment, map.task);
+  renderDrill();
+  byId(id)?.focus();
+  refreshResults();
 });
-
-function setPressed(group, button) {
-  group.querySelector("[aria-pressed='true']")?.setAttribute("aria-pressed", "false");
-  button.setAttribute("aria-pressed", "true");
-}
-
-function caseFigure(item, lazy = false) {
-  return `<figure><img src="${encode(item.image)}" alt="${encode(item.imageAlt)}" ${lazy ? 'loading="lazy"' : ""}><figcaption>${encode(item.credit)}</figcaption></figure>`;
-}
-
-function externalLink(url, label, className = "") {
-  return `<a class="${className}" href="${encode(url)}" target="_blank" rel="noopener noreferrer">${encode(label)} <span aria-hidden="true">↗</span></a>`;
-}
-
-function renderCases() {
-  const query = byId("search").value.toLowerCase().trim();
-  const region = byId("case-region").value;
-  const stage = byId("case-stage").value;
-  const results = cases.filter((item) => {
-    const searchable = [item.title, item.customer, item.site, item.segment, item.task, item.vendor, item.form].join(" ").toLowerCase();
-    return inRegion(item, region) && (stage === "all" || item.stage === stage) && searchable.includes(query);
-  });
-
-  byId("case-count").textContent = `${results.length} / ${cases.length} 个公开样例`;
-  byId("case-grid").innerHTML = results.map((item) => `
-    <article class="case-card">
-      ${caseFigure(item, true)}
-      <div class="case-copy">
-        <span class="eyebrow">${encode(item.customer)} · ${regionNames[item.region]}</span>
-        <h3>${encode(item.title)}</h3>
-        <span class="stage stage-${item.stage}">${stageNames[item.stage]}</span>
-        <p>${encode(item.summary)}</p>
-        <div class="case-actions"><button type="button" class="button" data-case="${item.id}">查看案例</button>${externalLink(item.demo, item.demoLabel)}</div>
-      </div>
-    </article>`).join("") || '<p class="empty">没有符合当前筛选的案例。</p>';
-}
-
-for (const [key, name] of Object.entries(stageNames)) {
-  byId("case-stage").add(new Option(name, key));
-}
-byId("search").addEventListener("input", renderCases);
-byId("case-stage").addEventListener("change", renderCases);
-byId("case-region").addEventListener("change", renderCases);
+byId("search").addEventListener("input", refreshResults);
+for (const id of filterIds) byId(id).addEventListener("change", refreshResults);
+byId("case-region").addEventListener("change", (event) => setRegion(event.target.value));
 byId("clear-filters").addEventListener("click", () => {
   byId("search").value = "";
-  byId("case-stage").value = "all";
-  byId("case-region").value = "all";
-  renderCases();
+  for (const id of filterIds) byId(id).value = "all";
+  Object.assign(map, { group: "", family: "", segment: "", task: "" });
+  setRegion("all");
+});
+byId("record-pagination").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-page]");
+  if (!button || button.disabled) return;
+  recordPage += Number(button.dataset.page);
+  renderRecords();
+  const nav = byId("record-pagination");
+  const next = nav.querySelector('[data-page="' + button.dataset.page + '"]:not(:disabled)');
+  (next || nav.querySelector("button:not(:disabled)"))?.focus({ preventScroll: true });
 });
 
 const dialog = byId("case-dialog");
-let dialogCase;
 let dialogOpener;
 
-function field(label, value) {
-  return `<div><dt>${label}</dt><dd>${encode(value)}</dd></div>`;
-}
-
-function openCase(id, opener) {
-  const item = cases.find((record) => record.id === id);
-  if (!item) return;
-  dialogCase = item;
+function openCase(item, opener) {
   dialogOpener = opener;
-  const sources = item.sources.map((source) => `<li>${externalLink(source.url, source.label)}</li>`).join("");
-  byId("dialog-content").innerHTML = `
-    <div class="case-detail">
-      ${caseFigure(item)}
-      <div class="detail-copy">
-        <span class="eyebrow">${encode(item.customer)} · ${regionNames[item.region]}</span>
-        <h2 id="dialog-title">${encode(item.title)}</h2>
-        <span class="stage stage-${item.stage}">${stageNames[item.stage]}</span>
-        <dl class="deal-fields">
-          ${field("客户现场", item.site)}
-          ${field("二级行业与工序", `${item.segment} × ${item.task}`)}
-          ${field("机器人形态", item.form)}
-          ${field("厂商与交付角色", item.vendor)}
-          ${field("现场动作", item.operation)}
-        </dl>
-        <h3>部署证据</h3><p>${encode(item.timing)}</p>
-        <h3>商业模式与付款</h3>
-        <dl class="deal-fields">
-          ${field("客户购买的供给", item.offer)}
-          ${field("计费单位", item.basis)}
-          ${field("合同付款与实际到账", item.payment)}
-          ${field("风险承担", item.risk)}
-          ${field("下一项现场或合同证据", item.ask)}
-        </dl>
-        <div class="case-actions detail-demo">${externalLink(item.demo, item.demoLabel, "button")}<button type="button" class="text-button" id="assess-case">带入切入评估 ↗</button></div>
-        <h3>来源</h3><ul>${sources}</ul>
-      </div>
-    </div>`;
+  const terms = allTransactions.find((contract) => contract.sites.includes(item.id)) || {};
+  const sources = item.sources.map((source) => '<li>' + sourceLink(source.url, source.label) + '</li>').join("");
+  byId("dialog-content").innerHTML = '<div class="case-detail' + (item.image ? ' has-photo' : '') + '">'
+    + (item.image ? photo(item) : "") + '<div class="detail-copy"><span class="eyebrow">'
+    + encode(item.customer) + ' · ' + encode(item.country) + ' · ' + item.siteType + '</span>'
+    + '<h2 id="dialog-title">' + encode(item.title || item.task) + '</h2>' + stage(item)
+    + '<dl class="deal-fields">' + field("具体地点", item.site) + field("细分行业与工序", item.segment + " × " + item.task)
+    + field("机器人形态", item.form) + field("厂商与交付角色", [item.vendor, item.role].filter(Boolean).join(" · "))
+    + field("现场任务", item.operation) + '</dl>'
+    + '<h3>收录依据</h3><p>' + encode(item.differentiation || item.operation) + '</p>'
+    + '<h3>感知怎样改变动作</h3><p>' + encode(item.technology)
+    + '</p><h3>部署与证据</h3><p>' + encode(item.outcome) + '</p><dl class="deal-fields">'
+    + field("证据年份或期间", item.year) + field("技术路线", qualification.routes[item.route])
+    + (item.grade ? field("证据说明", item.grade) : "") + '</dl><h3>商业与付款</h3>' + transactionFields(terms)
+    + (terms.source ? '<p>' + sourceLink(terms.source.url, terms.source.label) + '</p>' : "")
+    + (item.demo ? '<div class="case-actions detail-demo">' + sourceLink(item.demo, item.demoLabel || "查看演示", "button") + '</div>' : "")
+    + '<h3>可复核来源</h3><ul>' + sources + '</ul></div></div>';
   dialog.showModal();
-  dialog.scrollTop = 0;
+  dialog.querySelector(".dialog-scroll").scrollTop = 0;
 }
 
 document.addEventListener("click", (event) => {
   const opener = event.target.closest("[data-case]");
-  if (opener) openCase(opener.dataset.case, opener);
-});
-
-byId("dialog-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
-  if (event.target.closest("#assess-case")) {
-    dialog.close();
-    assess(dialogCase.segment, dialogCase.task);
+  if (opener && recordById.has(opener.dataset.case)) openCase(recordById.get(opener.dataset.case), opener);
+  const reviewButton = event.target.closest("[data-review-group]");
+  if (reviewButton) {
+    Object.assign(map, { group: reviewButton.dataset.reviewGroup, family: reviewButton.dataset.reviewFamily, segment: "", task: "" });
+    setRegion("all");
+    byId("drill-title")?.focus();
+  }
+  if (event.target.closest("[data-clear-scope]")) {
+    Object.assign(map, { group: "", family: "", segment: "", task: "" });
+    refreshScenario();
+    byId("search").focus({ preventScroll: true });
   }
 });
-dialog.addEventListener("close", () => {
-  if (document.activeElement !== byId("entry-title")) dialogOpener?.focus({ preventScroll: true });
-});
+byId("dialog-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener("close", () => dialogOpener?.focus({ preventScroll: true }));
 
-function renderDeal(method) {
-  byId("deal-content").innerHTML = `<h3>${encode(method.name)}</h3>
-    <dl class="deal-fields">
-      ${field("交易内容", method.offer)}
-      ${field("计费单位", method.basis)}
-      ${field("付款触发和账期", method.trigger)}
-      ${field("风险承担", method.risk)}
-      ${field("取证材料", method.verify)}
-    </dl>`;
-}
+for (const [key, label] of Object.entries(stageNames)) byId("case-stage").add(new Option(label, key));
+for (const [key, label] of formGroups) byId("case-form").add(new Option(label, key));
+for (const [key, label] of Object.entries(qualification.routes)) byId("case-route").add(new Option(label, key));
+for (const type of siteTypes) byId("case-type").add(new Option(type, type));
 
-const dealMenu = byId("deal-menu");
-dealMenu.innerHTML = methods.map((method, index) =>
-  `<button type="button" data-method="${method.id}" aria-pressed="${index === 0}">${encode(method.name)}</button>`
-).join("");
-dealMenu.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-method]");
-  if (!button) return;
-  setPressed(dealMenu, button);
-  renderDeal(methods.find((item) => item.id === button.dataset.method));
-});
-
-const paths = {
-  tools: "验证跨站可复用的部署环节，如标定、接口、异常处理和远程运维。用部署工时、上线周期或停机时长证明价值，再确认预算由客户还是集成商承担。",
-  raas: "优先核对可独立计量的合格任务、利用率和人工接管成本。以客户愿意购买的服务水平及结算周期测算单站贡献与垫资。"
-};
-const reviews = new Map();
-let entryPath = "tools";
-let focusScenario = "";
-
-function reviewKey() {
-  return JSON.stringify([focusScenario, entryPath]);
-}
-function currentReview() {
-  const key = reviewKey();
-  if (!reviews.has(key)) reviews.set(key, { checked: new Set(), note: "" });
-  return reviews.get(key);
-}
-
-function assess(segment, task) {
-  focusScenario = `${segment} × ${task}`;
-  renderEntry();
-  byId("entry-title").tabIndex = -1;
-  byId("entry-title").focus({ preventScroll: true });
-  byId("entry").scrollIntoView({ block: "start" });
-}
-
-function updateProgress() {
-  byId("entry-progress").textContent = `${currentReview().checked.size} / ${criteria.length} 项已有证据`;
-}
-
-function renderEntry() {
-  const review = currentReview();
-  byId("entry-banner").innerHTML = `<strong>${encode(focusScenario || "切入假设")}</strong><p>${encode(paths[entryPath])}</p>`;
-  byId("checklist").innerHTML = criteria.map((item, index) => `
-    <label class="check-row">
-      <input type="checkbox" value="${index}" ${review.checked.has(String(index)) ? "checked" : ""}>
-      <span><strong>${encode(item.name)} · ${encode(item.question)}</strong><span>${encode(item.require)}</span></span>
-    </label>`).join("");
-  byId("next-evidence").value = review.note;
-  updateProgress();
-}
-
-byId("entry-toggle").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-entry]");
-  if (!button) return;
-  entryPath = button.dataset.entry;
-  setPressed(byId("entry-toggle"), button);
-  renderEntry();
-});
-
-byId("checklist").addEventListener("change", ({ target }) => {
-  const checked = currentReview().checked;
-  if (target.checked) checked.add(target.value);
-  else checked.delete(target.value);
-  updateProgress();
-});
-byId("next-evidence").addEventListener("input", ({ target }) => { currentReview().note = target.value; });
-byId("clear-entry").addEventListener("click", () => {
-  reviews.delete(reviewKey());
-  renderEntry();
-});
-
-byId("playbook").innerHTML = playbook.map((step, index) =>
-  `<details ${index === 0 ? "open" : ""}><summary>${encode(step.name)}</summary><p>${encode(step.description)}</p></details>`
-).join("");
-
-renderMatrix();
-renderDrill();
-renderCases();
-renderDeal(methods[0]);
-renderEntry();
+renderOverview();
+renderCoverageIndex();
+renderQualification();
+setRegion("all");
