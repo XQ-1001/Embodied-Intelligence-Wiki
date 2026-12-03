@@ -2,7 +2,8 @@ window.deploymentQualification = {
   references: [
     { label: "RT-2 论文 · 视觉、语言到机器人动作的学习", url: "https://arxiv.org/abs/2307.15818" },
     { label: "易思维 · 一汽-大众长春漆面修复产线", url: "https://www.isv-tech.com/hangyenews/990.html" },
-    { label: "智元 · 龙旗南昌工厂实线部署", url: "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60" }
+    { label: "智元 · 龙旗南昌工厂实线部署", url: "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60" },
+    { label: "盖世汽车 · 机器人产业企业名录", url: "https://www.gasgoo.com/robot/data/" }
   ],
   rules: [
     ["传统自动化", "工装、标记或预编程序约束了对象、位置、路线或动作顺序，例如固定节拍焊接、标准货到人搬运。"],
@@ -10,6 +11,7 @@ window.deploymentQualification = {
     ["纳入本研究的具身智能", "机器人针对现场变化重新选目标、规划或修正动作。可采用学习模型，也可采用可验证的感知、规划、控制系统。"]
   ],
   gates: [
+    "逐家检索 Wiki 中有应用方向的主体，核对供应商官网、客户披露、政府公告、行业机构与可靠媒体。覆盖以可复核的公开证据为准。",
     "采用具名客户或运营方、独立现场或明确运营范围、具体工序、机器人与阶段证据。",
     "针对每项工序指出触发动作变化的变量，例如混料姿态、缺陷几何、杂草位置或道路参与者。常规避障、标记导航、固定程序及单纯遥控无法单独满足准入条件。",
     "同一方案的多个点位合并为代表案例。只有公开证据能指出作业对象、动作、环境约束、监督方式、商业交付或独立可解释的结果差异时，才分别计数。地点、品牌名单和装机数量本身不能证明案例差异。",

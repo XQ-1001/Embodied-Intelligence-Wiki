@@ -88,7 +88,7 @@ h2 { font-size: clamp(26px, 3vw, 43px); letter-spacing: -.058em; }
 .drill-cases { display: grid; gap: 5px; margin-top: 6px; }
 .drill-cases button { display: flex; justify-content: space-between; text-align: left; align-items: center; gap: 9px; border: 1px solid #dce7da; border-radius: 5px; padding: 7px 8px; background: white; font-size: 12px; font-weight: 650; }
 .drill-cases button:hover { border-color: var(--green); }
-.drill-cases small { color: var(--dim); white-space: nowrap; }
+.drill-cases small { color: var(--dim); max-width: 64%; text-align: right; overflow-wrap: anywhere; }
 .muted { color: var(--dim); font-size: 13px; }
 
 .case-filters { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-bottom: 16px; }
@@ -244,13 +244,7 @@ dialog::backdrop { background: #0c1b17b3; }
 .matrix-table button.regional { color: #53665c; background: #f1f5f2; }
 .matrix-table button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: white; }
 .searched-swatch { background: #faf1dc; border-color: #e4d4ad; }
-.coverage-index { margin-top: 14px; }
-.coverage-index ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 4px 14px; list-style: none; padding: 0; margin: 8px 0 0; }
-.coverage-index li { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-right: 4px; }
-.coverage-index li small { color: var(--dim); white-space: nowrap; }
 .coverage-description { color: var(--dim); font-size: 14px; }
-.coverage-sources, .coverage-queries ul { padding-left: 18px; font-size: 13px; overflow-wrap: anywhere; }
-.coverage-sources li + li, .coverage-queries li + li { margin-top: 4px; }
+.coverage-sources { padding-left: 18px; font-size: 13px; overflow-wrap: anywhere; }
+.coverage-sources li + li { margin-top: 4px; }
 .coverage-sources a { color: var(--green); }
-.coverage-queries { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
-.coverage-queries summary { cursor: pointer; font-size: 14px; font-weight: 680; }

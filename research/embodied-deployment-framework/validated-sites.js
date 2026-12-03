@@ -5,8 +5,8 @@ window.deploymentValidatedSites = [
     "segment": "3C电子",
     "family": "A",
     "task": "测试工位上下料",
-    "vendor": "智元创新（AGIBOT）",
-    "role": "本体商",
+    "vendor": "智元机器人／星源智机器人",
+    "role": "智元提供精灵 G2 本体和现场部署，星源智提供 T5 具身大脑。",
     "country": "中国",
     "region": "cn",
     "id": "N14",
@@ -37,7 +37,17 @@ window.deploymentValidatedSites = [
       {
         "label": "智元 · 多模态、力控及强化学习说明（2026-11）",
         "url": "https://www.agibot.com/news/agibot-wins-unido-award-for-embodied-ai-in-manuf-7j2cwx"
+      },
+      {
+        "label": "自动化网 · 南昌同一产线的星源智 T5 技术角色",
+        "url": "https://www.zidonghua.com.cn/news/exhibition/85238.html"
       }
+    ],
+    "aliases": [
+      "智元",
+      "AGIBOT",
+      "星源智",
+      "Spirit AI"
     ]
   },
   {
@@ -235,7 +245,7 @@ window.deploymentValidatedSites = [
     "family": "E",
     "task": "货架取货与交付",
     "vendor": "银河通用",
-    "role": "本体商",
+    "role": "机器人提供方及零售方案运营方",
     "country": "中国",
     "region": "cn",
     "id": "CN-GALBOT",
@@ -266,6 +276,77 @@ window.deploymentValidatedSites = [
       {
         "label": "中关村科学城 · 大融城首店图片",
         "url": "https://www.ncsti.gov.cn/kjdt/scyq/zgckxc/zgcdt/202508/t20250808_215463.html"
+      }
+    ],
+    "aliases": [
+      "银河通用机器人",
+      "Galbot",
+      "银河太空舱"
+    ],
+    "relatedSites": [
+      {
+        "site": "北京 · 颐和园",
+        "note": "央视报道该地标设有已落地太空舱，机器人承担店内点单、取货与交付。",
+        "source": {
+          "label": "央视 · 具名太空舱落地点位",
+          "url": "https://1118.cctv.com/2026/03/10/ARTIlnvRQ1INxIjxB7RTz0mO260310.shtml"
+        }
+      },
+      {
+        "site": "上海 · 外滩",
+        "note": "央视报道该地标设有已落地太空舱，机器人承担店内点单、取货与交付。",
+        "source": {
+          "label": "央视 · 具名太空舱落地点位",
+          "url": "https://1118.cctv.com/2026/03/10/ARTIlnvRQ1INxIjxB7RTz0mO260310.shtml"
+        }
+      },
+      {
+        "site": "浙江杭州 · 西湖",
+        "note": "央视报道该地标设有已落地太空舱，机器人承担店内点单、取货与交付。",
+        "source": {
+          "label": "央视 · 具名太空舱落地点位",
+          "url": "https://1118.cctv.com/2026/03/10/ARTIlnvRQ1INxIjxB7RTz0mO260310.shtml"
+        }
+      },
+      {
+        "site": "四川成都 · 春熙路",
+        "note": "央视报道该地标设有已落地太空舱，机器人承担店内点单、取货与交付。",
+        "source": {
+          "label": "央视 · 具名太空舱落地点位",
+          "url": "https://1118.cctv.com/2026/03/10/ARTIlnvRQ1INxIjxB7RTz0mO260310.shtml"
+        }
+      },
+      {
+        "site": "福建厦门 · 鼓浪屿",
+        "note": "央视报道该地标设有已落地太空舱，机器人承担店内点单、取货与交付。",
+        "source": {
+          "label": "央视 · 具名太空舱落地点位",
+          "url": "https://1118.cctv.com/2026/03/10/ARTIlnvRQ1INxIjxB7RTz0mO260310.shtml"
+        }
+      },
+      {
+        "site": "湖南长沙 · 国金广场",
+        "note": "央视报道该地标设有已落地太空舱，机器人承担店内点单、取货与交付。",
+        "source": {
+          "label": "央视 · 具名太空舱落地点位",
+          "url": "https://1118.cctv.com/2026/03/10/ARTIlnvRQ1INxIjxB7RTz0mO260310.shtml"
+        }
+      },
+      {
+        "site": "贵州贵阳 · 青岩古镇",
+        "note": "央视报道该地标设有已落地太空舱，机器人承担店内点单、取货与交付。",
+        "source": {
+          "label": "央视 · 具名太空舱落地点位",
+          "url": "https://1118.cctv.com/2026/03/10/ARTIlnvRQ1INxIjxB7RTz0mO260310.shtml"
+        }
+      },
+      {
+        "site": "江苏苏州 · 狮子山",
+        "note": "央视报道该地标设有已落地太空舱，机器人承担店内点单、取货与交付。",
+        "source": {
+          "label": "央视 · 具名太空舱落地点位",
+          "url": "https://1118.cctv.com/2026/03/10/ARTIlnvRQ1INxIjxB7RTz0mO260310.shtml"
+        }
       }
     ]
   },

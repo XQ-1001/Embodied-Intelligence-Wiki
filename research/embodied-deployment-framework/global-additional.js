@@ -24,9 +24,17 @@ window.deploymentAdditional = [
       {
         "label": "澎湃新闻 · 药师与机器人同店作业",
         "url": "https://www.thepaper.cn/newsDetail_forward_34179567"
+      },
+      {
+        "label": "银河通用 · 虹漕路店及药师与机器人分工",
+        "url": "https://mp.weixin.qq.com/s/jFPDTeeajsbifXMe_T8j_A"
       }
     ],
-    "region": "cn"
+    "region": "cn",
+    "aliases": [
+      "银河通用机器人",
+      "Galbot"
+    ]
   },
   {
     "country": "中国",

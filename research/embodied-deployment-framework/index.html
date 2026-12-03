@@ -19,6 +19,24 @@
   <script src="coverage-field.js" defer></script>
   <script src="coverage-service.js" defer></script>
   <script src="coverage-transport.js" defer></script>
+  <script src="verified-deployments.js" defer></script>
+  <script src="deployment-china.js" defer></script>
+  <script src="deployment-international.js" defer></script>
+  <script src="deployment-field-expansion.js" defer></script>
+  <script src="deployment-agriculture.js" defer></script>
+  <script src="wiki-industrial-sites.js" defer></script>
+  <script src="wiki-overseas-a-m.js" defer></script>
+  <script src="wiki-overseas-n-z.js" defer></script>
+  <script src="wiki-service-sites.js" defer></script>
+  <script src="wiki-health-sites.js" defer></script>
+  <script src="wiki-followup-humanoid.js" defer></script>
+  <script src="wiki-followup-industrial.js" defer></script>
+  <script src="wiki-followup-overseas.js" defer></script>
+  <script src="wiki-followup-service.js" defer></script>
+  <script src="wiki-china-industry.js" defer></script>
+  <script src="wiki-china-logistics.js" defer></script>
+  <script src="wiki-china-services.js" defer></script>
+  <script src="wiki-china-field.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -32,7 +50,7 @@
         <a href="#transactions">商业与付款</a>
         <a href="#qualification">收录口径</a>
       </nav>
-      <span class="version"><i></i> 2026-12-02 · 去重与补查</span>
+      <span class="version"><i></i> 2026-12-03</span>
     </div>
   </header>
   <main class="shell" id="main">
@@ -53,11 +71,11 @@
     <p class="overview-stages" id="overview-stages" aria-label="部署阶段分布"></p>
     <section class="section" id="matrix" aria-labelledby="matrix-title">
       <div class="section-head">
-        <div><p class="kicker section-kicker">场景地图</p><h2 id="matrix-title">从行业下钻到工序</h2><p>点选数字查看有实质差异的现场案例。点选「待证」或「不适用」查看检索词、最接近的证据和判断依据。</p></div>
+        <div><p class="kicker section-kicker">场景地图</p><h2 id="matrix-title">从行业下钻到工序</h2><p>点选数字查看有实质差异的现场案例。点选「待证」查看该工序的证据缺口。</p></div>
         <div class="toggle" id="region-control" role="group" aria-label="地图样本地域">
           <button type="button" data-region="all" aria-pressed="true">全球</button>
           <button type="button" data-region="cn" aria-pressed="false">中国</button>
-          <button type="button" data-region="overseas" aria-pressed="false">海外</button>
+          <button type="button" data-region="overseas" aria-pressed="false">海外合计</button>
         </div>
       </div>
       <div class="matrix-layout">
@@ -67,10 +85,6 @@
         </div>
         <aside class="drill" id="drill" aria-live="polite" aria-label="选中场景明细"></aside>
       </div>
-      <details class="appendix coverage-index" id="coverage-index">
-        <summary id="coverage-summary">查看全球逐格补查</summary>
-        <div id="coverage-list"></div>
-      </details>
     </section>
 
     <section class="section" id="cases" aria-labelledby="cases-title">
@@ -80,8 +94,8 @@
       </div>
       <div class="selection-line" id="case-scope"></div>
       <div class="case-filters" role="search" aria-label="筛选站点案例">
-        <label class="search-field"><span>搜客户、厂商或工序</span><input id="search" type="search" placeholder="搜索客户、厂商或工序"></label>
-        <label><span>地域</span><select id="case-region" aria-label="筛选地域"><option value="all">全球</option><option value="cn">中国</option><option value="overseas">海外</option></select></label>
+        <label class="search-field"><span>搜客户、地点、厂商或工序</span><input id="search" type="search" placeholder="搜索客户、地点、厂商或工序"></label>
+        <label><span>地域</span><select id="case-region" aria-label="筛选地域"><option value="all">全球</option><option value="cn">中国</option><option value="overseas">海外合计</option></select></label>
         <label><span>国家或地区</span><select id="case-country"><option value="all">全部国家或地区</option></select></label>
         <label><span>地点类型</span><select id="case-type"><option value="all">全部地点类型</option></select></label>
         <label><span>部署证据</span><select id="case-stage" aria-label="筛选部署证据"><option value="all">全部部署阶段</option></select></label>
@@ -109,7 +123,7 @@
     </section>
 
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>具身智能实际应用研究</span><span>公开证据检索截至 2026-12-02</span><a href="#top">回到顶部</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>具身智能实际应用研究</span><span>公开证据检索截至 2026-12-03</span><a href="#top">回到顶部</a></div></footer>
 
   <dialog id="case-dialog" aria-labelledby="dialog-title">
     <div class="dialog-scroll">

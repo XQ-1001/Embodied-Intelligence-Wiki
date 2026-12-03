@@ -4,7 +4,7 @@ const stageNames = {
   live: "已投运", running: "已披露持续作业", accepted: "已验收",
   pilot: "现场试运行或验证", demonstration: "现场示范", ended: "项目期结束"
 };
-const regionNames = { all: "全球", cn: "中国", overseas: "海外" };
+const regionNames = { all: "全球", cn: "中国", overseas: "海外合计" };
 const siteTypes = ["实体站点", "独立线路", "运营区"];
 const pageSize = 15;
 const byId = (id) => document.getElementById(id);
@@ -20,24 +20,50 @@ const formGroups = [
   ["water", "水面与水下", /水面|水下|无人船/],
   ["wearable", "可穿戴与康复", /外骨骼|康复/]
 ];
+const vendorAliases = [
+  [/\bfigure\b/i, "Figure AI"],
+  [/fanuc|发那科|發那科/i, "发那科 發那科 FANUC Corporation"],
+  [/yaskawa|motoman|安川/i, "安川电机 安川電機 Yaskawa Electric Motoman"],
+  [/kuka|库卡|庫卡/i, "库卡 庫卡 KUKA Robotics"]
+];
 const sectorBySegment = { 农业: "G10", 建筑: "G11", 医疗机构: "G12", 康复医疗: "G12" };
 const studies = [
-  window.coverageIndustrial, window.coverageField, window.coverageService, window.coverageTransport
+  window.coverageIndustrial, window.coverageField, window.coverageService, window.coverageTransport,
+  window.verifiedDeployments, window.deploymentFieldExpansion
 ];
 const reviews = Object.assign({}, ...studies.map((study) => study.reviews));
-const records = [
+const sourceRecords = [
   ...window.deploymentValidatedSites,
   ...window.deploymentIndustrial,
   ...window.deploymentField,
   ...window.deploymentService,
   ...window.deploymentMobility,
   ...window.deploymentAdditional,
-  ...studies.flatMap((study) => study.records)
-].map((item) => ({
+  ...studies.flatMap((study) => study.records),
+  ...window.deploymentChinaMore,
+  ...window.deploymentInternationalMore,
+  ...window.deploymentAgriculture,
+  ...window.wikiIndustrialSites,
+  ...window.wikiOverseasAM,
+  ...window.wikiOverseasNZ,
+  ...window.wikiServiceSites,
+  ...window.wikiHealthSites,
+  ...window.wikiFollowupHumanoid,
+  ...window.wikiFollowupIndustrial,
+  ...window.wikiFollowupOverseas,
+  ...window.wikiFollowupService,
+  ...window.wikiChinaIndustry,
+  ...window.wikiChinaLogistics,
+  ...window.wikiChinaServices,
+  ...window.wikiChinaField
+];
+const industryFor = (item) => (item.segment === "医药" && item.family === "E" ? "G12" : sectorBySegment[item.segment]) || item.industry;
+const records = sourceRecords.map((item) => ({
   ...item,
-  industry: (item.segment === "医药" && item.family === "E" ? "G12" : sectorBySegment[item.segment]) || item.industry,
+  industry: industryFor(item),
   segment: item.segment === "医药" && item.family === "E" ? "医疗机构" : item.segment,
-  siteType: item.siteType || "实体站点"
+  siteType: item.siteType || "实体站点",
+  relatedSites: item.relatedSites || []
 }));
 const recordById = new Map(records.map((item) => [item.id, item]));
 const globalCells = new Set(records.map((item) => item.industry + item.family));
@@ -50,6 +76,7 @@ const cellStates = {
 const cellState = (key) => globalCells.has(key) ? "regional" : reviews[key]?.status || "pending";
 const allTransactions = [
   ...window.deploymentValidatedTransactions,
+  ...window.verifiedDeployments.transactions,
   ...records.filter((item) => item.commercial).map((item) => ({
     ...item.commercial, sites: [item.id], provider: item.vendor
   }))
@@ -97,10 +124,15 @@ function renderOverview() {
   const local = records.filter((item) => item.region === "cn").length;
   const types = count(records, "siteType");
   const scenarios = new Set(records.map((item) => JSON.stringify([item.industry, item.segment, item.task])));
-  const entityCount = new Set(records.filter((item) => item.siteType === "实体站点")
-    .map((item) => item.country + "|" + (item.facility || item.site))).size;
+  const countries = new Set(records.flatMap((item) => [item.country, ...item.relatedSites.map((location) => location.country || item.country)]));
+  const entitySites = records.filter((item) => item.siteType === "实体站点")
+    .map((item) => item.country + "|" + (item.facility || item.site));
+  const relatedSites = records.flatMap((item) => item.relatedSites
+    .filter((location) => !location.siteType || location.siteType === "实体站点")
+    .map((location) => (location.country || item.country) + "|" + (location.facility || location.site)));
+  const entityCount = new Set([...entitySites, ...relatedSites]).size;
   const columns = [
-    ["有实质差异的部署案例", records.length + " 条", "中国 " + local + " · 海外 " + (records.length - local) + " · " + count(records, "country").size + " 个国家或地区"],
+    ["有实质差异的部署案例", records.length + " 条", "中国 " + local + " · 海外合计 " + (records.length - local) + " · 共 " + countries.size + " 个国家或地区"],
     ["部署地点", entityCount + " 个可识别实体地点", (types.get("实体站点") || 0) + " 条实体案例 · " + (types.get("独立线路") || 0) + " 条线路案例 · " + (types.get("运营区") || 0) + " 条运营区案例"],
     ["行业 × 工序覆盖", globalCells.size + " / " + (industries.length * families.length) + " 个组合有案例", scenarios.size + " 个细分场景 · " + count(records, "task").size + " 种工序"]
   ];
@@ -111,20 +143,6 @@ function renderOverview() {
     .map(([key, total]) => stageNames[key] + " " + total).join(" · ");
 }
 
-function renderCoverageIndex() {
-  const gaps = industries.flatMap((industry) => families.filter((family) => !globalCells.has(industry.id + family.id))
-    .map((family) => ({ industry, family, review: reviews[industry.id + family.id] })));
-  const searched = gaps.filter(({ review }) => review?.status === "searched").length;
-  const notApplicable = gaps.filter(({ review }) => review?.status === "notApplicable").length;
-  const pending = gaps.length - searched - notApplicable;
-  byId("coverage-summary").textContent = "逐格补查 · " + searched + " 个待证 · " + notApplicable + " 个不适用"
-    + (pending ? " · " + pending + " 个待复核" : "");
-  byId("coverage-list").innerHTML = '<p class="muted">「待证」指已按所列检索词核查公开材料，仍缺入库证据。「不适用」按该行业与工序的统计定义判定。</p>'
-    + '<ul>' + gaps.map(({ industry, family, review }) => '<li><button type="button" class="text-button" data-review-group="'
-      + industry.id + '" data-review-family="' + family.id + '">' + industry.name + ' × ' + family.name
-      + '</button><small>' + cellStates[review?.status || "pending"][0] + '</small></li>').join("") + '</ul>';
-}
-
 function renderQualification() {
   const types = qualification.rules.map(([name, description]) =>
     '<article><h3>' + encode(name) + '</h3><p>' + encode(description) + '</p></article>'
@@ -133,7 +151,7 @@ function renderQualification() {
   const sources = qualification.references.map(({ url, label }) => sourceLink(url, label)).join(" · ");
   byId("qualification-content").innerHTML = '<div class="findings-grid">' + types + '</div>'
     + '<div class="definition"><h3>取证与统计</h3><ul>' + rules + '</ul>'
-    + '<p>案例数按实际任务和差异计数。实体地点数按可识别现场统计。项目规模与设备台数在案例详情中披露。逐格补查覆盖公开机构、业主、厂商及行业资料，范围和证据缺口可从地图点开查看。</p>'
+    + '<p>按实际部署地点归属地区，海外为多个国家和地区的合计。数字反映本研究核实的公开案例。案例按实际任务和工况差异计数，实体地点数包含同类案例下的其他已核实地点。项目规模与设备台数在案例详情中披露。待证工序可从地图点开查看具体的证据缺口。</p>'
     + '<p>' + sources + '</p></div>';
 }
 
@@ -164,15 +182,12 @@ function renderGap(title) {
   const key = map.group + map.family;
   const state = cellState(key);
   const review = reviews[key];
-  const queries = review?.queries || [];
   const sources = review?.sources || [];
   const reason = state === "regional" ? "切换到全球可查看该组合已有的案例。" : review?.description;
   return '<h3 tabindex="-1" id="drill-title">' + title + '</h3><p class="map-label">' + cellStates[state][1] + '</p>'
     + (reason ? '<p class="coverage-description">' + encode(reason) + '</p>' : '')
-    + (sources.length ? '<ul class="coverage-sources" aria-label="边界证据">' + sources.map(({ url, label }) =>
-      '<li>' + sourceLink(url, label) + '</li>').join("") + '</ul>' : '')
-    + (queries.length ? '<details class="coverage-queries"><summary>查看检索词（' + queries.length + '）</summary><ul>'
-      + queries.map((query) => '<li>' + encode(query) + '</li>').join("") + '</ul></details>' : '');
+    + (sources.length ? '<ul class="coverage-sources" aria-label="可复核来源">' + sources.map(({ url, label }) =>
+      '<li>' + sourceLink(url, label) + '</li>').join("") + '</ul>' : '');
 }
 
 function renderDrill() {
@@ -226,8 +241,14 @@ function matchingRecords() {
   const pattern = formGroups.find(([key]) => key === form)?.[2];
   const words = byId("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return records.filter((item) => {
-    const searchable = [item.id, item.country, item.customer, item.site, item.segment, item.task, item.operation, item.form, item.vendor].join(" ").toLowerCase();
-    return inRegion(item) && inScenario(item) && (country === "all" || country === item.country)
+    const searchable = [
+      item.id, item.country, item.customer, item.site, item.segment, item.task, item.operation, item.form, item.vendor, item.role,
+      ...vendorAliases.filter(([pattern]) => pattern.test(item.vendor)).map(([, names]) => names),
+      ...(item.aliases || []), ...item.relatedSites.map((location) => location.site)
+    ].join(" ").toLowerCase();
+    const inCountry = country === "all" || country === item.country
+      || item.relatedSites.some((location) => country === location.country);
+    return inRegion(item) && inScenario(item) && inCountry
       && (type === "all" || type === item.siteType) && (state === "all" || state === item.stage)
       && (route === "all" || route === item.route) && (!pattern || pattern.test(item.form))
       && words.every((word) => searchable.includes(word));
@@ -235,7 +256,7 @@ function matchingRecords() {
 }
 
 function photo(item) {
-  return '<figure><img src="' + encode(item.image) + '" alt="' + encode(item.imageAlt || item.title || item.operation)
+  return '<figure><img src="' + encode(item.image) + '" alt="' + encode(item.imageAlt || item.title || item.task)
     + '" loading="lazy"><figcaption>' + encode(item.credit) + '</figcaption></figure>';
 }
 
@@ -247,7 +268,7 @@ function renderRecords() {
   byId("featured").hidden = !illustrated.length;
   byId("case-grid").innerHTML = illustrated.map((item) =>
     '<article class="case-card">' + photo(item) + '<div class="case-copy"><span class="eyebrow">'
-    + encode(item.customer) + ' · ' + encode(item.task) + '</span><h3>' + encode(item.title || item.operation)
+    + encode(item.customer) + ' · ' + encode(item.task) + '</span><h3>' + encode(item.title || item.task)
     + '</h3>' + stage(item) + '<p>' + encode(item.technology) + '</p><div class="case-actions">'
     + '<button type="button" class="button" data-case="' + item.id + '">查看案例</button>'
     + sourceLink(item.demo, item.demoLabel || "查看演示") + '</div></div></article>'
@@ -256,7 +277,8 @@ function renderRecords() {
   recordPage = Math.min(recordPage, pages - 1);
   const rows = results.slice(recordPage * pageSize, (recordPage + 1) * pageSize).map((item) =>
     '<tr><td><button type="button" data-case="' + item.id + '">' + encode(item.customer)
-    + '</button><small>' + encode(item.site) + '</small><small>' + encode(item.country) + ' · ' + item.siteType + '</small></td>'
+    + '</button><small>' + encode(item.site) + '</small><small>' + encode(item.country) + ' · ' + item.siteType + '</small>'
+    + (item.relatedSites.length ? '<small>另有 ' + item.relatedSites.length + ' 个具名地点</small>' : '') + '</td>'
     + '<td>' + encode(item.task) + '<small>' + encode(item.segment) + '</small></td><td>' + encode(item.form)
     + '</td><td>' + encode(item.vendor) + '</td><td>' + stage(item) + '<small>' + qualification.routes[item.route] + '</small></td></tr>'
   ).join("");
@@ -324,7 +346,9 @@ function setRegion(region) {
     button.setAttribute("aria-pressed", String(button.dataset.region === region));
   }
   const country = byId("case-country");
-  const countries = sortNames(records.filter(inRegion).map((item) => item.country));
+  const countries = sortNames(records.filter(inRegion).flatMap((item) => [
+    item.country, ...item.relatedSites.map((location) => location.country).filter(Boolean)
+  ]));
   const selected = countries.includes(country.value) ? country.value : "all";
   country.innerHTML = '<option value="all">全部国家或地区</option>' + optionMarkup(countries, selected);
   country.value = selected;
@@ -380,6 +404,8 @@ function openCase(item, opener) {
   dialogOpener = opener;
   const terms = allTransactions.find((contract) => contract.sites.includes(item.id)) || {};
   const sources = item.sources.map((source) => '<li>' + sourceLink(source.url, source.label) + '</li>').join("");
+  const locations = item.relatedSites.map(({ site, note, source }) => '<li><strong>' + encode(site) + '</strong>'
+    + (note ? ' · ' + encode(note) : '') + ' ' + sourceLink(source.url, source.label) + '</li>').join("");
   byId("dialog-content").innerHTML = '<div class="case-detail' + (item.image ? ' has-photo' : '') + '">'
     + (item.image ? photo(item) : "") + '<div class="detail-copy"><span class="eyebrow">'
     + encode(item.customer) + ' · ' + encode(item.country) + ' · ' + item.siteType + '</span>'
@@ -387,13 +413,14 @@ function openCase(item, opener) {
     + '<dl class="deal-fields">' + field("具体地点", item.site) + field("细分行业与工序", item.segment + " × " + item.task)
     + field("机器人形态", item.form) + field("厂商与交付角色", [item.vendor, item.role].filter(Boolean).join(" · "))
     + field("现场任务", item.operation) + '</dl>'
-    + '<h3>收录依据</h3><p>' + encode(item.differentiation || item.operation) + '</p>'
-    + '<h3>感知怎样改变动作</h3><p>' + encode(item.technology)
-    + '</p><h3>部署与证据</h3><p>' + encode(item.outcome) + '</p><dl class="deal-fields">'
+    + '<h3>工况与差异</h3><p>' + encode(item.differentiation || item.operation) + '</p>'
+    + '<h3>感知与动作</h3><p>' + encode(item.technology)
+    + '</p><h3>部署与结果</h3><p>' + encode(item.outcome) + '</p><dl class="deal-fields">'
     + field("证据年份或期间", item.year) + field("技术路线", qualification.routes[item.route])
     + (item.grade ? field("证据说明", item.grade) : "") + '</dl><h3>商业与付款</h3>' + transactionFields(terms)
     + (terms.source ? '<p>' + sourceLink(terms.source.url, terms.source.label) + '</p>' : "")
     + (item.demo ? '<div class="case-actions detail-demo">' + sourceLink(item.demo, item.demoLabel || "查看演示", "button") + '</div>' : "")
+    + (locations ? '<h3>其他已核实地点</h3><ul>' + locations + '</ul>' : '')
     + '<h3>可复核来源</h3><ul>' + sources + '</ul></div></div>';
   dialog.showModal();
   dialog.querySelector(".dialog-scroll").scrollTop = 0;
@@ -402,12 +429,6 @@ function openCase(item, opener) {
 document.addEventListener("click", (event) => {
   const opener = event.target.closest("[data-case]");
   if (opener && recordById.has(opener.dataset.case)) openCase(recordById.get(opener.dataset.case), opener);
-  const reviewButton = event.target.closest("[data-review-group]");
-  if (reviewButton) {
-    Object.assign(map, { group: reviewButton.dataset.reviewGroup, family: reviewButton.dataset.reviewFamily, segment: "", task: "" });
-    setRegion("all");
-    byId("drill-title")?.focus();
-  }
   if (event.target.closest("[data-clear-scope]")) {
     Object.assign(map, { group: "", family: "", segment: "", task: "" });
     refreshScenario();
@@ -424,6 +445,5 @@ for (const [key, label] of Object.entries(qualification.routes)) byId("case-rout
 for (const type of siteTypes) byId("case-type").add(new Option(type, type));
 
 renderOverview();
-renderCoverageIndex();
 renderQualification();
 setRegion("all");
