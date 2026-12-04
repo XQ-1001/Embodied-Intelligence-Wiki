@@ -159,7 +159,7 @@ window.deploymentInternationalMore = [
     region: "overseas", country: "希腊", industry: "G4", segment: "植物基食品",
     family: "B", task: "植物基奶酪切丝、切片及送料压力调节",
     form: "TREIF CASAN 传感切削工作站", vendor: "JBT Marel／Makelis",
-    role: "设备供货、希腊渠道与现场支持", stage: "running", route: "modular", year: "2025",
+    role: "设备供货、希腊渠道与现场支持", stage: "live", route: "modular", year: "2025",
     operation: "用于植物基奶酪分切生产。块状原料受送料机构推送，由刀组加工成客户要求的规格。",
     technology: "进料时根据传感器数据调节切刀频率，自动控制液压送料压力。实体进料速度、切割动作与压力协同，减少软性原料受压变形。",
     differentiation: "对象是植物基奶酪的柔软块材。加工中的位置、进给和受压条件决定工序实际动作频率和压力。",

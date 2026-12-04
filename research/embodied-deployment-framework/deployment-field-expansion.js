@@ -16,7 +16,7 @@
       country: "中国", region: "cn", industry: "G6", segment: "环境治理", family: "A",
       task: "垃圾仓抓取、堆料、翻料与焚烧炉均衡投料",
       form: "三台抓斗桥式起重机、激光定位和外接 TCS 控制器", vendor: "绿色动力环保集团（集成供应商未披露）",
-      stage: "running", year: "2026",
+      stage: "accepted", year: "2026",
       technology: "雷达构建随来料变化的三维堆形，感知不同区域的料位和分布。TCS 控制器按作业状态和优先级决定三台起重机的任务、三轴联动和运行路径。",
       operation: "在真实垃圾仓自主完成抓料、堆料、倒料和投料。新旧控制系统并行，供三台焚烧炉并行生产。",
       outcome: "项目已验收。北京国资披露垃圾吊作业自动化效率达到 80%，未给出测量分母或吨料能耗。",
@@ -93,9 +93,9 @@
     },
     G5D: {
       status: "searched",
-      description: "英国核退役在 Sellafield 的 ARGO 手套箱验证由人持控制器遥控。D-Bay 热区泥浆作业由屏蔽墙后的人员操作，擦拭机器人参加远程示范。核废装桶、封盖的现场自主闭环仍待核实。",
+      description: "英国 Sellafield 已完成污染手套箱的远程拆解与安全包装。ARGO 手套箱验证和 D-Bay 热区清理披露了人工远程操控。核废装桶、封盖仍缺同一现场的自主感知、定位与动作证据。",
       queries: ["nuclear decommissioning autonomous waste packaging cask lid loading named nuclear site", "核废物 自主装桶 目标识别 现场部署"],
-      sources: [source("英国政府 · Sellafield ARGO 手套箱遥控操作", "https://www.gov.uk/government/news/rrobo-world-first-demonstrates-the-future-of-nuclear-clean-up-is-in-safe-hands"), source("英国政府 · D-Bay 热区清理方式", "https://www.gov.uk/government/news/robots-tackle-sellafields-notorious-radioactive-hot-spot")]
+      sources: [source("Sellafield Ltd · 污染手套箱远程拆解与安全包装", "https://www.gov.uk/government/news/sellafield-pioneers-safer-smarter-flat-pack-approach"), source("英国政府 · Sellafield ARGO 手套箱遥控操作", "https://www.gov.uk/government/news/rrobo-world-first-demonstrates-the-future-of-nuclear-clean-up-is-in-safe-hands"), source("英国政府 · D-Bay 热区清理方式", "https://www.gov.uk/government/news/robots-tackle-sellafields-notorious-radioactive-hot-spot")]
     },
     G6D: {
       status: "searched",
@@ -104,8 +104,8 @@
       sources: [a2aBaler, hbcSpec, source("Bollegraaf · Jansen HBC110 安装和七年融资租赁", "https://www.bollegraaf.com/stories/leasing-balers-as-a-solution/"), source("Bollegraaf · Ecogen HBC120S 实际工况", "https://www.bollegraaf.com/stories/ecogen-the-1000-kg-bales-from-the-bollegraaf-baler-are-a-game-changer/")]
     },
     G9D: {
-      status: "searched",
-      description: "道路货运场站可核验的自适应动作是挂接气管与拖车转运。公路端所见缠绕膜技术以设备描述、专利与演示为主，缺运输运营商的实际部署与感知控制证据。",
+      status: "notApplicable",
+      description: "道路交通类别覆盖车辆运行、车场车辆作业与道路设施服务。运输前后的货品包装与分装归入物流与零售。挂接气管与拖车转运归入车辆作业。",
       queries: ["trucking depot 3D vision adaptive pallet stretch wrapping installed by carrier", "公路货运场站 缠膜 托盘 机器人 自适应 包装"],
       sources: [source("Outrider · 芝加哥配送车场实际挂接作业", "https://www.outrider.ai/press-releases/outrider-completes-its-1000th-autonomous-zero-emission-trailer-move-at-georgia-pacific-distribution-center/"), source("美国交通部 · 运输机器人应用类别", "https://www.transportation.gov/sites/dot.gov/files/2026-08/Strategy%20Report%20on%20the%20State%20of%20Robotics%20in%20Transportation%20-%20508.pdf")]
     },

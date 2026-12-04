@@ -6,7 +6,7 @@ window.wikiChinaLogistics = [
     site: "浙江湖州 · 珀莱雅仓储物流中心",
     region: "cn", country: "中国", industry: "G7", segment: "美妆全渠道物流",
     family: "A", task: "识别不同箱型和托盘堆型后按需拆垛",
-    vendor: "星猿哲／中鼎集成", form: "六台拆垛机械臂与主动双目 3D 视觉", stage: "running", route: "modular", year: "2023",
+    vendor: "星猿哲／中鼎集成", form: "六台拆垛机械臂与主动双目 3D 视觉", stage: "live", route: "modular", year: "2023",
     role: "星猿哲提供视觉拆垛设备与规划软件，中鼎集成参与整仓升级",
     technology: "主动双目相机采集纸箱点云，深度学习识别箱型、位置和实际垛型。机器人按订单数量拆垛，并在托盘、缓存位与狭小通道约束下重新规划抓放轨迹。",
     operation: "从高密货架送来的整垛中按渠道订单抽取所需纸箱，余箱留在托盘上，取出的纸箱进入分拣线。",

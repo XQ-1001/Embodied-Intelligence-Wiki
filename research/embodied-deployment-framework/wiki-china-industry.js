@@ -7,7 +7,7 @@ window.wikiChinaIndustry = [
     region: "cn", country: "中国", industry: "G4", segment: "禽肉加工",
     family: "B", task: "按胸盖实测尺寸调整剔骨动作",
     form: "AMF-i 在线测量与可调剔骨机构",
-    vendor: "JBT Marel", stage: "running", route: "modular", year: "2024",
+    vendor: "JBT Marel", stage: "live", route: "modular", year: "2024",
     technology: "AMF-i 测量每个胸盖的实际尺寸，由剔骨模块随来料调整位置和动作，再提取胸肉。",
     operation: "在客户改造后的禽肉生产线加工不同规格的鸡胸部位，形成半片、蝴蝶片等成品。",
     outcome: "合同于 2023 年 4 月签署，改造完成后在 2024 年 3 月调试并启动生产。供应商披露整线能力为每小时 12,500 只。",

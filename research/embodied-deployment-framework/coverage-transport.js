@@ -26,8 +26,7 @@
       outcome: "地方政府案例确认公共道路试验。材料报告的识别率提升来自项目扫描测试，未披露封填长期耐久性。",
       demo: "https://lb2.local.gov.uk/case-studies/hertfordshire-county-council-ai-road-maintenance-robot", demoLabel: "查看地方政府案例",
       sources: [
-        source("英国地方政府协会 · 郡政府项目及道路试验", "https://lb2.local.gov.uk/case-studies/hertfordshire-county-council-ai-road-maintenance-robot"),
-        source("Engineers Ireland · 现场首测和封缝流程", "https://www.engineersireland.ie/Engineers-Journal/News/uk-council-deploys-worlds-first-pothole-fixing-robot")
+        source("英国地方政府协会 · 郡政府项目、裂缝处理及道路试验", "https://lb2.local.gov.uk/case-studies/hertfordshire-county-council-ai-road-maintenance-robot")
       ]
     },
     {

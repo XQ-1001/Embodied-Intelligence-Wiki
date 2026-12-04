@@ -82,7 +82,7 @@ window.verifiedDeployments = {
       "task": "商贸场所自主巡逻与风险识别",
       "form": "绝影 X30 四足机器人",
       "vendor": "云深处科技",
-      "stage": "running",
+      "stage": "live",
       "route": "modular",
       "year": "2026",
       "technology": "移动感知用于自主巡逻，设备识别结果用于安全风险和火情预警。",
@@ -113,7 +113,7 @@ window.verifiedDeployments = {
       "task": "牛只行为与牛舍环境巡检",
       "form": "山猫 M20 轮足机器人＋可见光云台＋热成像",
       "vendor": "云深处科技／云智慧",
-      "stage": "live",
+      "stage": "running",
       "route": "modular",
       "year": "2026",
       "technology": "机器人依据牛只动态位置和姿态调整观察机位与行进节奏，用可见光和热成像识别牛只行为和异常，低电时自动返桩。",
@@ -256,7 +256,7 @@ window.verifiedDeployments = {
       "task": "不同高度注塑站点主动取放周转箱",
       "form": "SOTO · 轮式自主料箱操作机器人",
       "vendor": "Magazino／Jungheinrich",
-      "stage": "running",
+      "stage": "live",
       "route": "modular",
       "year": "2023",
       "operation": "为厂内注塑工段送入备料箱并搬出空箱，在库房、过渡台和生产区之间交接小载具。",
@@ -312,7 +312,7 @@ window.verifiedDeployments = {
       "task": "铰接式运载车辆承载件焊缝定位与弧焊",
       "form": "多机器人焊接工作站",
       "vendor": "Valk Welding",
-      "stage": "running",
+      "stage": "live",
       "route": "modular",
       "year": "2026",
       "operation": "面向铰接式自卸运输设备生产，在焊装车间加工大型承载结构件。",
@@ -367,7 +367,7 @@ window.verifiedDeployments = {
       "task": "油籽预处理器夹层连接件的接触定位与螺旋焊接",
       "form": "TL-1800WGH · 机械臂＋五吨旋转台",
       "vendor": "Valk Welding",
-      "stage": "running",
+      "stage": "live",
       "year": "2025",
       "operation": "在车间将加热夹层间的锥形连接件与外板做螺旋焊接。",
       "technology": "每一轮作业前以焊丝快速接触工件，重新定位每个焊点。旋转台与机器人配合将接头送至适合姿态。",
@@ -643,7 +643,7 @@ window.verifiedDeployments = {
       "task": "余料线聚酯与聚丙烯抓取回收",
       "form": "AI 视觉分拣臂、自清洁吸盘",
       "vendor": "EverestLabs",
-      "stage": "running",
+      "stage": "live",
       "year": "2022",
       "technology": "在输送带混合来料中识别可回收塑料的类别与位置，机械臂吸取目标物并按分类分离。",
       "operation": "厂方在余料线安装两套分拣单元，回收 PET 和 PP。",
@@ -719,7 +719,7 @@ window.verifiedDeployments = {
       "task": "光选后再分流与聚丙烯纯度控制",
       "form": "AMP Cortex-C 紧凑型 AI 视觉分拣臂",
       "vendor": "AMP",
-      "stage": "running",
+      "stage": "live",
       "year": "未披露",
       "technology": "在光选后的混合塑料中识别外观接近的 PP 与 PET，根据来料目标类别选择抓取对象，配合既有分流和部分回流路径。",
       "operation": "采用州环境部门补助和县级配套，采购三套紧凑单元。周末停线安装，次周恢复运行。",
@@ -762,7 +762,7 @@ window.verifiedDeployments = {
       "task": "未预分选城市固废分流并提取有机物",
       "form": "AMP ONE 厂级视觉、机械臂和气流分选系统",
       "vendor": "AMP／Commonwealth Sortation",
-      "stage": "running",
+      "stage": "live",
       "year": "2026",
       "technology": "相机识别混合来料的可回收材料和有机物，系统随目标类别和位置调用机械分选或气流剔选。",
       "operation": "Portsmouth 现场经历近两年试点。2026 年既有场地扩容并通过正式验收，运营由技术服务商承担。",
@@ -953,7 +953,7 @@ window.verifiedDeployments = {
       "vendor": "Tutor Intelligence",
       "form": "Cassie 视觉操作臂与吸取末端",
       "route": "model",
-      "stage": "running",
+      "stage": "live",
       "technology": "Turing 模型从相机获取箱体、托盘和目标堆叠状态，用现场观测调整抓放动作。",
       "operation": "终端码垛支持 Productiv 的配套组装、合同包装和定制履约。",
       "differentiation": "承担订单末端整箱码垛。该客户已有 UFACTORY／Blue Sky 的混品拣取与组套案例，两种设备、处理对象与工序可分别核实。达拉斯地点只计一次。",
@@ -989,7 +989,7 @@ window.verifiedDeployments = {
       "vendor": "Tutor Intelligence",
       "form": "Cassie 视觉操作臂与吸取末端",
       "route": "model",
-      "stage": "running",
+      "stage": "live",
       "technology": "Cassie 对箱体及托盘进行视觉感知，模型根据当前堆叠状态生成抓放动作。技术细节来自厂商型号资料。",
       "operation": "在食品厂末端搬箱和码垛。客户经理称 Lindon 现场有两台，马萨诸塞州 Greenfield 另有一台。",
       "differentiation": "用于食品制造端。Greenfield 的部署没有公开独立工况差异，计入同一方案的部署说明。",
@@ -1069,12 +1069,13 @@ window.verifiedDeployments = {
       "outcome": "厂商在 2026 年 11 月 APEC 服务汇总中披露机场现场作业，机场长期排班、吞吐与合同条款未披露。",
       "year": "2026",
       "title": "深圳宝安机场 · 手推车现场整理",
-      "demo": "https://ai2robotics.com/wp-content/uploads/2026/11/央视报道合集视频【已发布】11.23.mp4",
+      "demo": "https://ai2robotics.com/wp-content/uploads/2026/11/%E5%A4%AE%E8%A7%86%E6%8A%A5%E9%81%93%E5%90%88%E9%9B%86%E8%A7%86%E9%A2%91%E3%80%90%E5%B7%B2%E5%8F%91%E5%B8%83%E3%80%9111.23.mp4",
       "demoLabel": "查看 APEC 多场景报道合集",
       "sources": [
         {
-          "label": "智平方 · APEC 期间机场推车和新闻中心作业",
-          "url": "https://ai2robotics.com/智平方通过apec大考包揽生产力型通用智能机/"
+          "label": "智平方 · 11 月 24 日披露宝安机场手推车作业及多场景现场资料",
+          "url": "https://ai2robotics.com/%E6%99%BA%E5%B9%B3%E6%96%B9%E9%80%9A%E8%BF%87apec%E5%A4%A7%E8%80%83%E5%8C%85%E6%8F%BD%E7%94%9F%E4%BA%A7%E5%8A%9B%E5%9E%8B%E9%80%9A%E7%94%A8%E6%99%BA%E8%83%BD%E6%9C%BA/",
+          "lastChecked": "2026-12-04"
         }
       ],
       "aliases": [
@@ -1086,10 +1087,13 @@ window.verifiedDeployments = {
       "relatedSites": [
         {
           "site": "广东广州 · 广州白云国际机场",
-          "note": "南方日报报道已连续工作，承担手推车推送与导览。",
+          "country": "中国",
+          "siteType": "实体站点",
+          "note": "南方日报引述企业负责人称机器人不间断执行手推车推送和导览。报道未披露具体班次或装机量。深圳宝安机场的阶段单独记录。",
           "source": {
             "label": "南方日报 · 白云机场站点及工作内容",
-            "url": "https://news.southcn.com/node_54a44f01a2/e8cd0e7233.shtml"
+            "url": "https://news.southcn.com/node_54a44f01a2/e8cd0e7233.shtml",
+            "lastChecked": "2026-12-04"
           }
         }
       ]
@@ -1368,8 +1372,8 @@ window.verifiedDeployments = {
       ]
     },
     "G9D": {
-      "status": "searched",
-      "description": "道路运输方向的强案例是 Georgia-Pacific 芝加哥配送场站自动挂接挂车和制动气管，归入自主场内车辆与挂接工序。开放道路运输车场的自适应包装、封装或耗材操作仍无具名闭环。",
+      "status": "notApplicable",
+      "description": "本报告的道路交通覆盖车辆运行、站场车辆作业与道路设施服务。运输前后的货品包装、封箱与分装归入物流与零售。拖车挂接和制动气管连接归入车辆作业。",
       "queries": [
         "road freight depot adaptive robotic packaging named site",
         "公路运输 场站 机器人 自适应 包装 装袋 具名项目"

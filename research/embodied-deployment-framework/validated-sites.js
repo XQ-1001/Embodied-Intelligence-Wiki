@@ -13,13 +13,13 @@ window.deploymentValidatedSites = [
     "title": "平板电脑混线测试上下料",
     "site": "江西南昌 · 龙旗科技量产工厂",
     "form": "智元精灵 G2 · 轮式双臂人形机器人",
-    "stage": "running",
+    "stage": "live",
     "route": "model",
     "year": "2026",
     "grade": "供应商公开工况，含客户代表陈述",
     "operation": "从在制品流转环节取平板，放进多媒体测试夹具，启动测试并按结果分流。",
     "technology": "多模态感知和双臂力控用于定位、取放与对位。供应商将实机强化学习、仿真验证与端侧控制用于混型号测试工位。",
-    "outcome": "已接入真实量产线。供应商披露 6 天公开验证，累计运行超过 64 小时。试验窗之外的自主率、跨班接管和合同验收仍待核验。",
+    "outcome": "智元于 2026 年 4 月披露多台机器人正式接入龙旗南昌量产线，累计运行超过 140 小时。6 月另有六天现场公开验证，累计运行超过 64 小时。公开材料未披露常规班次的观察窗口、接管频次和合同验收。",
     "image": "assets/ai-longcheer.jpg",
     "imageAlt": "龙旗南昌平板电脑量产测试工位上的精灵 G2",
     "credit": "南昌量产工位 · 智元机器人",
@@ -28,11 +28,13 @@ window.deploymentValidatedSites = [
     "sources": [
       {
         "label": "智元 · 真实量产环境、技术及阶段（2026-04）",
-        "url": "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60"
+        "url": "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60",
+        "lastChecked": "2026-12-04"
       },
       {
         "label": "智元 · 现场验证结果（2026-06）",
-        "url": "https://www.agibot.com/news/newsroom/agibot-concludes-six-day-real-factory-li-83"
+        "url": "https://www.agibot.com/news/newsroom/agibot-concludes-six-day-real-factory-li-83",
+        "lastChecked": "2026-12-04"
       },
       {
         "label": "智元 · 多模态、力控及强化学习说明（2026-11）",
@@ -111,7 +113,7 @@ window.deploymentValidatedSites = [
     "grade": "客户现场报道、属地报道与供件视频",
     "operation": "从杂乱堆叠的纸箱、软包和异形件中选择包裹，调整面单方向和摆放间距，送入原有分拣设备。",
     "technology": "3D／多模态感知和自主决策决定抓取与投放。项目通过收集现场快件数据训练分拣动作，支持异常件识别和人工兜底。",
-    "outcome": "2026 年 8 月属地报道披露常态化作业、13 台以及单机峰值 1,200 件／小时。峰值和班次平均产出需分别核查。",
+    "outcome": "2026 年 3 月引入江高邮件处理中心，8 月属地报道确认已进入常态生产。单机供件峰值为 1,200 件／小时。报道所述 13 台为广州邮区中心机器人数量，江高同型号设备数和班次平均产出仍待核实。",
     "image": "assets/ai-post.jpg",
     "imageAlt": "江高邮件处理中心内的包裹抓取机器人",
     "credit": "江高邮件处理中心 · 新华社／中国邮政",
@@ -120,11 +122,13 @@ window.deploymentValidatedSites = [
     "sources": [
       {
         "label": "中国邮政 · 江高现场与多模态决策",
-        "url": "https://www.chinapost.com.cn/cn/report/2606/0746-1.html"
+        "url": "https://www.chinapost.com.cn/cn/report/2606/0746-1.html",
+        "lastChecked": "2026-12-04"
       },
       {
         "label": "广州市白云区融媒体中心 · 训练、部署与运行（2026-08）",
-        "url": "https://guangzhoubaiyun.gz-cmc.com/pages/2026/08/18/80ead05177a04c239895afc6aab7028c.html"
+        "url": "https://guangzhoubaiyun.gz-cmc.com/pages/2026/08/18/80ead05177a04c239895afc6aab7028c.html",
+        "lastChecked": "2026-12-04"
       }
     ]
   },

@@ -70,7 +70,7 @@ window.coverageService = {
       "task": "机坪行李自主牵引",
       "form": "无人驾驶牵引车",
       "vendor": "Aurrigo／机场运营方",
-      "stage": "running",
+      "stage": "live",
       "route": "modular",
       "year": "2026",
       "operation": "在机场控制区内牵引待转运的旅客行李。",
@@ -97,7 +97,7 @@ window.coverageService = {
       "task": "货架视觉巡检与缺货价签核查",
       "form": "Tally · 轮式货架巡检机器人",
       "vendor": "Simbe Robotics",
-      "stage": "running",
+      "stage": "live",
       "route": "modular",
       "year": "2025",
       "operation": "在营业卖场采集货架陈列、库存和价签信息。",
@@ -159,7 +159,7 @@ window.coverageService = {
       "task": "商品尺寸感知与按需制袋或制箱",
       "form": "纸袋与纸板包装工作站",
       "vendor": "Amazon",
-      "stage": "running",
+      "stage": "live",
       "route": "modular",
       "year": "2023",
       "operation": "逐件测量订单商品，然后制出包裹所需纸袋或瓦楞纸包装。",
@@ -186,7 +186,7 @@ window.coverageService = {
       "task": "按订单组合计算与成形外箱",
       "form": "Packsize X5 · 按需制箱工作站",
       "vendor": "Packsize",
-      "stage": "running",
+      "stage": "live",
       "route": "modular",
       "year": "2026",
       "operation": "在履约仓按具体订单组合计算适合的尺寸并制作外箱。",
@@ -198,41 +198,6 @@ window.coverageService = {
         {
           "label": "Packsize · 具名 Toledo 履约部署",
           "url": "https://www.packsize.co.uk/case-study/dhl"
-        }
-      ]
-    },
-    {
-      "id": "cov-svc-helsingborg",
-      "customer": "Port of Helsingborg",
-      "site": "赫尔辛堡港 · 集装箱当场试验区",
-      "region": "overseas",
-      "country": "瑞典",
-      "industry": "G7",
-      "segment": "港口集装箱维护",
-      "family": "F",
-      "task": "集装箱内腔识别与自主清扫",
-      "form": "Box Cleaner · 集装箱内腔作业机器人",
-      "vendor": "MCS Robotics",
-      "stage": "pilot",
-      "route": "modular",
-      "year": "2026",
-      "operation": "进入空集装箱，采集内腔图像并清除箱内残留物。",
-      "technology": "车载相机贯穿清洁周期获取箱内状态。厂商称根据箱内条件执行智能路径和清扫，性能需按港口试验评价。",
-      "differentiation": "箱内照明与残留物位置随集装箱变化，设备在受限空间内结合现场成像执行清扫。",
-      "outcome": "港方 2025 年宣布试验，供方随后披露设备在港于夏季运行并清洁集装箱。危险残留物处理和常态产能需另行取证。",
-      "siteType": "实体站点",
-      "sources": [
-        {
-          "label": "赫尔辛堡港 · 现场试验及适用范围",
-          "url": "https://www.port.helsingborg.se/en/2025/10/23/port-of-helsingborg-tests-autonomous-container-cleaning-in-collaboration-with-mcs-robotics/"
-        },
-        {
-          "label": "MCS Robotics · 过程成像与箱内清扫",
-          "url": "https://www.mcsrobotics.com/"
-        },
-        {
-          "label": "MCS Robotics · 后续箱内试验与清扫运行披露",
-          "url": "https://www.linkedin.com/posts/mcsrobotics_introducing-new-technology-into-an-established-activity-7504149330556084225-Tkt1"
         }
       ]
     },
@@ -279,7 +244,7 @@ window.coverageService = {
       "task": "图书视觉与射频盘点",
       "form": "图客 · 轮式移动盘点机器人",
       "vendor": "南京大学智能机器人研究院",
-      "stage": "running",
+      "stage": "live",
       "route": "modular",
       "year": "2026",
       "operation": "沿图书架自主扫描，定位馆藏和错放图书。",
@@ -326,33 +291,6 @@ window.coverageService = {
         {
           "label": "Food Robot Index · 门店试点后续及报道索引",
           "url": "https://foodrobotindex.com/location/chipotle-corona-del-mar-ca-hyphen-aml/"
-        }
-      ]
-    },
-    {
-      "id": "cov-svc-shahe",
-      "customer": "沙澧河景区",
-      "site": "河南漯河 · 沙澧河景区核心禁游水域",
-      "region": "cn",
-      "country": "中国",
-      "industry": "G8",
-      "segment": "景区与公共安全",
-      "family": "F",
-      "task": "异常落水识别与水面自主救援",
-      "form": "水面自主救援机器人与视觉监测网络",
-      "vendor": "中科院合肥物质科学研究院",
-      "stage": "live",
-      "route": "modular",
-      "year": "2024",
-      "operation": "监测景区河面异常，派发救援机器人前往指定水域。",
-      "technology": "岸基光学和热成像判别疑似落水并定位，机器人收到坐标后自主追踪，视觉焦距随距离变化。",
-      "differentiation": "目标漂移、可见光和视角随水域工况变化，机器人从粗定位进入近距跟踪。",
-      "outcome": "研发机构披露该景区 2024 年启用。独立真实救援次数和误报率未公开。",
-      "siteType": "实体站点",
-      "sources": [
-        {
-          "label": "中科院合肥物质科学研究院 · 沙澧河具名启用及控制说明",
-          "url": "https://hf.cas.cn/kxyj/kyjz/202411/t20241104_7416702.html"
         }
       ]
     },
@@ -552,16 +490,12 @@ window.coverageService = {
       "siteType": "实体站点",
       "sources": [
         {
-          "label": "Vitestro · 具名 ADOPT 站点",
-          "url": "https://vitestro.com/rotw/aletta/"
+          "label": "Vitestro · OLVG 现场与 ADOPT 研究",
+          "url": "https://vitestro.com/news/amsterdam-based-olvg-lab-adopts-vitestros-autonomous-blood-drawing-devices/"
         },
         {
           "label": "Clinical Chemistry · 多中心研究",
           "url": "https://doi.org/10.1093/clinchem/hvag029"
-        },
-        {
-          "label": "FDA · 设备功能和获准用途",
-          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf25/DEN250046.pdf#page=1"
         }
       ]
     },
@@ -819,7 +753,7 @@ window.coverageService = {
         },
         {
           "label": "Swisslog · PillPick 与视觉选项",
-          "url": "https://www.swisslog-healthcare.com/pillpick"
+          "url": "https://www.swisslog-healthcare.com/en-us/products/pharmacy-automation/pillpick-automated-packaging-and-dispensing-system"
         }
       ]
     }

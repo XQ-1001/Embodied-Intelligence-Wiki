@@ -151,8 +151,8 @@ window.deploymentService = [
         "url": "https://www.wakemed.org/care-and-services/rehab-and-physical-therapy/services-and-programs/robotic-walking-program"
       },
       {
-        "label": "FDA · EksoNR 控制与设备说明",
-        "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220988.pdf#page=3"
+        "label": "Ekso Bionics · EksoNR 人机协同与步态辅助功能",
+        "url": "https://eksobionics.com/eksonr/"
       }
     ],
     "differentiation": "该站被列为 EksoNR 参考中心，代表治疗师监督的重心转移、辅助步行方案。"
@@ -181,8 +181,8 @@ window.deploymentService = [
         "url": "https://www.lvhn.org/news/new-wearable-robotic-device-lehigh-valley-health-network-helps-stroke-survivors-walk-earlier"
       },
       {
-        "label": "FDA · EksoNR 控制与设备说明",
-        "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220988.pdf#page=3"
+        "label": "Ekso Bionics · EksoNR 人机协同与步态辅助功能",
+        "url": "https://eksobionics.com/eksonr/"
       }
     ],
     "differentiation": "医院在住院阶段将设备用于较早的步行活动训练，治疗流程不同于门诊项目。"
@@ -432,7 +432,7 @@ window.deploymentService = [
     "task": "食品称量分装",
     "form": "Chef · 视觉引导协作机械臂和食品取料工具",
     "vendor": "Chef Robotics",
-    "stage": "running",
+    "stage": "live",
     "route": "model",
     "technology": "厂商披露 AI 感知与食品专用取料接口，可适应原材料的形态和位置变化，并依 SKU 与份量要求选择上料和投放动作。",
     "outcome": "厂商及现场采访展示志愿者与生产机械臂协同，设备用于提高份量一致性并在需求增加时补位。",
@@ -468,7 +468,7 @@ window.deploymentService = [
     "task": "食品称量分装",
     "form": "Chef · 视觉引导协作机械臂和食品取料工具",
     "vendor": "Chef Robotics",
-    "stage": "running",
+    "stage": "live",
     "route": "model",
     "technology": "厂商披露 AI 感知与食品专用取料接口，可适应原材料的形态和位置变化，并依 SKU 与份量要求选择上料和投放动作。",
     "outcome": "厂商案例记录在点名客户的配餐产线上使用设备，披露分量标准差降低 30% 和吞吐提升 9%，统计结果来自厂商。",
@@ -556,7 +556,7 @@ window.deploymentService = [
     "task": "地面清洁",
     "form": "Phantas · 自主移动地面清洁机器人",
     "vendor": "高仙机器人（Gausium）",
-    "stage": "running",
+    "stage": "live",
     "route": "modular",
     "technology": "设备型号资料披露可识别地材，自动调节刷具状态并识别脏污位置触发点清洁。站点公开资料确认启用了智能导航、传感和日常清洁，未列点清模式使用率。",
     "outcome": "厂商披露 2025 年 3 月投入两台，覆盖高人流门诊走廊和大厅。保洁运营方称部署后清洁一致性有提升。",
@@ -587,7 +587,7 @@ window.deploymentService = [
     "task": "地面清洁",
     "form": "Phantas · 自主移动地面清洁机器人",
     "vendor": "高仙机器人（Gausium）",
-    "stage": "running",
+    "stage": "live",
     "route": "modular",
     "technology": "设备产品资料披露多传感器融合与识别地材、脏物后调整作业能力。校内案例明确采用 Phantas 完成宿舍公区跨楼层清洁，具体点清功能运行记录未对外披露。",
     "outcome": "厂商现场案例点名 Phantas 在学生宿舍区使用，部署了跨楼层运行和低人流时段调度。",

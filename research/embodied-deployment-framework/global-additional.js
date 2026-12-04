@@ -396,18 +396,19 @@ window.deploymentAdditional = [
     "operation": "焊接多规格商用及航空门结构件，按工件要求更换程序并执行焊缝。",
     "technology": "视觉扫描获取实际工件摆位和形状，ABAGY 根据 CAD 与点云偏差修改机械臂轨迹及焊道。",
     "differentiation": "门体结构长、非标准件多，客户案例披露按工件变化升级工位并改善重复焊缝质量。",
-    "outcome": "供应商案例披露实际运行和返工减少，结果未给同口径数量。",
+    "outcome": "供应商案例披露双方合作接近两年，工位完成超过 180 种零件型号的焊接。客户工程经理称返工减少、焊接质量和一致性改善。连续运行时长和返工比例未公开。",
     "sources": [
       {
-        "label": "具名现场与作业资料",
-        "url": "https://abagy.com/case-studies/door-engineering"
+        "label": "ABAGY · Door Engineering 客户案例与工程经理陈述",
+        "url": "https://abagy.com/case-sudies/door-engineering",
+        "lastChecked": "2026-12-04"
       },
       {
         "label": "补充核对资料",
         "url": "https://abagy.com/step-by-step-process"
       }
     ],
-    "demo": "https://abagy.com/case-studies/door-engineering",
+    "demo": "https://abagy.com/case-sudies/door-engineering",
     "demoLabel": "查看现场与技术报道"
   },
   {
@@ -428,18 +429,19 @@ window.deploymentAdditional = [
     "operation": "按螺旋钻具的不同型号选择和修正焊接路径，并联动变位机完成多面部件焊接。",
     "technology": "视觉扫描实际摆放与局部误差，系统结合模型生成焊枪动作，处理弧形螺旋部件。",
     "differentiation": "工件为螺旋钻具，复杂曲线焊缝与变位机协调和门体长直焊缝不同。首套工位持续运营后又扩增工作站。",
-    "outcome": "供应商披露第一套运行超过一年后继续扩点，未披露付款节点。",
+    "outcome": "供应商披露首套工位运行超过一年，并随订单增加增配第二套焊接单元。现有资料所述扩容发生在同一客户工厂，付款节点未披露。",
     "sources": [
       {
-        "label": "具名现场与作业资料",
-        "url": "https://abagy.com/case-studies/pro-dig"
+        "label": "ABAGY · Pro-Dig 同厂运行、两班生产及增配",
+        "url": "https://abagy.com/case-sudies/pro-dig",
+        "lastChecked": "2026-12-04"
       },
       {
         "label": "补充核对资料",
         "url": "https://abagy.com/step-by-step-process"
       }
     ],
-    "demo": "https://abagy.com/case-studies/pro-dig",
+    "demo": "https://abagy.com/case-sudies/pro-dig",
     "demoLabel": "查看现场与技术报道"
   },
   {
@@ -671,7 +673,7 @@ window.deploymentAdditional = [
     "site": "加利福尼亚州 Sacramento · Monster Laundry 门店",
     "vendor": "Dyna Robotics",
     "form": "Sophy Swiftfold 双臂机器人",
-    "stage": "running",
+    "stage": "live",
     "year": "2025",
     "operation": "为门店商洗服务处理平整、对齐、折叠和堆放毛巾及餐巾。",
     "technology": "机器人依据织物边缘、姿态和形变调整抓取与折叠位置，公开业务范围以毛巾和餐巾为主。",
@@ -734,19 +736,16 @@ window.deploymentAdditional = [
     "stage": "live",
     "year": "2026",
     "operation": "接收港区查验的指定目标，进入堆场采集箱号和封识图像。",
-    "technology": "在移动设备与叠箱环境中用现场感知调整走位，并对随作业变化的目标进行光学定位与文字提取。",
+    "technology": "收到目标箱任务后，机器人在堆场规划通往对应箱体的路线并避障，调整拍摄位置，采集和识别箱号与铅封号。海关人员核验图像后授权开箱。",
     "differentiation": "任务以具名重箱场的封识和箱号为对象，输出对应在场实际箱体。",
-    "outcome": "地方官方来源公布具名港区实际使用。采购费率和人工接管未披露。",
+    "outcome": "《杭州日报》记录 2026 年 3 月 2 日具名场地实地作业并引述海关人员。报道给出箱号识别率及三台并行作业用时，样本量、长周期运行和采购条款未披露。",
     "route": "modular",
     "region": "cn",
     "sources": [
       {
-        "label": "现场与工序",
-        "url": "https://zjic.zj.gov.cn/ywdh/cyfz/202603/t20260316_23991528.shtml"
-      },
-      {
-        "label": "补充取证",
-        "url": "https://mdaily.hangzhou.com.cn/hzrb/2026/03/04/article_detail_1_20260304A1110.html"
+        "label": "杭州日报 · 梅山港区现场查验与海关人员陈述",
+        "url": "https://mdaily.hangzhou.com.cn/hzrb/2026/03/04/article_detail_1_20260304A1110.html",
+        "lastChecked": "2026-12-04"
       }
     ]
   },
@@ -795,7 +794,7 @@ window.deploymentAdditional = [
     "site": "加利福尼亚州 Stanford · Stanford Health Care 放射治疗",
     "vendor": "Accuray",
     "form": "CyberKnife 机器人放射治疗设备",
-    "stage": "running",
+    "stage": "live",
     "year": "院方服务资料",
     "operation": "医生制定治疗方案，设备用影像定位后按实时状态执行治疗。",
     "technology": "实时影像用于估计患者或病灶位置变化，放射设备在许可范围内调整机械臂位置与射束指向。",

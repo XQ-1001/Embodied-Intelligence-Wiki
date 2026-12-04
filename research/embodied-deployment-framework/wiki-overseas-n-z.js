@@ -113,7 +113,7 @@
       title: "芬兰罗瓦涅米 · 冬季雪地食杂配送",
       customer: "S Group／S-kaupat", site: "芬兰拉普兰 · 罗瓦涅米冬季服务区", country: "芬兰", siteType: "运营区",
       industry: "G7", segment: "即时零售", family: "G", task: "积雪低温人行道自主配送食品杂货",
-      vendor: "Starship Technologies", form: "带冬胎与积雪识别软件的六轮配送机器人", stage: "running", year: "2025",
+      vendor: "Starship Technologies", form: "带冬胎与积雪识别软件的六轮配送机器人", stage: "live", year: "2025",
       technology: "当感知识别路面雪堆时，控制软件更新路径并调节驱动，冬季轮胎提高牵引力。",
       operation: "通过 S-kaupat 服务，在芬兰北部的罗瓦涅米全年配送杂货，项目进入第三个冬季。",
       outcome: "联合公告披露芬兰网络不到三年完成 100 万单，罗瓦涅米单区订单和当地单位履约成本未披露。",

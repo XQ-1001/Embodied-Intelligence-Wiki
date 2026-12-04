@@ -3,40 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按行业与工序浏览全球具身智能现场、独立线路和运营区，核对部署阶段、技术与交易证据。">
+  <meta name="description" content="按行业与工序查阅全球具身智能应用，追溯现场部署、机器人动作、运行结果与公开付款披露。">
+  <link rel="canonical" href="https://xq-1001.github.io/Embodied-Intelligence-Wiki/research/embodied-deployment-framework/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="具身智能实际应用研究">
+  <meta property="og:description" content="全球具身智能的行业工序地图、站点案例、部署证据与公开商业披露。">
+  <meta property="og:url" content="https://xq-1001.github.io/Embodied-Intelligence-Wiki/research/embodied-deployment-framework/index.html">
+  <meta property="og:image" content="https://xq-1001.github.io/Embodied-Intelligence-Wiki/research/embodied-deployment-framework/assets/ai-post.jpg">
+  <meta property="og:image:alt" content="中国邮政广州江高邮件处理中心的具身机器人">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "具身智能实际应用研究",
+      "url": "https://xq-1001.github.io/Embodied-Intelligence-Wiki/research/embodied-deployment-framework/index.html",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-04",
+      "isPartOf": {"@type": "WebSite", "name": "具身智能 Wiki", "url": "https://xq-1001.github.io/Embodied-Intelligence-Wiki/"}
+    }
+  </script>
   <title>具身智能实际应用研究</title>
   <link rel="stylesheet" href="style.css">
-  <script src="methodology.js" defer></script>
-  <script src="qualification.js" defer></script>
-  <script src="validated-sites.js" defer></script>
-  <script src="validated-transactions.js" defer></script>
-  <script src="global-industrial.js" defer></script>
-  <script src="global-field.js" defer></script>
-  <script src="global-service.js" defer></script>
-  <script src="global-mobility.js" defer></script>
-  <script src="global-additional.js" defer></script>
-  <script src="coverage-industrial.js" defer></script>
-  <script src="coverage-field.js" defer></script>
-  <script src="coverage-service.js" defer></script>
-  <script src="coverage-transport.js" defer></script>
-  <script src="verified-deployments.js" defer></script>
-  <script src="deployment-china.js" defer></script>
-  <script src="deployment-international.js" defer></script>
-  <script src="deployment-field-expansion.js" defer></script>
-  <script src="deployment-agriculture.js" defer></script>
-  <script src="wiki-industrial-sites.js" defer></script>
-  <script src="wiki-overseas-a-m.js" defer></script>
-  <script src="wiki-overseas-n-z.js" defer></script>
-  <script src="wiki-service-sites.js" defer></script>
-  <script src="wiki-health-sites.js" defer></script>
-  <script src="wiki-followup-humanoid.js" defer></script>
-  <script src="wiki-followup-industrial.js" defer></script>
-  <script src="wiki-followup-overseas.js" defer></script>
-  <script src="wiki-followup-service.js" defer></script>
-  <script src="wiki-china-industry.js" defer></script>
-  <script src="wiki-china-logistics.js" defer></script>
-  <script src="wiki-china-services.js" defer></script>
-  <script src="wiki-china-field.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="site-status.js" defer></script>
+  <script src="evidence.js" defer></script>
+  <script src="taxonomy.js" defer></script>
+  <script src="commercial.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -50,7 +42,7 @@
         <a href="#transactions">商业与付款</a>
         <a href="#qualification">收录口径</a>
       </nav>
-      <span class="version"><i></i> 2026-12-03</span>
+      <span class="version"><i></i> 2026-12-04</span>
     </div>
   </header>
   <main class="shell" id="main">
@@ -68,7 +60,12 @@
     </section>
 
     <div class="scope-strip study-stats" id="study-stats" aria-label="收录概况"></div>
-    <p class="overview-stages" id="overview-stages" aria-label="部署阶段分布"></p>
+    <section class="sample-profile" id="sample-profile" aria-labelledby="profile-title">
+      <h2 id="profile-title">样本概况</h2>
+      <p class="muted" id="profile-summary"></p>
+      <div id="overview-charts" class="profile-charts"></div>
+      <details class="industry-profile"><summary>各行业中国与海外案例</summary><div id="industry-profile"></div></details>
+    </section>
     <section class="section" id="matrix" aria-labelledby="matrix-title">
       <div class="section-head">
         <div><p class="kicker section-kicker">场景地图</p><h2 id="matrix-title">从行业下钻到工序</h2><p>点选数字查看有实质差异的现场案例。点选「待证」查看该工序的证据缺口。</p></div>
@@ -81,7 +78,7 @@
       <div class="matrix-layout">
         <div class="matrix-card">
           <div class="table-scroll" tabindex="0" aria-label="行业工序矩阵，可横向滚动"><table id="matrix-table" class="matrix-table"></table></div>
-          <p class="matrix-legend"><span><i class="swatch active-swatch"></i> 有案例</span><span><i class="swatch searched-swatch"></i> 待证</span><span><i class="swatch"></i> 不适用</span><span>「区内无」表示只在其他区域入库</span></p>
+          <p class="matrix-legend"><span><i class="swatch active-swatch"></i> 有案例</span><span><i class="swatch searched-swatch"></i> 待证</span><span><i class="swatch na-swatch"></i> 不适用</span><span>「区内无」表示只在其他区域入库</span></p>
         </div>
         <aside class="drill" id="drill" aria-live="polite" aria-label="选中场景明细"></aside>
       </div>
@@ -101,19 +98,30 @@
         <label><span>部署证据</span><select id="case-stage" aria-label="筛选部署证据"><option value="all">全部部署阶段</option></select></label>
         <label><span>机器人形态</span><select id="case-form" aria-label="筛选机器人形态"><option value="all">全部形态</option></select></label>
         <label><span>技术路线</span><select id="case-route" aria-label="筛选技术路线"><option value="all">全部技术路线</option></select></label>
+        <label><span>证据类型</span><select id="case-evidence"><option value="all">全部证据类型</option></select></label>
+        <label><span>交付角色</span><select id="case-role"><option value="all">全部角色</option></select></label>
         <button id="clear-filters" class="text-button" type="button">清空筛选</button>
+      </div>
+      <div class="list-tools">
+        <label>排序 <select id="case-sort"><option value="default">报告顺序</option><option value="year">按证据年份</option><option value="stage">按阶段</option><option value="evidence">按证据类型</option></select></label>
+        <label>每页 <select id="case-size"><option>15</option><option>30</option><option>60</option></select></label>
+        <button id="share-filters" class="text-button" type="button">复制筛选链接</button>
+        <button id="export-csv" class="text-button" type="button">导出 CSV</button>
+        <button id="export-json" class="text-button" type="button">导出 JSON</button>
+        <span id="share-status" class="muted" role="status"></span>
       </div>
       <div class="matrix-card site-records"><div class="table-scroll" tabindex="0" aria-label="站点记录表"><table id="records" class="records-table"></table></div>
         <div id="record-pagination" class="pagination" role="group" aria-label="站点翻页"></div>
       </div>
-      <details class="appendix featured" id="featured" open><summary>精选图文案例</summary><div class="case-grid" id="case-grid"></div></details>
+      <details class="appendix featured" id="featured"><summary id="featured-summary">图文案例</summary><div class="case-grid" id="case-grid"></div></details>
     </section>
 
     <section class="section" id="transactions" aria-labelledby="transactions-title">
       <div class="section-head">
-        <div><p class="kicker section-kicker">商业与付款</p><h2 id="transactions-title">对照同一场景的交易证据</h2><p>查看入选案例对应的采购、服务计费和付款披露。按运营方与计费方式合并显示，可回到每个现场。</p></div>
+        <div><p class="kicker section-kicker">商业与付款</p><h2 id="transactions-title">公开商业与付款披露</h2><p>按标准工序查看已披露的采购、运营方式和付款安排。每项金额保留原有适用范围。</p></div>
       </div>
       <div class="selection-line" id="deal-scope"></div>
+      <p class="transaction-summary muted" id="transaction-summary"></p>
       <div id="transaction-results"></div>
     </section>
 
@@ -123,7 +131,7 @@
     </section>
 
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>具身智能实际应用研究</span><span>公开证据检索截至 2026-12-03</span><a href="#top">回到顶部</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>具身智能实际应用研究 · 2026-12-04</span><a href="../../index.html#research-reports">Wiki 研究报告</a><a href="#top">回到顶部</a></div></footer>
 
   <dialog id="case-dialog" aria-labelledby="dialog-title">
     <div class="dialog-scroll">
